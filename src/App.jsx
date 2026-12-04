@@ -1,7 +1,4 @@
 import { useEffect, useState, useRef, useCallback } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { ArrowLeft, Compass, MessageCircle, X } from "lucide-react";
 import Header from "./components/Header";
 import HeroSlider from "./components/HeroSlider";
@@ -18,10 +15,15 @@ import { products } from "./data/products";
 import {
   WHATSAPP_ENQUIRY_URL,
   buildCatalogueHash,
+  getPageTitleForRoute,
   navigateToCatalogueFilter,
 } from "./data/navigation";
-
-gsap.registerPlugin(ScrollTrigger);
+import {
+  acquireScrollLock,
+  initSmoothScroll,
+  releaseScrollLock,
+  smoothScrollTo,
+} from "./utils/smoothScroll";
 
 /* ─── Hash & Route Helpers ──────────────────────────────── */
 function parseProductRoute() {
@@ -46,6 +48,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
     const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    acquireScrollLock("product-not-found");
 
     const onKeyDown = (e) => {
       if (e.key === "Escape") onGoToCatalogue();
@@ -53,6 +56,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      releaseScrollLock("product-not-found");
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
       window.removeEventListener("keydown", onKeyDown);
@@ -224,30 +228,30 @@ export default function App() {
   const [productRoute, setProductRoute] = useState(parseProductRoute);
   const [notFoundPath, setNotFoundPath] = useState(isUnknownPathname);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const lenisRef = useRef(null);
   const lastCatalogueHashRef = useRef("#featured");
+  const catalogueScrollRestoreRef = useRef({ inCatalogue: false, scrollY: 0 });
 
-  // Lenis smooth scroll + GSAP ticker sync
+  // Single root Lenis smooth scroll + GSAP ScrollTrigger ticker sync
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.4,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
+    const cleanup = initSmoothScroll();
 
-    lenis.on("scroll", ScrollTrigger.update);
-    const ticker = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(ticker);
-    gsap.ticker.lagSmoothing(0);
+    const initialHash = window.location.hash;
+    if (
+      initialHash &&
+      !initialHash.startsWith("#product=") &&
+      !initialHash.startsWith("#featured") &&
+      !initialHash.startsWith("#category=") &&
+      initialHash !== "#"
+    ) {
+      const targetEl = document.getElementById(initialHash.slice(1));
+      if (targetEl) {
+        requestAnimationFrame(() => {
+          smoothScrollTo(targetEl, { immediate: true });
+        });
+      }
+    }
 
-    return () => {
-      gsap.ticker.remove(ticker);
-      lenis.destroy();
-    };
+    return cleanup;
   }, []);
 
   // Track active catalogue hash (never #about / #bestsellers) and handle hash/popstate route changes
@@ -260,37 +264,97 @@ export default function App() {
     };
     recordIfCatalogueHash();
 
+    const onFilterUpdate = (e) => {
+      if (e.detail) {
+        lastCatalogueHashRef.current = buildCatalogueHash(e.detail);
+      }
+    };
+
     const onRouteChange = () => {
       recordIfCatalogueHash();
-      setProductRoute(parseProductRoute());
+      const nextProd = parseProductRoute();
+      if (nextProd.isProductRoute && !catalogueScrollRestoreRef.current.inCatalogue) {
+        const featuredEl = document.getElementById("featured");
+        const rect = featuredEl?.getBoundingClientRect();
+        if (
+          rect &&
+          rect.top <= window.innerHeight * 0.65 &&
+          rect.bottom >= 140 &&
+          window.scrollY > 120
+        ) {
+          catalogueScrollRestoreRef.current = { inCatalogue: true, scrollY: window.scrollY };
+        }
+      }
+      if (!nextProd.isProductRoute) {
+        catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+      }
+      setProductRoute(nextProd);
       setNotFoundPath(isUnknownPathname());
     };
 
+    window.addEventListener("zw:filterCategory", onFilterUpdate);
     window.addEventListener("hashchange", onRouteChange);
     window.addEventListener("popstate", onRouteChange);
     return () => {
+      window.removeEventListener("zw:filterCategory", onFilterUpdate);
       window.removeEventListener("hashchange", onRouteChange);
       window.removeEventListener("popstate", onRouteChange);
     };
   }, []);
 
-  // Pause Lenis when fullscreen product or product-not-found overlay is active
+  // Sync document title when fullscreen overlay routes are active
+  useEffect(() => {
+    if (notFoundPath) {
+      document.title = "Page Not Found — ZoOwill Equestrian";
+      return;
+    }
+    if (productRoute.isProductRoute) {
+      document.title = productRoute.product
+        ? getPageTitleForRoute({ product: productRoute.product })
+        : "Product Not Found — ZoOwill Equestrian";
+    }
+  }, [notFoundPath, productRoute]);
+
+  // Pause background smooth scroll when fullscreen product or product-not-found overlay is active
   useEffect(() => {
     if (productRoute.isProductRoute) {
-      lenisRef.current?.stop();
+      acquireScrollLock("product-route");
     } else {
-      lenisRef.current?.start();
+      releaseScrollLock("product-route");
     }
+    return () => {
+      releaseScrollLock("product-route");
+    };
   }, [productRoute.isProductRoute]);
 
   const openProduct = useCallback((product) => {
     if (!product) return;
+    const featuredEl = document.getElementById("featured");
+    const rect = featuredEl?.getBoundingClientRect();
+    if (
+      rect &&
+      rect.top <= window.innerHeight * 0.65 &&
+      rect.bottom >= 140 &&
+      window.scrollY > 120
+    ) {
+      catalogueScrollRestoreRef.current = { inCatalogue: true, scrollY: window.scrollY };
+    } else {
+      catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+    }
+    const h = window.location.hash;
+    if (h === "#featured" || h.startsWith("#featured?") || h.startsWith("#category=")) {
+      lastCatalogueHashRef.current = h;
+    }
     window.location.hash = `product=${product.id}`;
   }, []);
 
-  // P0 #1: Back to Catalogue, Close (X), and bottom Back button always land directly on #featured (never #about)
+  // Back / Close returns to the exact same catalogue filter + scroll position when opened from #featured,
+  // or scrolls cleanly to #featured when opened from Hero/BestSellers/direct URL
   const goToCatalogue = useCallback(() => {
     const targetHash = lastCatalogueHashRef.current || "#featured";
+    const restore = catalogueScrollRestoreRef.current;
+    catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+
     if (notFoundPath) {
       window.history.pushState(null, "", "/" + targetHash);
       setNotFoundPath(false);
@@ -299,27 +363,37 @@ export default function App() {
     }
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
     requestAnimationFrame(() => {
-      document.getElementById("featured")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (restore.inCatalogue) {
+        smoothScrollTo(restore.scrollY, { immediate: true });
+      } else {
+        smoothScrollTo("#featured");
+      }
     });
   }, [notFoundPath]);
 
-  // P0 #1 / #7: Breadcrumb Home & Logo always return cleanly to top of home view
+  // Breadcrumb Home & Logo return cleanly to top of home view
   const goHome = useCallback(() => {
+    catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+    lastCatalogueHashRef.current = "#featured";
     window.history.pushState(null, "", "/#");
     setNotFoundPath(false);
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
     navigateToCatalogueFilter({ categoryId: "all" }, { scroll: false, updateUrl: false });
     requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0);
     });
   }, []);
 
-  const goToCategory = useCallback((catId) => {
-    const nextHash = buildCatalogueHash({ categoryId: catId });
+  const goToCategory = useCallback((catId, subId = null) => {
+    catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+    const nextHash = buildCatalogueHash({ categoryId: catId, subId });
     lastCatalogueHashRef.current = nextHash;
-    navigateToCatalogueFilter({ categoryId: catId });
+    setNotFoundPath(false);
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
+    navigateToCatalogueFilter({ categoryId: catId, subId });
   }, []);
+
+  const isOverlayRoute = Boolean(productRoute.isProductRoute || notFoundPath);
 
   return (
     <div style={{ background: "#FAF8F5", minHeight: "100vh" }}>
@@ -336,7 +410,7 @@ export default function App() {
         <main>
           <HeroSlider />
           <CategoryShowcase />
-          <FeaturedCatalogue onView={openProduct} />
+          <FeaturedCatalogue onView={openProduct} isOverlayRoute={isOverlayRoute} />
           <BestSellers onView={openProduct} />
           <BrandHeritage />
           <Collections />
@@ -354,6 +428,7 @@ export default function App() {
             onClose={goToCatalogue}
             onGoHome={goHome}
             onGoToCategory={goToCategory}
+            onViewProduct={openProduct}
           />
         ) : (
           <ProductNotFoundOverlay

@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ChevronDown,
+  ChevronRight,
   SlidersHorizontal,
   RotateCcw,
   Search,
@@ -11,6 +12,7 @@ import {
   ArrowDown,
   Check,
   MessageCircle,
+  Home,
 } from "lucide-react";
 import { products } from "../data/products";
 import {
@@ -20,10 +22,16 @@ import {
   filterProductsByNavSelection,
   getCategoryLabel,
   getCategoryProductCount,
+  getCategorySubcategoryChips,
   getNavCategoryById,
+  getPageTitleForRoute,
+  getSecondarySubcategoryPills,
+  isValidCategoryId,
   normalizeCategoryId,
   parseCatalogueHash,
+  resolveSubFilterById,
 } from "../data/navigation";
+import { smoothScrollTo } from "../utils/smoothScroll";
 import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,28 +53,95 @@ function parseDiscountPercent(discountStr) {
 }
 
 function normalizeIncomingFilter(detail) {
-  if (!detail) return { categoryId: "all", subId: null, productIds: null };
-  if (typeof detail === "string") {
-    return { categoryId: normalizeCategoryId(detail), subId: null, productIds: null };
+  if (!detail) {
+    return {
+      categoryId: "all",
+      subId: null,
+      heading: null,
+      itemLabel: null,
+      shortDesc: null,
+      productIds: null,
+      requiresConfirmation: false,
+      isInvalidCategory: false,
+      isInvalidSubcategory: false,
+    };
   }
+  if (typeof detail === "string") {
+    const catId = normalizeCategoryId(detail);
+    return {
+      categoryId: catId,
+      subId: null,
+      heading: null,
+      itemLabel: null,
+      shortDesc: null,
+      productIds: null,
+      requiresConfirmation: false,
+      isInvalidCategory: !isValidCategoryId(catId),
+      isInvalidSubcategory: false,
+    };
+  }
+
+  const rawCat = detail.categoryId || "all";
+  const catId = normalizeCategoryId(rawCat);
+  const validCat = detail.isInvalidCategory ? false : isValidCategoryId(catId);
+
+  if (detail.subId && !detail.isInvalidSubcategory) {
+    const resolved = resolveSubFilterById(detail.subId, catId !== "all" ? catId : null);
+    if (resolved) {
+      return {
+        ...resolved,
+        requiresConfirmation: Boolean(detail.requiresConfirmation ?? resolved.requiresConfirmation),
+        isInvalidCategory: !validCat,
+        isInvalidSubcategory: false,
+      };
+    }
+    return {
+      categoryId: catId,
+      subId: detail.subId,
+      heading: detail.heading || null,
+      itemLabel: detail.itemLabel || detail.subId,
+      shortDesc: detail.shortDesc || null,
+      productIds: [],
+      requiresConfirmation: Boolean(detail.requiresConfirmation),
+      isInvalidCategory: !validCat,
+      isInvalidSubcategory: !Array.isArray(detail.productIds),
+    };
+  }
+
   return {
-    categoryId: normalizeCategoryId(detail.categoryId || "all"),
+    categoryId: catId,
     subId: detail.subId || null,
     heading: detail.heading || null,
     itemLabel: detail.itemLabel || null,
+    shortDesc: detail.shortDesc || null,
     productIds: Array.isArray(detail.productIds) ? detail.productIds : null,
     requiresConfirmation: Boolean(detail.requiresConfirmation),
+    isInvalidCategory: Boolean(detail.isInvalidCategory) || !validCat,
+    isInvalidSubcategory: Boolean(detail.isInvalidSubcategory),
   };
 }
 
+function getFilterIdentityKey(filterState, search = "") {
+  return [
+    filterState?.categoryId || "all",
+    filterState?.subId || "",
+    search?.trim() || "",
+    filterState?.isInvalidCategory ? "1" : "0",
+    filterState?.isInvalidSubcategory ? "1" : "0",
+  ].join("|");
+}
+
 function readInitialStateFromLocation() {
-  const fromHash = parseCatalogueHash(window.location.hash);
-  if (fromHash) {
-    return {
-      filter: normalizeIncomingFilter(fromHash),
-      query: fromHash.searchQuery || "",
-      fromHash: true,
-    };
+  const hash = window.location.hash;
+  if (hash && !hash.startsWith("#product=")) {
+    const fromHash = parseCatalogueHash(hash);
+    if (fromHash) {
+      return {
+        filter: normalizeIncomingFilter(fromHash),
+        query: fromHash.searchQuery || "",
+        fromHash: true,
+      };
+    }
   }
   try {
     const savedFilter = sessionStorage.getItem("zw_filter");
@@ -93,13 +168,13 @@ function readInitialStateFromLocation() {
     /* noop */
   }
   return {
-    filter: { categoryId: "all", subId: null, productIds: null },
+    filter: normalizeIncomingFilter(null),
     query: "",
     fromHash: false,
   };
 }
 
-export default function FeaturedCatalogue({ onView }) {
+export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
   const [initialState] = useState(readInitialStateFromLocation);
   const [activeFilter, setActiveFilter]     = useState(initialState.filter);
   const [searchQuery, setSearchQuery]       = useState(initialState.query);
@@ -109,11 +184,22 @@ export default function FeaturedCatalogue({ onView }) {
   const [visibleCount, setVisibleCount]     = useState(INITIAL_BATCH);
 
   const activeCategory = activeFilter.categoryId;
+  const activeKeyRef = useRef(getFilterIdentityKey(initialState.filter, initialState.query));
 
   const sectionRef  = useRef(null);
   const gridRef     = useRef(null);
   const sortRef     = useRef(null);
   const tabsWrapRef = useRef(null);
+
+  useEffect(() => {
+    activeKeyRef.current = getFilterIdentityKey(activeFilter, searchQuery);
+  }, [activeFilter, searchQuery]);
+
+  // Update browser document.title for category/subcategory views unless overridden by modal/404
+  useEffect(() => {
+    if (isOverlayRoute) return;
+    document.title = getPageTitleForRoute({ activeFilter });
+  }, [activeFilter, isOverlayRoute]);
 
   const syncUrlToFilter = (nextFilter, nextSearch = "") => {
     const nextHash = buildCatalogueHash({ ...nextFilter, searchQuery: nextSearch });
@@ -122,38 +208,62 @@ export default function FeaturedCatalogue({ onView }) {
     }
   };
 
+  // Direct load or reload with #featured or #category=... lands immediately on the catalogue
   useEffect(() => {
-    // On direct page load with a shareable filter URL (#featured?category=...), scroll smoothly to #featured
-    if (initialState.fromHash && window.location.hash.startsWith("#featured")) {
+    if (isOverlayRoute) return undefined;
+    const h = window.location.hash;
+    if (
+      initialState.fromHash &&
+      (h.startsWith("#featured") || h.startsWith("#category="))
+    ) {
       const timer = setTimeout(() => {
-        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 220);
+        smoothScrollTo(sectionRef.current || "#featured", { immediate: true });
+      }, 140);
       return () => clearTimeout(timer);
     }
     return undefined;
-  }, [initialState.fromHash]);
+  }, [initialState.fromHash, isOverlayRoute]);
 
+  // Listen to zw:filterCategory custom events and hashchange / popstate (preserving state on back from product!)
   useEffect(() => {
     const handler = (e) => {
       if (e.detail) {
         const nextFilter = normalizeIncomingFilter(e.detail);
+        const nextSearch =
+          typeof e.detail === "object" && e.detail.searchQuery ? e.detail.searchQuery : "";
+        const nextKey = getFilterIdentityKey(nextFilter, nextSearch);
+
         setActiveFilter(nextFilter);
-        setSearchQuery(typeof e.detail === "object" && e.detail.searchQuery ? e.detail.searchQuery : "");
-        setPriceFilter("all");
-        setVisibleCount(INITIAL_BATCH);
+        setSearchQuery(nextSearch);
+        if (nextKey !== activeKeyRef.current) {
+          setPriceFilter("all");
+          setVisibleCount(INITIAL_BATCH);
+        }
       }
     };
 
     const syncFromHash = () => {
-      const parsed = parseCatalogueHash(window.location.hash);
+      const hash = window.location.hash;
+      if (hash.startsWith("#product=")) return;
+
+      const parsed = parseCatalogueHash(hash);
       if (parsed) {
-        setActiveFilter(normalizeIncomingFilter(parsed));
-        setSearchQuery(parsed.searchQuery || "");
-        setVisibleCount(INITIAL_BATCH);
-      } else if (!window.location.hash || window.location.hash === "#") {
-        setActiveFilter({ categoryId: "all", subId: null, productIds: null });
+        const nextFilter = normalizeIncomingFilter(parsed);
+        const nextSearch = parsed.searchQuery || "";
+        const nextKey = getFilterIdentityKey(nextFilter, nextSearch);
+
+        setActiveFilter(nextFilter);
+        setSearchQuery(nextSearch);
+        if (nextKey !== activeKeyRef.current) {
+          setPriceFilter("all");
+          setVisibleCount(INITIAL_BATCH);
+        }
+      } else if (!hash || hash === "#") {
+        const defaultFilter = normalizeIncomingFilter(null);
+        setActiveFilter(defaultFilter);
         setSearchQuery("");
         setPriceFilter("all");
+        setSort("featured");
         setVisibleCount(INITIAL_BATCH);
       }
     };
@@ -207,9 +317,41 @@ export default function FeaturedCatalogue({ onView }) {
     return counts;
   }, []);
 
+  const activeCategoryObj = getNavCategoryById(activeCategory);
+  const activeSubInfo = useMemo(
+    () =>
+      activeFilter.subId && !activeFilter.isInvalidSubcategory
+        ? resolveSubFilterById(activeFilter.subId, activeCategory !== "all" ? activeCategory : null)
+        : null,
+    [activeFilter.subId, activeFilter.isInvalidSubcategory, activeCategory]
+  );
+
+  const subcategoryChips = useMemo(
+    () =>
+      activeCategory !== "all" && !activeFilter.isInvalidCategory
+        ? getCategorySubcategoryChips(activeCategory, products)
+        : [],
+    [activeCategory, activeFilter.isInvalidCategory]
+  );
+
+  const secondarySubPills = useMemo(
+    () =>
+      activeCategory !== "all" &&
+      activeFilter.subId &&
+      !activeFilter.isInvalidCategory &&
+      !activeFilter.isInvalidSubcategory
+        ? getSecondarySubcategoryPills(activeCategory, activeFilter.subId, products)
+        : [],
+    [activeCategory, activeFilter.subId, activeFilter.isInvalidCategory, activeFilter.isInvalidSubcategory]
+  );
+
+  const baseList = useMemo(
+    () => filterProductsByNavSelection(products, activeFilter),
+    [activeFilter]
+  );
+
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const baseList = filterProductsByNavSelection(products, activeFilter);
 
     let list = baseList.filter((p) => {
       if (priceFilter === "under500" && p.priceINR > 500) {
@@ -225,8 +367,9 @@ export default function FeaturedCatalogue({ onView }) {
         const inAsin     = p.asin?.toLowerCase().includes(q);
         const inCat      = p.category?.toLowerCase().includes(q);
         const inCatLabel = getCategoryLabel(p.category).toLowerCase().includes(q);
+        const inSubs     = p.subcategories?.some((s) => s.toLowerCase().includes(q));
         const inColors   = p.colors?.some((c) => c.toLowerCase().includes(q));
-        return inName || inDesc || inSku || inAsin || inCat || inCatLabel || inColors;
+        return inName || inDesc || inSku || inAsin || inCat || inCatLabel || inSubs || inColors;
       }
       return true;
     });
@@ -244,16 +387,46 @@ export default function FeaturedCatalogue({ onView }) {
     }
 
     return list;
-  }, [activeFilter, searchQuery, priceFilter, sort]);
+  }, [baseList, searchQuery, priceFilter, sort]);
 
   const displayedProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
-  const hasActiveFilters =
-    activeCategory !== "all" ||
-    Boolean(activeFilter.itemLabel) ||
-    searchQuery.trim() !== "" ||
-    priceFilter !== "all" ||
-    sort !== "featured";
+
+  // Clear Filters only clears search, quick price filters, and sort (keeps category/subcategory!)
+  const hasToolbarRefinements =
+    searchQuery.trim() !== "" || priceFilter !== "all" || sort !== "featured";
+
+  const isInvalidSelection =
+    Boolean(activeFilter.isInvalidCategory) || Boolean(activeFilter.isInvalidSubcategory);
+
+  const isComingSoonEmpty =
+    !isInvalidSelection &&
+    baseList.length === 0 &&
+    Boolean(activeFilter.subId) &&
+    (Boolean(activeFilter.requiresConfirmation) || Boolean(activeSubInfo?.requiresConfirmation));
+
+  // Page header copy tailored dynamically to All / Category / Subcategory / Invalid view
+  const scopeLabel = isInvalidSelection
+    ? "Collection Not Found"
+    : activeFilter.subId && (activeSubInfo?.itemLabel || activeFilter.itemLabel)
+      ? activeSubInfo?.itemLabel || activeFilter.itemLabel
+      : activeCategoryObj
+        ? activeCategoryObj.label
+        : "Explore the Full Range";
+
+  const scopeEyebrow = isInvalidSelection
+    ? "Unavailable Collection"
+    : activeCategoryObj && activeFilter.subId
+      ? activeCategoryObj.label
+      : activeCategoryObj
+        ? `Category ${activeCategoryObj.num}`
+        : "The ZoOwill Collection";
+
+  const scopeDescription = isInvalidSelection
+    ? "The requested category or subcategory link could not be found in our current catalogue."
+    : activeSubInfo?.shortDesc ||
+      activeCategoryObj?.shortDesc ||
+      "From handcrafted Kashmiri Kathis and English saddlery to everyday stable essentials — browse our complete equestrian catalogue built for modern horse care.";
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -285,34 +458,73 @@ export default function FeaturedCatalogue({ onView }) {
   }, [activeFilter, sort, priceFilter, visibleCount]);
 
   const handleCategoryChange = (catId) => {
-    const nextFilter = { categoryId: catId, subId: null, productIds: null };
+    const nextFilter = normalizeIncomingFilter({ categoryId: catId });
     setActiveFilter(nextFilter);
+    setPriceFilter("all");
+    setVisibleCount(INITIAL_BATCH);
+    syncUrlToFilter(nextFilter, searchQuery);
+    window.dispatchEvent(
+      new CustomEvent("zw:filterCategory", {
+        detail: { categoryId: catId, subId: null, itemLabel: null, searchQuery },
+      })
+    );
+  };
+
+  const handleSubcategoryChange = (subId) => {
+    if (!subId) {
+      clearSubFilter();
+      return;
+    }
+    const resolved = resolveSubFilterById(subId, activeCategory);
+    const nextFilter = normalizeIncomingFilter(
+      resolved || { categoryId: activeCategory, subId }
+    );
+    setActiveFilter(nextFilter);
+    setPriceFilter("all");
     setVisibleCount(INITIAL_BATCH);
     syncUrlToFilter(nextFilter, searchQuery);
   };
 
   const clearSubFilter = () => {
-    const nextFilter = { categoryId: activeFilter.categoryId, subId: null, productIds: null };
+    const nextFilter = normalizeIncomingFilter({ categoryId: activeCategory });
     setActiveFilter(nextFilter);
     setVisibleCount(INITIAL_BATCH);
     syncUrlToFilter(nextFilter, searchQuery);
   };
 
-  const resetAllFilters = () => {
-    const nextFilter = { categoryId: "all", subId: null, productIds: null };
+  const clearToolbarRefinements = () => {
+    setSearchQuery("");
+    setPriceFilter("all");
+    setSort("featured");
+    setVisibleCount(INITIAL_BATCH);
+    syncUrlToFilter(activeFilter, "");
+  };
+
+  const resetToAllCatalogue = () => {
+    const nextFilter = normalizeIncomingFilter(null);
     setActiveFilter(nextFilter);
     setSearchQuery("");
     setPriceFilter("all");
     setSort("featured");
     setVisibleCount(INITIAL_BATCH);
     syncUrlToFilter(nextFilter, "");
+    window.dispatchEvent(
+      new CustomEvent("zw:filterCategory", { detail: { categoryId: "all" } })
+    );
   };
 
-  const activeCategoryObj = getNavCategoryById(activeCategory);
+  const resetHomeAndScrollTop = () => {
+    resetToAllCatalogue();
+    window.history.replaceState(null, "", window.location.pathname + "#");
+    smoothScrollTo(0);
+  };
 
   const scrollToCatalogueTop = () => {
-    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    smoothScrollTo(sectionRef.current || "#featured");
   };
+
+  // Determine whether current subId belongs inside one of the column groups (for secondary pills highlight)
+  const resolvedColumnId = activeSubInfo?.columnId || null;
 
   return (
     <>
@@ -344,6 +556,71 @@ export default function FeaturedCatalogue({ onView }) {
           .zw-feat-sec {
             padding: 108px 28px 116px;
           }
+        }
+
+        .zw-breadcrumb-nav {
+          margin-bottom: 14px;
+        }
+
+        .zw-breadcrumb-list {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 6px;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 11.5px;
+          color: #736B65;
+        }
+
+        .zw-breadcrumb-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          background: none;
+          border: none;
+          padding: 2px 4px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-family: inherit;
+          font-size: inherit;
+          font-weight: 500;
+          color: #6B625C;
+          text-decoration: none;
+          transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .zw-breadcrumb-btn:hover {
+          color: #D44515;
+          background: rgba(212, 69, 21, 0.06);
+        }
+
+        .zw-breadcrumb-btn:focus-visible {
+          outline: 2px solid #D44515;
+          outline-offset: 2px;
+        }
+
+        .zw-header-meta-row {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px 14px;
+          margin-bottom: 8px;
+        }
+
+        .zw-count-badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 4px 12px;
+          border-radius: 100px;
+          background: #FFFFFF;
+          border: 1px solid rgba(231, 174, 175, 0.65);
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 11px;
+          font-weight: 600;
+          color: #1A1715;
         }
 
         .zw-toolbar-card {
@@ -383,6 +660,65 @@ export default function FeaturedCatalogue({ onView }) {
             padding-bottom: 0;
             gap: 8px;
           }
+        }
+
+        .zw-subcat-strip {
+          margin-top: 12px;
+          padding-top: 12px;
+          border-top: 1px dashed rgba(231, 174, 175, 0.42);
+        }
+
+        .zw-subcat-label {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #8C827A;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .zw-subpill-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 13px;
+          border-radius: 100px;
+          border: 1px solid rgba(231, 174, 175, 0.58);
+          background: #FAF8F5;
+          color: #4A433D;
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 11px;
+          font-weight: 500;
+          white-space: nowrap;
+          flex-shrink: 0;
+          cursor: pointer;
+          transition: all 0.22s ease;
+        }
+        .zw-subpill-btn:hover {
+          border-color: rgba(212, 69, 21, 0.55);
+          color: #D44515;
+          background: #FFFFFF;
+        }
+        .zw-subpill-btn.active {
+          background: #D44515;
+          color: #FFFFFF;
+          border-color: #D44515;
+          font-weight: 600;
+          box-shadow: 0 6px 16px -6px rgba(212, 69, 21, 0.45);
+        }
+        .zw-subpill-count {
+          font-size: 10px;
+          padding: 0 6px;
+          border-radius: 100px;
+          background: rgba(26, 23, 21, 0.06);
+          color: #6B625C;
+          font-weight: 600;
+        }
+        .zw-subpill-btn.active .zw-subpill-count {
+          background: rgba(255, 255, 255, 0.22);
+          color: #FFFFFF;
         }
 
         .zw-pill-btn {
@@ -465,7 +801,7 @@ export default function FeaturedCatalogue({ onView }) {
         }
         @media (min-width: 820px) {
           .zw-inline-search {
-            max-width: 340px;
+            max-width: 360px;
           }
         }
 
@@ -492,29 +828,27 @@ export default function FeaturedCatalogue({ onView }) {
         }
         .zw-chip-toggle:hover {
           border-color: rgba(212, 69, 21, 0.45);
-          color: #1A1715;
+          color: #D44515;
         }
         .zw-chip-toggle.active {
           background: #FDF4F4;
           border-color: #D44515;
           color: #D44515;
           font-weight: 600;
-          box-shadow: 0 4px 12px -4px rgba(212, 69, 21, 0.22);
         }
 
         .zw-sort-dropdown {
           position: absolute;
           top: calc(100% + 6px);
           right: 0;
+          min-width: 215px;
+          z-index: 40;
           background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.55);
-          border-radius: 16px;
-          box-shadow: 0 18px 44px -8px rgba(26, 23, 21, 0.18);
-          overflow: hidden;
-          min-width: 196px;
-          z-index: 30;
+          border: 1px solid rgba(231, 174, 175, 0.5);
+          border-radius: 14px;
+          box-shadow: 0 20px 44px -10px rgba(26, 23, 21, 0.16);
           padding: 5px;
-          animation: zwSortPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: zwSortPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .zw-catalogue-grid {
@@ -523,17 +857,19 @@ export default function FeaturedCatalogue({ onView }) {
           gap: 10px;
           width: 100%;
         }
-        .prod-card-wrap {
-          min-width: 0;
-          width: 100%;
-        }
         @media (min-width: 640px) {
           .zw-catalogue-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
           }
         }
-        @media (min-width: 1040px) {
+        @media (min-width: 960px) {
+          .zw-catalogue-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+          }
+        }
+        @media (min-width: 1200px) {
           .zw-catalogue-grid {
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 22px;
@@ -548,26 +884,24 @@ export default function FeaturedCatalogue({ onView }) {
           justify-content: space-between;
           gap: 14px;
           width: 100%;
-          max-width: 310px;
-          min-height: 48px;
-          padding: 6px 6px 6px 22px;
+          max-width: 340px;
+          padding: 6px 6px 6px 20px;
           border-radius: 100px;
-          background: #1A1715;
-          border: 1px solid rgba(231, 174, 175, 0.38);
+          background: linear-gradient(135deg, #25201D 0%, #14110F 100%);
+          border: 1px solid rgba(231, 174, 175, 0.35);
           color: #FAF8F5;
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 11px;
           font-weight: 600;
-          letter-spacing: 0.13em;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
           cursor: pointer;
-          box-shadow: 0 12px 28px -8px rgba(26, 23, 21, 0.32),
-                      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          box-shadow: 0 12px 28px -8px rgba(26, 23, 21, 0.38);
           transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                      border-color 0.32s ease;
+                      box-shadow 0.32s ease,
+                      border-color 0.3s ease;
         }
-        @media (min-width: 480px) {
+        @media (min-width: 640px) {
           .zw-load-more-btn {
             width: auto;
             max-width: none;
@@ -637,38 +971,132 @@ export default function FeaturedCatalogue({ onView }) {
           color: #D44515;
           transform: translateY(2px);
         }
-        .zw-load-more-btn.is-reset:hover .zw-load-more-badge {
-          transform: rotate(-180deg);
-        }
       `}</style>
 
       <section id="featured" ref={sectionRef} className="zw-feat-sec">
         <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
+          {/* Breadcrumb when inside a Category, Subcategory, or Invalid selection */}
+          {(activeCategory !== "all" || activeFilter.subId || isInvalidSelection) && (
+            <nav className="zw-breadcrumb-nav" aria-label="Breadcrumb">
+              <ol className="zw-breadcrumb-list">
+                <li>
+                  <button
+                    type="button"
+                    onClick={resetHomeAndScrollTop}
+                    className="zw-breadcrumb-btn"
+                  >
+                    <Home size={12} strokeWidth={1.9} />
+                    <span>Home</span>
+                  </button>
+                </li>
+
+                <li aria-hidden="true">
+                  <ChevronRight size={12} style={{ color: "#B8AEA6" }} />
+                </li>
+
+                <li>
+                  <button
+                    type="button"
+                    onClick={resetToAllCatalogue}
+                    className="zw-breadcrumb-btn"
+                  >
+                    <span>Catalogue</span>
+                  </button>
+                </li>
+
+                {activeCategoryObj && !activeFilter.isInvalidCategory && (
+                  <>
+                    <li aria-hidden="true">
+                      <ChevronRight size={12} style={{ color: "#B8AEA6" }} />
+                    </li>
+                    <li>
+                      {activeFilter.subId ? (
+                        <button
+                          type="button"
+                          onClick={clearSubFilter}
+                          className="zw-breadcrumb-btn"
+                        >
+                          {activeCategoryObj.label}
+                        </button>
+                      ) : (
+                        <span
+                          aria-current="page"
+                          style={{ color: "#1A1715", fontWeight: 600 }}
+                        >
+                          {activeCategoryObj.label}
+                        </span>
+                      )}
+                    </li>
+                  </>
+                )}
+
+                {activeFilter.subId && !isInvalidSelection && (
+                  <>
+                    <li aria-hidden="true">
+                      <ChevronRight size={12} style={{ color: "#B8AEA6" }} />
+                    </li>
+                    <li>
+                      <span
+                        aria-current="page"
+                        style={{ color: "#1A1715", fontWeight: 600 }}
+                      >
+                        {activeSubInfo?.itemLabel || activeFilter.itemLabel}
+                      </span>
+                    </li>
+                  </>
+                )}
+
+                {isInvalidSelection && (
+                  <>
+                    <li aria-hidden="true">
+                      <ChevronRight size={12} style={{ color: "#B8AEA6" }} />
+                    </li>
+                    <li>
+                      <span
+                        aria-current="page"
+                        style={{ color: "#D44515", fontWeight: 600 }}
+                      >
+                        Not Found
+                      </span>
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
+          )}
+
+          {/* Category / Subcategory / Catalogue Page Header */}
           <div
             className="feat-heading"
             style={{
-              marginBottom: "clamp(22px, 3.5vw, 36px)",
+              marginBottom: "clamp(20px, 3.2vw, 32px)",
               padding: "0 2px",
             }}
           >
-            <span
-              style={{
-                display: "block",
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: "italic",
-                fontSize: "clamp(17px, 1.6vw, 21px)",
-                fontWeight: 500,
-                color: "#D44515",
-                marginBottom: 6,
-              }}
-            >
-              The ZoOwill Collection
-            </span>
+            <div className="zw-header-meta-row">
+              <span
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontStyle: "italic",
+                  fontSize: "clamp(17px, 1.6vw, 21px)",
+                  fontWeight: 500,
+                  color: "#D44515",
+                }}
+              >
+                {scopeEyebrow}
+              </span>
+
+              {!isInvalidSelection && (
+                <span className="zw-count-badge">
+                  {baseList.length} {baseList.length === 1 ? "product" : "products"}
+                </span>
+              )}
+            </div>
 
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "clamp(30px, 4.8vw, 54px)",
+                fontSize: "clamp(30px, 4.8vw, 52px)",
                 fontWeight: 400,
                 color: "#1A1715",
                 lineHeight: 1.1,
@@ -676,7 +1104,7 @@ export default function FeaturedCatalogue({ onView }) {
                 marginBottom: 10,
               }}
             >
-              Explore the Full Range
+              {scopeLabel}
             </h2>
 
             <p
@@ -685,17 +1113,18 @@ export default function FeaturedCatalogue({ onView }) {
                 fontSize: "clamp(13px, 1.05vw, 14.5px)",
                 color: "#736B65",
                 lineHeight: 1.62,
-                maxWidth: 620,
+                maxWidth: 660,
               }}
             >
-              From handcrafted Kashmiri Kathis and English saddlery to everyday stable essentials — browse our complete equestrian catalogue built for modern horse care.
+              {scopeDescription}
             </p>
           </div>
 
           <div className="zw-toolbar-card">
+            {/* Main Category Switcher Tabs */}
             <div ref={tabsWrapRef} className="zw-cat-tabs-scroll">
               {CATALOGUE_TABS.map((cat) => {
-                const isActive = activeCategory === cat.id;
+                const isActive = !activeFilter.isInvalidCategory && activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
@@ -713,6 +1142,71 @@ export default function FeaturedCatalogue({ onView }) {
               })}
             </div>
 
+            {/* Subcategory Chips inside a Category View */}
+            {subcategoryChips.length > 0 && activeCategoryObj && (
+              <div className="zw-subcat-strip">
+                <span className="zw-subcat-label">
+                  Subcategories in {activeCategoryObj.label}
+                </span>
+                <div className="zw-cat-tabs-scroll">
+                  <button
+                    type="button"
+                    onClick={clearSubFilter}
+                    className={`zw-subpill-btn ${!activeFilter.subId ? "active" : ""}`}
+                  >
+                    <span>All {activeCategoryObj.label}</span>
+                    <span className="zw-subpill-count">
+                      {categoryCounts[activeCategory] || 0}
+                    </span>
+                  </button>
+
+                  {subcategoryChips.map((chip) => {
+                    const isChipActive =
+                      activeFilter.subId === chip.id ||
+                      (Boolean(resolvedColumnId) && resolvedColumnId === chip.id);
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        onClick={() => handleSubcategoryChange(chip.id)}
+                        className={`zw-subpill-btn ${isChipActive ? "active" : ""}`}
+                      >
+                        <span>{chip.label}</span>
+                        <span className="zw-subpill-count">{chip.count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Deeper generic subcategory chips within the active column group */}
+                {secondarySubPills.length > 0 && (
+                  <div
+                    className="zw-cat-tabs-scroll"
+                    style={{ marginTop: 8, paddingTop: 6 }}
+                  >
+                    {secondarySubPills.map((pill) => {
+                      const isPillActive = activeFilter.subId === pill.id;
+                      return (
+                        <button
+                          key={pill.id}
+                          type="button"
+                          onClick={() => handleSubcategoryChange(pill.id)}
+                          className={`zw-chip-toggle ${isPillActive ? "active" : ""}`}
+                          style={{ fontSize: 10.5, padding: "5px 11px" }}
+                        >
+                          <span>{pill.label}</span>
+                          <span style={{ opacity: 0.72, marginLeft: 5 }}>
+                            ({pill.count})
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Scoped Search, Quick Filters & Sort */}
             <div className="zw-controls-row">
               <div className="zw-inline-search">
                 <Search size={14} strokeWidth={1.8} style={{ color: "#D44515", flexShrink: 0 }} />
@@ -723,8 +1217,16 @@ export default function FeaturedCatalogue({ onView }) {
                     setSearchQuery(e.target.value);
                     setVisibleCount(INITIAL_BATCH);
                   }}
-                  placeholder="Filter by saddle, brush, girth, SKU..."
-                  aria-label="Filter catalogue products"
+                  placeholder={
+                    activeCategory !== "all" && !isInvalidSelection
+                      ? `Search within ${scopeLabel}...`
+                      : "Filter by saddle, brush, girth, SKU..."
+                  }
+                  aria-label={
+                    activeCategory !== "all" && !isInvalidSelection
+                      ? `Search within ${scopeLabel}`
+                      : "Filter catalogue products"
+                  }
                   style={{
                     flex: 1,
                     minWidth: 0,
@@ -852,6 +1354,7 @@ export default function FeaturedCatalogue({ onView }) {
               </div>
             </div>
 
+            {/* Results Counter, Active Sub-Chip & Scoped Clear Filters */}
             <div
               style={{
                 display: "flex",
@@ -881,9 +1384,12 @@ export default function FeaturedCatalogue({ onView }) {
                     {filtered.length}
                   </strong>{" "}
                   products
+                  {activeCategory !== "all" && !isInvalidSelection && (
+                    <span> in {scopeLabel}</span>
+                  )}
                 </p>
 
-                {activeFilter.itemLabel && (
+                {activeFilter.subId && !isInvalidSelection && (
                   <span
                     style={{
                       display: "inline-flex",
@@ -901,7 +1407,7 @@ export default function FeaturedCatalogue({ onView }) {
                   >
                     <span>
                       {activeCategoryObj ? `${activeCategoryObj.label} › ` : ""}
-                      {activeFilter.itemLabel}
+                      {activeSubInfo?.itemLabel || activeFilter.itemLabel}
                     </span>
                     <button
                       type="button"
@@ -923,10 +1429,10 @@ export default function FeaturedCatalogue({ onView }) {
                 )}
               </div>
 
-              {hasActiveFilters && (
+              {hasToolbarRefinements && (
                 <button
                   type="button"
-                  onClick={resetAllFilters}
+                  onClick={clearToolbarRefinements}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -1039,7 +1545,7 @@ export default function FeaturedCatalogue({ onView }) {
                 background: "#FFFFFF",
                 borderRadius: 24,
                 border: "1px solid rgba(231, 174, 175, 0.45)",
-                maxWidth: 520,
+                maxWidth: 540,
                 margin: "0 auto",
                 boxShadow: "0 20px 50px -15px rgba(26, 23, 21, 0.08)",
               }}
@@ -1053,9 +1559,11 @@ export default function FeaturedCatalogue({ onView }) {
                   marginBottom: 8,
                 }}
               >
-                {activeFilter.requiresConfirmation && activeFilter.itemLabel
-                  ? `${activeFilter.itemLabel} — Coming Soon`
-                  : "No Matching Products Found"}
+                {isInvalidSelection
+                  ? "Category or Subcategory Not Found"
+                  : isComingSoonEmpty
+                    ? `${activeSubInfo?.itemLabel || activeFilter.itemLabel} — Coming Soon`
+                    : "No Matching Products Found"}
               </h3>
               <p
                 style={{
@@ -1066,9 +1574,11 @@ export default function FeaturedCatalogue({ onView }) {
                   lineHeight: 1.65,
                 }}
               >
-                {activeFilter.requiresConfirmation && activeFilter.itemLabel
-                  ? `Products for ${activeFilter.itemLabel} under ${activeCategoryObj?.label || "this collection"} are coming soon. Enquire on WhatsApp for availability and wholesale details, or browse other equipment in ${activeCategoryObj?.label || "our catalogue"}.`
-                  : "No items matched your current search or filter selection. Reset filters to view the complete ZoOwill equestrian catalogue."}
+                {isInvalidSelection
+                  ? "This category or subcategory link is not recognized in our catalogue. Browse our full collection or view all categories below."
+                  : isComingSoonEmpty
+                    ? `Products for ${activeSubInfo?.itemLabel || activeFilter.itemLabel} under ${activeCategoryObj?.label || "this collection"} are coming soon. Enquire on WhatsApp for wholesale availability, or browse all items in ${activeCategoryObj?.label || "our catalogue"}.`
+                    : `No items in ${scopeLabel} matched your search or price filter. Reset refinements or explore another category.`}
               </p>
 
               <div
@@ -1079,16 +1589,20 @@ export default function FeaturedCatalogue({ onView }) {
                   gap: 12,
                 }}
               >
-                {activeFilter.requiresConfirmation && activeFilter.itemLabel && (
+                {isComingSoonEmpty && (
                   <a
-                    href={buildCategoryWhatsAppUrl(activeFilter.itemLabel)}
+                    href={buildCategoryWhatsAppUrl(
+                      activeSubInfo?.itemLabel || activeFilter.itemLabel
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-terra"
                     style={{ textDecoration: "none" }}
                   >
                     <MessageCircle size={15} strokeWidth={1.9} />
-                    <span>Enquire About {activeFilter.itemLabel}</span>
+                    <span>
+                      Enquire About {activeSubInfo?.itemLabel || activeFilter.itemLabel}
+                    </span>
                   </a>
                 )}
 
@@ -1100,19 +1614,29 @@ export default function FeaturedCatalogue({ onView }) {
                     gap: 10,
                   }}
                 >
-                  {activeFilter.itemLabel && activeCategory !== "all" && (
+                  {hasToolbarRefinements && !isInvalidSelection && (
+                    <button
+                      type="button"
+                      onClick={clearToolbarRefinements}
+                      className="zw-chip-toggle active"
+                    >
+                      Clear Search &amp; Filters
+                    </button>
+                  )}
+
+                  {activeFilter.subId && activeCategory !== "all" && activeCategoryObj && (
                     <button
                       type="button"
                       onClick={clearSubFilter}
                       className="zw-chip-toggle active"
                     >
-                      View All {activeCategoryObj?.label}
+                      View All {activeCategoryObj.label}
                     </button>
                   )}
 
                   <button
                     type="button"
-                    onClick={resetAllFilters}
+                    onClick={resetToAllCatalogue}
                     className="zw-chip-toggle"
                   >
                     View All {products.length} Products

@@ -36,7 +36,7 @@ export default function ProductCard({ product, onView }) {
           ? "0 24px 60px -10px rgba(26,23,21,0.12)"
           : "0 4px 20px -6px rgba(26,23,21,0.06)",
         transform: hovered ? "translateY(-5px)" : "translateY(0)",
-        transition: "all 0.38s cubic-bezier(0.22,1,0.36,1)",
+        transition: "transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease, border-color 0.25s ease",
         cursor: "pointer",
       }}
       onMouseEnter={() => setHovered(true)}
@@ -66,6 +66,8 @@ export default function ProductCard({ product, onView }) {
           <img
             src={displayImage}
             alt={`${displayName} — ${categoryLabel}`}
+            loading="lazy"
+            decoding="async"
             onError={handleImageError}
             style={{
               width: "100%",

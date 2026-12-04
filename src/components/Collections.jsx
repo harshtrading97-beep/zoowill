@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../data/products";
-import { navigateToCatalogueFilter } from "../data/navigation";
+import { buildCatalogueHash, navigateToCatalogueFilter } from "../data/navigation";
 import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
 import horseProtectionRugsImg from "../assets/horse-protection-&-rugs.webp";
 
@@ -14,12 +14,12 @@ const COLLECTIONS = [
     num: "01",
     tag: "Artisan Leatherwork",
     category: "saddles",
-    title: "The Saddlery\n& Harness Edit",
-    sub: "A curated selection of English dressage & jumping saddles, traditional brass-fitted Kashmiri Kathis, and heavy driving leather harnesses.",
-    highlights: ["Dressage & Jumping", "Kashmiri Kathis", "Driving Harnesses"],
+    title: "The Saddlery\n& Kathi Edit",
+    sub: "A curated selection of English dressage & jumping saddles, cushioned bareback sets, and traditional brass-fitted Kashmiri Kathis.",
+    highlights: ["Dressage & Jumping", "Kashmiri Kathis", "Bareback Sets"],
     image: saddlesKathisImg,
     cta: "Explore Saddlery",
-    href: "#featured",
+    href: buildCatalogueHash({ categoryId: "saddles" }),
   },
   {
     num: "02",

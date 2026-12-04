@@ -4,7 +4,6 @@ import { handleImageError } from "../data/products";
 import {
   buildCatalogueHash,
   buildCategoryWhatsAppUrl,
-  getColumnProductIds,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../data/navigation";
@@ -34,13 +33,12 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
   };
 
   const handleHeadingSelect = (categoryId, column) => {
-    const columnIds = getColumnProductIds(column);
     navigateToCatalogueFilter({
       categoryId,
       subId: column.id,
       heading: column.heading,
       itemLabel: column.heading,
-      productIds: columnIds.length > 0 ? columnIds : null,
+      productIds: null,
     });
     onClose?.();
   };
@@ -57,7 +55,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
       subId: leafItem.id,
       heading: column.heading,
       itemLabel: leafItem.label,
-      productIds: Array.isArray(leafItem.productIds) ? leafItem.productIds : [],
+      productIds: null,
       requiresConfirmation: Boolean(leafItem.requiresConfirmation),
     });
   };
@@ -70,6 +68,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
       role="region"
       aria-label={`${item.label} submenu`}
       aria-hidden={!isOpen}
+      data-lenis-prevent="true"
       className={`zw-mega-panel ${isOpen ? "is-open" : ""}`}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}

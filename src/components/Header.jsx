@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Search, Menu, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
 import { WHATSAPP_ENQUIRY_URL, navigateToCatalogueFilter } from "../data/navigation";
+import { smoothScrollTo } from "../utils/smoothScroll";
 import Navbar from "./Navbar";
 import SearchOverlay from "./SearchOverlay";
 
@@ -444,7 +445,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
                 { categoryId: "all", subId: null, itemLabel: null, productIds: null },
                 { scroll: false, updateUrl: true }
               );
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              smoothScrollTo(0);
             }}
             className="zw-brand-logo-link"
             aria-label="ZoOwill Equestrian Home"

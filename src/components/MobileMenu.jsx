@@ -1,15 +1,17 @@
 // Mobile & Tablet Accordion Navigation Drawer driven by centralized NAV_CATEGORIES.
 import { useEffect, useState } from "react";
 import { X, ChevronDown, ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
+import { products } from "../data/products";
 import {
   NAV_CATEGORIES,
   WHATSAPP_ENQUIRY_URL,
   buildCatalogueHash,
   buildCategoryWhatsAppUrl,
-  getColumnProductIds,
+  getCategoryProductCount,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../data/navigation";
+import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
 import CategoryLink from "./CategoryLink";
 import "./Navigation.css";
 
@@ -22,6 +24,7 @@ export default function MobileMenu({ isOpen, onClose }) {
     const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    acquireScrollLock("mobile-menu");
 
     const handleKey = (e) => {
       if (e.key === "Escape") onClose?.();
@@ -29,6 +32,7 @@ export default function MobileMenu({ isOpen, onClose }) {
     window.addEventListener("keydown", handleKey);
 
     return () => {
+      releaseScrollLock("mobile-menu");
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
       window.removeEventListener("keydown", handleKey);
@@ -58,7 +62,7 @@ export default function MobileMenu({ isOpen, onClose }) {
         subId: item.id,
         heading: col.heading,
         itemLabel: item.label,
-        productIds: Array.isArray(item.productIds) ? item.productIds : [],
+        productIds: null,
         requiresConfirmation: Boolean(item.requiresConfirmation),
       });
     }, 180);
@@ -132,6 +136,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             const isExpanded = expandedId === cat.id;
             const panelId = `zw-mob-panel-${cat.id}`;
             const catHref = buildCatalogueHash({ categoryId: cat.id });
+            const catCount = getCategoryProductCount(products, cat.id);
 
             return (
               <div key={cat.id} className="zw-mob-acc-item">
@@ -188,7 +193,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                       }}
                       className="zw-mob-all-pill"
                     >
-                      <span>View All {cat.label}</span>
+                      <span>View All {cat.label} ({catCount})</span>
                       <ArrowRight size={13} strokeWidth={2} />
                     </a>
 
@@ -228,7 +233,6 @@ export default function MobileMenu({ isOpen, onClose }) {
                     ) : (
                       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                         {cat.columns.map((col) => {
-                          const columnIds = getColumnProductIds(col);
                           return (
                             <div key={col.id}>
                               <a
@@ -240,7 +244,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                                     subId: col.id,
                                     heading: col.heading,
                                     itemLabel: col.heading,
-                                    productIds: columnIds.length > 0 ? columnIds : null,
+                                    productIds: null,
                                   });
                                 }}
                                 className="zw-mob-group-heading"

@@ -11,11 +11,11 @@ import {
   Phone,
 } from "lucide-react";
 import {
-  EXTRA_SUBFILTERS,
   buildCatalogueHash,
   navigateToCatalogueFilter,
   resolveSubFilterById,
 } from "../data/navigation";
+import { smoothScrollTo } from "../utils/smoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,10 +105,7 @@ export default function Footer() {
     if (link.cat) {
       e.preventDefault();
       if (link.subId) {
-        const resolved =
-          EXTRA_SUBFILTERS[link.subId]
-            ? { ...EXTRA_SUBFILTERS[link.subId], subId: link.subId }
-            : resolveSubFilterById(link.subId, link.cat);
+        const resolved = resolveSubFilterById(link.subId, link.cat);
         if (resolved) {
           navigateToCatalogueFilter(resolved);
           return;
@@ -125,7 +122,7 @@ export default function Footer() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0);
   };
 
   return (
@@ -635,7 +632,18 @@ export default function Footer() {
           <div className="zw-footer-main">
             {/* Brand Column */}
             <div className="zw-footer-brand-box">
-              <a href="#" style={{ display: "inline-block", marginBottom: 14 }}>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToCatalogueFilter(
+                    { categoryId: "all", subId: null, itemLabel: null, productIds: null },
+                    { scroll: false, updateUrl: true }
+                  );
+                  scrollToTop();
+                }}
+                style={{ display: "inline-block", marginBottom: 14 }}
+              >
                 <img
                   src="/logo.jpeg"
                   alt="ZoOwill Equestrian"
@@ -715,6 +723,14 @@ export default function Footer() {
                     aria-label={label}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    onClick={
+                      href === "#featured"
+                        ? (e) => {
+                            e.preventDefault();
+                            navigateToCatalogueFilter({ categoryId: "all" });
+                          }
+                        : undefined
+                    }
                     className="zw-social-btn"
                   >
                     <Icon size={15} strokeWidth={1.7} />

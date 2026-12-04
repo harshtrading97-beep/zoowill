@@ -4,8 +4,10 @@ import { products, handleImageError, formatPrice } from "../data/products";
 import {
   NAV_CATEGORIES,
   getCategoryLabel,
+  getProductPrimarySubcategory,
   navigateToCatalogueFilter,
 } from "../data/navigation";
+import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
 
 function jumpToCategory(catId, closeSearch) {
   closeSearch();
@@ -37,9 +39,11 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
     const prevHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    acquireScrollLock("search-overlay");
     const timer = setTimeout(() => inputRef.current?.focus(), 140);
     return () => {
       clearTimeout(timer);
+      releaseScrollLock("search-overlay");
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
     };
@@ -70,9 +74,12 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
     const matches = products.filter((p) => {
       const inName = p.name?.toLowerCase().includes(q);
       const inDesc = p.description?.toLowerCase().includes(q);
+      const primarySub = getProductPrimarySubcategory(p);
       const inCat =
         p.category?.toLowerCase().includes(q) ||
         getCategoryLabel(p.category).toLowerCase().includes(q) ||
+        (primarySub?.label && primarySub.label.toLowerCase().includes(q)) ||
+        p.subcategories?.some((s) => s.toLowerCase().includes(q)) ||
         matchingCategoryIds.some((cat) => cat.matchProduct?.(p));
       const inSku = p.sku?.toLowerCase().includes(q);
       const inAsin = p.asin?.toLowerCase().includes(q);
@@ -520,6 +527,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                 {results.map((p, idx) => {
                   const categoryLabel = getCategoryLabel(p.category);
+                  const primarySub = getProductPrimarySubcategory(p);
                   const isHighlighted = idx === activeIndex;
                   return (
                     <button
@@ -586,6 +594,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                               }}
                             >
                               · {categoryLabel}
+                              {primarySub ? ` / ${primarySub.label}` : ""}
                             </span>
                           </p>
                         </div>
