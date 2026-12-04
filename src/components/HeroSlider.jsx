@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { handleImageError } from "../data/products";
+import { buildCatalogueHash, navigateToCatalogueFilter } from "../data/navigation";
 
 import hero1 from "../assets/hero1.webp";
 import hero2 from "../assets/hero2.webp";
@@ -14,7 +15,7 @@ const SLIDES = [
     eyebrow: "Indian Saddlemaking & Equestrian Craft",
     headline: ["Crafted with Purpose.", "Made for Every Ride."],
     sub: "A considered collection of saddles, leather harnesses, and stable essentials — uniting traditional Indian craftsmanship with modern horse care.",
-    cta1: { label: "Explore the Collection", href: "#featured" },
+    cta1: { label: "Explore the Collection", href: "#featured", filterCategory: "all" },
     cta2: { label: "Best Sellers", href: "#bestsellers" },
     image: hero1,
   },
@@ -23,8 +24,8 @@ const SLIDES = [
     eyebrow: "For the Arena, the Track & Beyond",
     headline: ["Ready for the", "Ride Ahead."],
     sub: "From dressage and jumping saddles to polo and endurance tack, discover riding equipment engineered for balance and control.",
-    cta1: { label: "Riding Equipment", href: "#featured" },
-    cta2: { label: "Browse Saddlery", href: "#featured" },
+    cta1: { label: "Riding Equipment", href: buildCatalogueHash({ categoryId: "rider" }), filterCategory: "rider" },
+    cta2: { label: "Browse Saddlery", href: buildCatalogueHash({ categoryId: "saddles" }), filterCategory: "saddles" },
     image: hero2,
   },
   {
@@ -32,8 +33,8 @@ const SLIDES = [
     eyebrow: "Essentials for Every Stable",
     headline: ["Thoughtful Care.", "From Head to Hoof."],
     sub: "Practical essentials for daily horse care, including waterproof turnout rugs, padded halters, grooming tools, and protective gear.",
-    cta1: { label: "Explore Horse Care", href: "#featured" },
-    cta2: { label: "View Catalogue", href: "#featured" },
+    cta1: { label: "Explore Horse Care", href: buildCatalogueHash({ categoryId: "grooming" }), filterCategory: "grooming" },
+    cta2: { label: "View Catalogue", href: "#featured", filterCategory: "all" },
     image: hero3,
   },
   {
@@ -41,7 +42,7 @@ const SLIDES = [
     eyebrow: "Master Artisan Heritage",
     headline: ["Uncompromising", "Leather Quality."],
     sub: "Handcrafted drum-dyed leather goods built to enduring equestrian standards with solid brass and stainless steel fittings.",
-    cta1: { label: "Full Catalogue", href: "#featured" },
+    cta1: { label: "Full Catalogue", href: "#featured", filterCategory: "all" },
     cta2: {
       label: "Enquire on WhatsApp",
       href: "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.",
@@ -55,13 +56,13 @@ const INTERVAL = 4200;
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused]   = useState(false);
+  const [paused, setPaused] = useState(false);
   const [progKey, setProgKey] = useState(0);
 
-  const contentRef  = useRef(null);
+  const contentRef = useRef(null);
   const intervalRef = useRef(null);
   const touchStartX = useRef(null);
-  const ctx         = useRef(null);
+  const ctx = useRef(null);
 
   const animateIn = () => {
     if (!contentRef.current) return;
@@ -619,7 +620,22 @@ export default function HeroSlider() {
 
             {/* Bespoke Luxury Primary & Secondary CTAs */}
             <div className="hero-ctas zw-hero-cta-group">
-              <a href={slide.cta1.href} className="zw-hero-primary-cta">
+              <a
+                href={slide.cta1.href}
+                onClick={(e) => {
+                  if (slide.cta1.filterCategory) {
+                    e.preventDefault();
+                    navigateToCatalogueFilter({
+                      categoryId: slide.cta1.filterCategory,
+                      subId: null,
+                      heading: null,
+                      itemLabel: null,
+                      productIds: null,
+                    });
+                  }
+                }}
+                className="zw-hero-primary-cta"
+              >
                 <span className="zw-hero-btn-label">{slide.cta1.label}</span>
                 <span className="zw-hero-primary-badge" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2.1} />
@@ -630,6 +646,18 @@ export default function HeroSlider() {
                 href={slide.cta2.href}
                 target={slide.cta2.href.startsWith("http") ? "_blank" : undefined}
                 rel={slide.cta2.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                onClick={(e) => {
+                  if (slide.cta2.filterCategory) {
+                    e.preventDefault();
+                    navigateToCatalogueFilter({
+                      categoryId: slide.cta2.filterCategory,
+                      subId: null,
+                      heading: null,
+                      itemLabel: null,
+                      productIds: null,
+                    });
+                  }
+                }}
                 className="zw-hero-secondary-cta"
               >
                 <span className="zw-hero-btn-label">

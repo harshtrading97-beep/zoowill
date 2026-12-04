@@ -10,14 +10,14 @@ import {
   ShieldCheck,
   Truck,
   Award,
-  Sparkles,
   ChevronRight,
   Layers,
   RotateCcw,
   Share2,
   Check,
 } from "lucide-react";
-import { formatPrice, handleImageError, categories } from "../data/products";
+import { formatPrice, handleImageError } from "../data/products";
+import { getCategoryLabel, normalizeCategoryId } from "../data/navigation";
 import { getReviews } from "../data/reviews";
 
 const COLOR_MAP = {
@@ -57,7 +57,7 @@ function StarRow({ rating = 5, size = 14 }) {
   );
 }
 
-export default function ProductModal({ product, onClose }) {
+export default function ProductModal({ product, onClose, onGoHome, onGoToCategory }) {
   const [selectedColor, setSelectedColor] = useState(product?.colors?.[0] || "Black");
   const [selectedSize, setSelectedSize]   = useState(product?.sizes?.[0] || "Standard");
   const [copied, setCopied]               = useState(false);
@@ -99,12 +99,8 @@ export default function ProductModal({ product, onClose }) {
   }, []);
 
   useEffect(() => {
-    if (product) {
-      setSelectedColor(product.colors?.[0] || "Black");
-      setSelectedSize(product.sizes?.[0] || "Standard");
-      if (scrollContainerRef.current) {
-        scrollContainerRef.current.scrollTop = 0;
-      }
+    if (product && scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
     }
   }, [product]);
 
@@ -122,13 +118,16 @@ export default function ProductModal({ product, onClose }) {
 
   if (!product) return null;
 
-  const reviews = getReviews(product.id, product.category);
-  const avgRating = (
-    reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length
-  ).toFixed(1);
+  const reviews = getReviews(product.id);
+  const hasWrittenReviews = reviews.length > 0;
+  const avgRating = hasWrittenReviews
+    ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
+    : product.rating
+      ? Number(product.rating).toFixed(1)
+      : null;
 
-  const categoryObj = categories.find((c) => c.id === product.category);
-  const categoryLabel = categoryObj ? categoryObj.label : product.category;
+  const categoryId = normalizeCategoryId(product.category);
+  const categoryLabel = getCategoryLabel(product.category);
 
   const waMsg = encodeURIComponent(
     `Hello ZoOwill Equestrian,\n\nI would like to enquire about *${product.name}*:\n` +
@@ -661,8 +660,8 @@ export default function ProductModal({ product, onClose }) {
             <div style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
               <button
                 type="button"
-                onClick={onClose}
-                title="Return to Catalogue"
+                onClick={onGoHome || onClose}
+                title="Go to Home"
                 style={{
                   background: "none",
                   border: "none",
@@ -685,13 +684,13 @@ export default function ProductModal({ product, onClose }) {
               </button>
 
               <nav className="zw-pm-breadcrumb" aria-label="Breadcrumb">
-                <button type="button" onClick={onClose} className="zw-pm-crumb-btn">
+                <button type="button" onClick={onGoHome || onClose} className="zw-pm-crumb-btn">
                   Home
                 </button>
                 <ChevronRight size={12} style={{ color: "#B8AEA6", flexShrink: 0 }} />
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={() => (onGoToCategory ? onGoToCategory(categoryId) : onClose())}
                   className="zw-pm-crumb-btn"
                   style={{ textTransform: "uppercase", letterSpacing: "0.06em" }}
                 >
@@ -747,7 +746,7 @@ export default function ProductModal({ product, onClose }) {
             <div className="zw-pm-stage">
               <img
                 src={product.image}
-                alt={product.name}
+                alt={`${product.name} — ${categoryLabel}`}
                 onError={handleImageError}
                 className="zw-pm-stage-img"
               />
@@ -804,44 +803,58 @@ export default function ProductModal({ product, onClose }) {
                 </span>
               </div>
 
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: 14,
-                  left: 14,
-                  zIndex: 4,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 7,
-                  padding: "6px 13px",
-                  borderRadius: 100,
-                  background: "rgba(255, 255, 255, 0.94)",
-                  backdropFilter: "blur(10px)",
-                  border: "1px solid rgba(231, 174, 175, 0.5)",
-                  boxShadow: "0 6px 18px rgba(26, 23, 21, 0.12)",
-                }}
-              >
-                <StarRow rating={Number(avgRating)} size={13} />
-                <span
+              {avgRating && (
+                <div
                   style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    color: "#1A1715",
+                    position: "absolute",
+                    bottom: 14,
+                    left: 14,
+                    zIndex: 4,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 7,
+                    padding: "6px 13px",
+                    borderRadius: 100,
+                    background: "rgba(255, 255, 255, 0.94)",
+                    backdropFilter: "blur(10px)",
+                    border: "1px solid rgba(231, 174, 175, 0.5)",
+                    boxShadow: "0 6px 18px rgba(26, 23, 21, 0.12)",
                   }}
                 >
-                  {avgRating}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 10.5,
-                    color: "#736B65",
-                  }}
-                >
-                  ({reviews.length} Verified)
-                </span>
-              </div>
+                  <StarRow rating={Number(avgRating)} size={13} />
+                  <span
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      color: "#1A1715",
+                    }}
+                  >
+                    {avgRating}
+                  </span>
+                  {hasWrittenReviews ? (
+                    <span
+                      style={{
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontSize: 10.5,
+                        color: "#736B65",
+                      }}
+                    >
+                      ({reviews.length} Verified)
+                    </span>
+                  ) : product.reviewCount ? (
+                    <span
+                      style={{
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontSize: 10.5,
+                        color: "#736B65",
+                      }}
+                    >
+                      ({product.reviewCount} on Amazon)
+                    </span>
+                  ) : null}
+                </div>
+              )}
             </div>
 
             <div className="zw-pm-assurance">
@@ -955,28 +968,34 @@ export default function ProductModal({ product, onClose }) {
                 </p>
               )}
 
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <StarRow rating={Number(avgRating)} size={14} />
-                <span
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: "#1A1715",
-                  }}
-                >
-                  {avgRating}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 12,
-                    color: "#736B65",
-                  }}
-                >
-                  ({reviews.length} Verified Customer Reviews)
-                </span>
-              </div>
+              {avgRating && (
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <StarRow rating={Number(avgRating)} size={14} />
+                  <span
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: "#1A1715",
+                    }}
+                  >
+                    {avgRating}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 12,
+                      color: "#736B65",
+                    }}
+                  >
+                    {hasWrittenReviews
+                      ? `(${reviews.length} Verified Customer Reviews)`
+                      : product.reviewCount
+                        ? `(${product.reviewCount} Amazon ratings)`
+                        : "(No reviews yet)"}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="zw-pm-price-box">
@@ -1339,141 +1358,187 @@ export default function ProductModal({ product, onClose }) {
                       marginTop: 3,
                     }}
                   >
-                    Verified feedback from riders &amp; stables across India
+                    Product-specific buyer feedback
                   </p>
                 </div>
 
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <StarRow rating={Number(avgRating)} size={13} />
-                    <span
-                      style={{
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 14,
-                        fontWeight: 700,
-                        color: "#1A1715",
-                      }}
-                    >
-                      {avgRating}
-                    </span>
-                  </div>
-                  <span
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 10,
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: "#D44515",
-                    }}
-                  >
-                    Authentic Feedback
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                {reviews.map((rev, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      padding: "14px 16px",
-                      borderRadius: 16,
-                      background: "#FAF8F5",
-                      border: "1px solid rgba(231, 174, 175, 0.35)",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: 8,
-                        marginBottom: 8,
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                        <div
-                          style={{
-                            width: 30,
-                            height: 30,
-                            borderRadius: "50%",
-                            background: "#1A1715",
-                            color: "#FAF8F5",
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 10.5,
-                            fontWeight: 700,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                          }}
-                        >
-                          {rev.reviewer.avatar.slice(0, 2)}
-                        </div>
-                        <span
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 12.5,
-                            fontWeight: 700,
-                            color: "#1A1715",
-                          }}
-                        >
-                          {rev.reviewer.name}
-                        </span>
-                      </div>
-
+                {hasWrittenReviews && avgRating && (
+                  <div style={{ textAlign: "right" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      <StarRow rating={Number(avgRating)} size={13} />
                       <span
                         style={{
                           fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontSize: 11,
-                          color: "#8C827A",
+                          fontSize: 14,
+                          fontWeight: 700,
+                          color: "#1A1715",
                         }}
                       >
-                        {rev.date}
+                        {avgRating}
                       </span>
                     </div>
-
-                    <p
+                    <span
                       style={{
                         fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 12.5,
-                        lineHeight: 1.6,
-                        color: "#524A44",
-                        marginBottom: 10,
+                        fontSize: 10,
+                        fontWeight: 600,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#D44515",
                       }}
                     >
-                      &ldquo;{rev.comment}&rdquo;
-                    </p>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: 6,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 11,
-                        color: "#736B65",
-                      }}
-                    >
-                      <span>{rev.reviewer.location}</span>
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          color: "#2E7D32",
-                          fontWeight: 600,
-                        }}
-                      >
-                        <CheckCircle size={11} /> Verified Buyer
-                      </span>
-                    </div>
+                      Verified Reviews
+                    </span>
                   </div>
-                ))}
+                )}
               </div>
+
+              {hasWrittenReviews ? (
+                <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                  {reviews.map((rev, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        padding: "14px 16px",
+                        borderRadius: 16,
+                        background: "#FAF8F5",
+                        border: "1px solid rgba(231, 174, 175, 0.35)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: 8,
+                          marginBottom: 8,
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+                          <div
+                            style={{
+                              width: 30,
+                              height: 30,
+                              borderRadius: "50%",
+                              background: "#1A1715",
+                              color: "#FAF8F5",
+                              fontFamily: "'Plus Jakarta Sans', sans-serif",
+                              fontSize: 10.5,
+                              fontWeight: 700,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {rev.reviewer.avatar.slice(0, 2)}
+                          </div>
+                          <span
+                            style={{
+                              fontFamily: "'Plus Jakarta Sans', sans-serif",
+                              fontSize: 12.5,
+                              fontWeight: 700,
+                              color: "#1A1715",
+                            }}
+                          >
+                            {rev.reviewer.name}
+                          </span>
+                        </div>
+
+                        <span
+                          style={{
+                            fontFamily: "'Plus Jakarta Sans', sans-serif",
+                            fontSize: 11,
+                            color: "#8C827A",
+                          }}
+                        >
+                          {rev.date}
+                        </span>
+                      </div>
+
+                      <p
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontSize: 12.5,
+                          lineHeight: 1.6,
+                          color: "#524A44",
+                          marginBottom: 10,
+                        }}
+                      >
+                        &ldquo;{rev.comment}&rdquo;
+                      </p>
+
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          flexWrap: "wrap",
+                          gap: 6,
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontSize: 11,
+                          color: "#736B65",
+                        }}
+                      >
+                        <span>{rev.reviewer.location}</span>
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            color: "#2E7D32",
+                            fontWeight: 600,
+                          }}
+                        >
+                          <CheckCircle size={11} /> Verified Buyer
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  style={{
+                    padding: "18px 16px",
+                    borderRadius: 16,
+                    background: "#FAF8F5",
+                    border: "1px solid rgba(231, 174, 175, 0.35)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                  }}
+                >
+                  <p
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      color: "#1A1715",
+                    }}
+                  >
+                    No reviews yet
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 12.5,
+                      color: "#6B625C",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    Verified written customer reviews for this specific item have not been published on the site yet. You can view buyer ratings on{" "}
+                    <a
+                      href={product.amazonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#D44515", fontWeight: 600, textDecoration: "underline" }}
+                    >
+                      Amazon India
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </main>

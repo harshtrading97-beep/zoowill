@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, MoveLeft, MoveRight, Star } from "lucide-react";
 import { bestSellers, formatPrice, handleImageError } from "../data/products";
+import { getCategoryLabel, navigateToCatalogueFilter } from "../data/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -750,7 +751,14 @@ export default function BestSellers({ onView }) {
               </button>
             </div>
 
-            <a href="#featured" className="zw-bs-explore-btn">
+            <a
+              href="#featured"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToCatalogueFilter({ categoryId: "all" });
+              }}
+              className="zw-bs-explore-btn"
+            >
               <span style={{ position: "relative", zIndex: 2 }}>Explore All</span>
               <span className="zw-bs-explore-badge" aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={2.1} />
@@ -774,7 +782,7 @@ export default function BestSellers({ onView }) {
                 <div className="zw-bs-img-wrap">
                   <img
                     src={product.image}
-                    alt={product.name}
+                    alt={`${product.name} — ${getCategoryLabel(product.category)}`}
                     loading="lazy"
                     onError={handleImageError}
                     className="zw-bs-img"
@@ -795,7 +803,7 @@ export default function BestSellers({ onView }) {
 
                 <div className="zw-bs-body">
                   <div className="zw-bs-meta-row">
-                    <span className="zw-bs-cat">{product.category}</span>
+                    <span className="zw-bs-cat">{getCategoryLabel(product.category)}</span>
                     {product.discount && (
                       <span className="zw-bs-discount">{product.discount}</span>
                     )}

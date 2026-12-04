@@ -2,7 +2,13 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
-import { categoryShowcase, handleImageError } from "../data/products";
+import { products, handleImageError } from "../data/products";
+import {
+  NAV_CATEGORIES,
+  buildCatalogueHash,
+  getCategoryProductCount,
+  navigateToCatalogueFilter,
+} from "../data/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,12 +56,13 @@ export default function CategoryShowcase() {
 
   const handleCategoryClick = (e, catId) => {
     e.preventDefault();
-    const el = document.getElementById("featured");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    try {
-      sessionStorage.setItem("zw_cat", catId);
-    } catch (_) {}
-    window.dispatchEvent(new CustomEvent("zw:filterCategory", { detail: catId }));
+    navigateToCatalogueFilter({
+      categoryId: catId,
+      subId: null,
+      heading: null,
+      itemLabel: null,
+      productIds: null,
+    });
   };
 
   return (
@@ -95,8 +102,8 @@ export default function CategoryShowcase() {
         }
         @media (min-width: 1040px) {
           .zw-cat-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
           }
         }
 
@@ -407,7 +414,7 @@ export default function CategoryShowcase() {
               marginBottom: 8,
             }}
           >
-            The Eight Disciplines
+            The Ten Collections
           </span>
 
           <h2
@@ -439,87 +446,92 @@ export default function CategoryShowcase() {
         </div>
 
         <div className="zw-cat-grid">
-          {categoryShowcase.map((cat, idx) => (
-            <a
-              key={cat.id}
-              href="#featured"
-              onClick={(e) => handleCategoryClick(e, cat.id)}
-              className="cat-card zw-cat-card"
-            >
-              <div className="zw-cat-media">
-                <img
-                  src={cat.image}
-                  alt={cat.label}
-                  onError={handleImageError}
-                  className="zw-cat-img"
-                />
+          {NAV_CATEGORIES.map((cat) => {
+            const count = getCategoryProductCount(products, cat.id);
+            return (
+              <a
+                key={cat.id}
+                href={buildCatalogueHash({ categoryId: cat.id })}
+                onClick={(e) => handleCategoryClick(e, cat.id)}
+                className="cat-card zw-cat-card"
+              >
+                <div className="zw-cat-media">
+                  <img
+                    src={cat.featured?.img}
+                    alt={`${cat.label} — ZoOwill Equestrian Collection`}
+                    onError={handleImageError}
+                    className="zw-cat-img"
+                  />
 
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(180deg, rgba(22,19,17,0.28) 0%, rgba(22,19,17,0.06) 44%, rgba(22,19,17,0.78) 100%)",
-                    pointerEvents: "none",
-                  }}
-                />
-
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 10,
-                    left: 10,
-                    right: 10,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 6,
-                    zIndex: 2,
-                  }}
-                >
-                  <span
+                  <div
                     style={{
-                      fontFamily: "'Cormorant Garamond', serif",
-                      fontStyle: "italic",
-                      fontSize: 14,
-                      fontWeight: 600,
-                      color: "rgba(255, 255, 255, 0.94)",
-                      textShadow: "0 1px 4px rgba(0,0,0,0.35)",
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(180deg, rgba(22,19,17,0.28) 0%, rgba(22,19,17,0.06) 44%, rgba(22,19,17,0.78) 100%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: 10,
+                      left: 10,
+                      right: 10,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 6,
+                      zIndex: 2,
                     }}
                   >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                    <span
+                      style={{
+                        fontFamily: "'Cormorant Garamond', serif",
+                        fontStyle: "italic",
+                        fontSize: 14,
+                        fontWeight: 600,
+                        color: "rgba(255, 255, 255, 0.94)",
+                        textShadow: "0 1px 4px rgba(0,0,0,0.35)",
+                      }}
+                    >
+                      {cat.num}
+                    </span>
 
-                  <span className="zw-cat-pill">Explore</span>
+                    <span className="zw-cat-pill">
+                      {count} {count === 1 ? "Item" : "Items"}
+                    </span>
+                  </div>
+
+                  <h3
+                    style={{
+                      position: "absolute",
+                      bottom: 10,
+                      left: 12,
+                      right: 12,
+                      margin: 0,
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontSize: "clamp(17px, 1.65vw, 20px)",
+                      fontWeight: 500,
+                      color: "#FFFFFF",
+                      lineHeight: 1.18,
+                      zIndex: 2,
+                    }}
+                  >
+                    {cat.label}
+                  </h3>
                 </div>
 
-                <h3
-                  style={{
-                    position: "absolute",
-                    bottom: 10,
-                    left: 12,
-                    right: 12,
-                    margin: 0,
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontSize: "clamp(17px, 1.9vw, 22px)",
-                    fontWeight: 500,
-                    color: "#FFFFFF",
-                    lineHeight: 1.18,
-                    zIndex: 2,
-                  }}
-                >
-                  {cat.label}
-                </h3>
-              </div>
-
-              <div className="zw-cat-body">
-                <p className="zw-cat-desc">{cat.description}</p>
-                <span className="zw-cat-arrow" aria-hidden="true">
-                  <ArrowUpRight size={14} strokeWidth={1.8} />
-                </span>
-              </div>
-            </a>
-          ))}
+                <div className="zw-cat-body">
+                  <p className="zw-cat-desc">{cat.shortDesc}</p>
+                  <span className="zw-cat-arrow" aria-hidden="true">
+                    <ArrowUpRight size={14} strokeWidth={1.8} />
+                  </span>
+                </div>
+              </a>
+            );
+          })}
         </div>
 
         <div className="zw-cat-footer-cta-wrap">

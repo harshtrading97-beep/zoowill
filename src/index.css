@@ -47,6 +47,23 @@ body {
   overflow-x: clip;
 }
 
+/* Fixed header anchor offset & accessible keyboard focus states */
+section[id], footer[id] {
+  scroll-margin-top: 112px;
+}
+@media (min-width: 1024px) {
+  section[id], footer[id] {
+    scroll-margin-top: 158px;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #D44515;
+  outline-offset: 2px;
+}
+
 /* Lenis */
 html.lenis { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto; }
@@ -205,7 +222,7 @@ html.lenis { height: auto; }
   pointer-events: none;
 }
 @media (hover: hover) {
-  .product-card:hover .prod-hover-overlay { opacity: 1; pointer-events: all; }
+  .product-card:hover .prod-hover-overlay { opacity: 1; pointer-events: none; }
 }
 
 @keyframes progressFill { from { width: 0% } to { width: 100% } }

@@ -1,234 +1,12 @@
-import { useState, useEffect, useRef } from "react";
-import { Search, Menu, ChevronDown, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
-import MegaMenu from "./MegaMenu";
+import { useState, useEffect } from "react";
+import { Search, Menu, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
+import { WHATSAPP_ENQUIRY_URL, navigateToCatalogueFilter } from "../data/navigation";
+import Navbar from "./Navbar";
 import SearchOverlay from "./SearchOverlay";
 
-import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
-import harnessesImg from "../assets/harnesses.webp";
-import bridlesBitsImg from "../assets/bridles-&-bits.webp";
-import haltersLeadsImg from "../assets/halters-&-leads.webp";
-import stirrupsGirthsImg from "../assets/stirrups-&-girths.webp";
-import horseProtectionRugsImg from "../assets/horse-protection-&-rugs.webp";
-import groomingStableImg from "../assets/grooming-&-stable.webp";
-import riderApparelImg from "../assets/rider-&-apparel.webp";
-
-const NAV_ITEMS = [
-  {
-    label: "SADDLES & KATHIS",
-    category: "saddles",
-    sub: [
-      {
-        heading: "English & Polo Saddles",
-        items: ['Leather Dressage 18"', "Jumping Saddle", "Polo Heavy Duty Saddle", "Bareback Pad Saddle Set"],
-      },
-      {
-        heading: "Kashmiri Kathis",
-        items: ["Printed Brass Fitting Kathi", 'Plain Leather Kathi 17"', "Handle Support Kathi", "Fleece Lined Panels"],
-      },
-    ],
-    featured: {
-      title: "Artisan Saddlery",
-      sub: "Kashmiri Kathis & Dressage Saddles",
-      img: saddlesKathisImg,
-    },
-  },
-  {
-    label: "HARNESSES",
-    category: "harnesses",
-    sub: [
-      {
-        heading: "Heavy Driving Harnesses",
-        items: [
-          "Single Horse Leather Harness (Cob)",
-          "Double Horse Leather Harness (Cob)",
-          "Heavy Driving Set with Bridle & Reins",
-        ],
-      },
-    ],
-    featured: {
-      title: "Leather Harnesses",
-      sub: "Single & Double Driving Sets",
-      img: harnessesImg,
-    },
-  },
-  {
-    label: "BRIDLES & BITS",
-    category: "bridles",
-    sub: [
-      {
-        heading: "Bridles & Martingales",
-        items: [
-          "Leather Bridle with Crystal Browband",
-          "Biothane Synthetic Bridle",
-          "Leather Breastplate with Reins",
-          "Seeneband Chest Collar",
-        ],
-      },
-      {
-        heading: "Stainless Steel & Iron Bits",
-        items: [
-          "Loose Ring Snaffle Bit",
-          "Chifney Snaffle Bit",
-          "Springkandare with Curb Chain",
-          "Rubber Mouthpiece Bit",
-          "Dual Ring Snaffle Bit",
-        ],
-      },
-    ],
-    featured: {
-      title: "Bridles & Bits",
-      sub: "Precision Tack & Stainless Steel",
-      img: bridlesBitsImg,
-    },
-  },
-  {
-    label: "HALTERS & LEADS",
-    category: "halters",
-    sub: [
-      {
-        heading: "Nylon Padded Halters",
-        items: ["Foal Halter for Baby Horse", "Glitter Horse Halter", "Aztec Pattern 3-Ply Halter", "Fleece Padded Halter"],
-      },
-      {
-        heading: "Rope & Chain Leads",
-        items: [
-          "10 Meter Flat Lead Rope",
-          "8m Cotton-Nylon Handwoven Lead",
-          "Heavy Duty Braided Leash",
-          "Metal Swivel Snap Hook",
-        ],
-      },
-    ],
-    featured: {
-      title: "Halters & Leads",
-      sub: "Reinforced Webbing & Hardware",
-      img: haltersLeadsImg,
-    },
-  },
-  {
-    label: "STIRRUPS & GIRTHS",
-    category: "stirrups",
-    sub: [
-      {
-        heading: "Iron Rakabs & Stirrups",
-        items: ["Aligarh Iron Rakkab", "Aluminium Safety Stirrups", "Leather Stirrup Straps 145cm", "Nylon Stirrup Belts"],
-      },
-      {
-        heading: "Girths & Saddle Pads",
-        items: [
-          "Nylon Fleece Girth",
-          "Race Elastic Girth & Surcingles",
-          "Leather Belly Girth 132cm",
-          "Imported Anti-Slip Saddle Pad",
-          "Quilted & Sweatfree Saddle Pad",
-        ],
-      },
-    ],
-    featured: {
-      title: "Stirrups & Girths",
-      sub: "Aligarh Rakabs & Shock-Absorbing Pads",
-      img: stirrupsGirthsImg,
-    },
-  },
-  {
-    label: "PROTECTION & RUGS",
-    category: "protection",
-    sub: [
-      {
-        heading: "Winter Turnout Rugs / Jhool",
-        items: [
-          '75" Waterproof Winter Jhool',
-          "Neck Cover Turnout Rug",
-          "Fleece Fitted Rain Sheet",
-          "200-250g Fill Winter Coat",
-        ],
-      },
-      {
-        heading: "Boots & Head Protection",
-        items: [
-          "Hoof Boots (S/M/L Sizes)",
-          "Fleece Trim Bell Boots",
-          "Cotton Leg Wraps Bandages",
-          "Blinker Hood Mask with Eye Cups",
-          "Fly Veil Ear Bonnet Sehra",
-        ],
-      },
-    ],
-    featured: {
-      title: "Protection & Rugs",
-      sub: 'Waterproof 75" Jhool & Hoof Boots',
-      img: horseProtectionRugsImg,
-    },
-  },
-  {
-    label: "GROOMING & STABLE",
-    category: "grooming",
-    sub: [
-      {
-        heading: "Grooming Tools",
-        items: [
-          "Wooden Horse Grooming Brush",
-          "Iron Kharara Massage Comb",
-          "Rubber Curry Comb",
-          "6-Ring Stainless Hair Scraper",
-          "Hoof Pick Brush with Horse Head",
-        ],
-      },
-      {
-        heading: "Stable & Farrier Tools",
-        items: [
-          "Slow Feed Hay Net Bag",
-          "Steel Horseshoes Naal (Full Set)",
-          "Hoof Trimming Farrier Knife",
-          "350W Electric Animal Clipper",
-        ],
-      },
-    ],
-    featured: {
-      title: "Grooming & Stable",
-      sub: "Artisan Khararas & Grooming Essentials",
-      img: groomingStableImg,
-    },
-  },
-  {
-    label: "RIDER & APPAREL",
-    category: "rider",
-    sub: [
-      {
-        heading: "Rider Apparel & Armour",
-        items: [
-          "Unisex Riding Breeches Pant",
-          "Body Protector Safety Vest",
-          "Matte Black Protective Helmet",
-          "Men & Women Leather Belt",
-        ],
-      },
-      {
-        heading: "Spurs & Accessories",
-        items: [
-          "Stainless Steel Riding Spurs",
-          "Fiber Styles Riding Spurs with Straps",
-          "Decorative Horse Plume Kalngi",
-        ],
-      },
-    ],
-    featured: {
-      title: "Rider Collection",
-      sub: "Breeches, Vests & Spurs",
-      img: riderApparelImg,
-    },
-  },
-  { label: "OUR STORY", href: "#about" },
-];
-
-const WHATSAPP_ENQUIRY_URL =
-  "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.";
-
 export default function Header({ onMobileMenuOpen, onViewProduct }) {
-  const [scrolled, setScrolled]     = useState(false);
-  const [activeMega, setActiveMega] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const megaTimeout = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -246,28 +24,6 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  const handleNavEnter = (label) => {
-    clearTimeout(megaTimeout.current);
-    setActiveMega(label);
-  };
-  const handleNavLeave = () => {
-    megaTimeout.current = setTimeout(() => setActiveMega(null), 180);
-  };
-  const handleMegaEnter = () => clearTimeout(megaTimeout.current);
-  const handleMegaLeave = () => {
-    megaTimeout.current = setTimeout(() => setActiveMega(null), 180);
-  };
-
-  const handleCategoryNavClick = (catId) => {
-    setActiveMega(null);
-    const el = document.getElementById("featured");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    try {
-      sessionStorage.setItem("zw_cat", catId);
-    } catch (_) { /* noop */ }
-    window.dispatchEvent(new CustomEvent("zw:filterCategory", { detail: catId }));
-  };
 
   return (
     <>
@@ -589,65 +345,6 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
             display: none;
           }
         }
-
-        /* Desktop Category Nav Bar */
-        .zw-cat-nav-bar {
-          display: none;
-        }
-        @media (min-width: 1024px) {
-          .zw-cat-nav-bar {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(14px, 1.8vw, 26px);
-            height: 44px;
-            padding: 0 24px;
-            background: rgba(255, 255, 255, 0.78);
-            border-bottom: 1px solid rgba(231, 174, 175, 0.35);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-          }
-        }
-
-        .zw-nav-trigger {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          height: 100%;
-          background: none;
-          border: none;
-          cursor: pointer;
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 10.5px;
-          font-weight: 600;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: #1A1715;
-          text-decoration: none;
-          white-space: nowrap;
-          transition: color 0.2s ease;
-        }
-        .zw-nav-trigger:hover,
-        .zw-nav-trigger.is-active {
-          color: #D44515;
-        }
-        .zw-nav-trigger::after {
-          content: "";
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 2px;
-          background: #D44515;
-          transform: scaleX(0);
-          transform-origin: center;
-          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .zw-nav-trigger:hover::after,
-        .zw-nav-trigger.is-active::after {
-          transform: scaleX(1);
-        }
       `}</style>
 
       <header className={`zw-site-header ${scrolled ? "is-scrolled" : ""}`}>
@@ -719,6 +416,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Open product search"
+            aria-expanded={searchOpen}
             className="zw-header-search-btn"
           >
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -737,8 +435,20 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
             <span className="hidden md:inline zw-kbd-hint">⌘K</span>
           </button>
 
-          {/* Center: ZoOwill Brand Logo */}
-          <a href="#" className="zw-brand-logo-link" aria-label="ZoOwill Equestrian Home">
+          {/* Center: ZoOwill Brand Logo — resets active filters & scrolls to top */}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToCatalogueFilter(
+                { categoryId: "all", subId: null, itemLabel: null, productIds: null },
+                { scroll: false, updateUrl: true }
+              );
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="zw-brand-logo-link"
+            aria-label="ZoOwill Equestrian Home"
+          >
             <img
               src="/logo.jpeg"
               alt="ZoOwill Equestrian"
@@ -784,53 +494,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
           </div>
         </div>
 
-        {/* ── Desktop Category Nav Bar ── */}
-        <nav className="zw-cat-nav-bar" onMouseLeave={handleNavLeave} aria-label="Primary Collections">
-          {NAV_ITEMS.map((item) =>
-            item.href ? (
-              <a
-                key={item.label}
-                href={item.href}
-                className="zw-nav-trigger"
-                onMouseEnter={() => {
-                  clearTimeout(megaTimeout.current);
-                  setActiveMega(null);
-                }}
-              >
-                {item.label}
-              </a>
-            ) : (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleCategoryNavClick(item.category)}
-                onMouseEnter={() => handleNavEnter(item.label)}
-                className={`zw-nav-trigger ${activeMega === item.label ? "is-active" : ""}`}
-              >
-                <span>{item.label}</span>
-                <ChevronDown
-                  size={11}
-                  strokeWidth={1.8}
-                  style={{
-                    transform: activeMega === item.label ? "rotate(180deg)" : "none",
-                    transition: "transform 0.28s ease",
-                  }}
-                />
-              </button>
-            )
-          )}
-        </nav>
-
-        {/* Mega Menus */}
-        {NAV_ITEMS.filter((i) => i.sub).map((item) => (
-          <MegaMenu
-            key={item.label}
-            item={item}
-            isOpen={activeMega === item.label}
-            onEnter={handleMegaEnter}
-            onLeave={handleMegaLeave}
-          />
-        ))}
+        {/* ── Reusable 10-Category Desktop Navbar & Full-Width Mega Menu ── */}
+        <Navbar />
       </header>
 
       <SearchOverlay

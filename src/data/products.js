@@ -28,11 +28,26 @@ import horseHoofPickBrushShowcaseImg from "../assets/horse-hoof-pick-brush-showc
 import whiteFlatHorseLeadRopeShowcaseImg from "../assets/white-flat-horse-lead-rope-showcase.webp";
 import blackRubberCurryCombShowcaseImg from "../assets/black-rubber-curry-comb-showcase.webp";
 import brownLeatherBeltShowcaseImg from "../assets/brown-leather-belt-showcase.webp";
+import orangeHorseLegWrapsShowcaseImg from "../assets/orange-horse-leg-wraps-showcase.webp";
+import burgundyHorseSaddlePadShowcaseImg from "../assets/burgundy-horse-saddle-pad-showcase.webp";
+import redHorseBellBootsShowcaseImg from "../assets/red-horse-bell-boots-showcase.webp";
 
 export const heroImages = [hero1Img, hero2Img, hero3Img, hero4Img];
 
-export const FALLBACK_IMG =
-  "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80";
+export const NEUTRAL_PLACEHOLDER_IMG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">' +
+      '<rect width="800" height="800" fill="#F3EFEA"/>' +
+      '<rect x="36" y="36" width="728" height="728" rx="24" fill="none" stroke="#E7AEAF" stroke-opacity="0.55" stroke-width="2"/>' +
+      '<circle cx="400" cy="340" r="64" fill="#FAF8F5" stroke="#C8B6A6" stroke-width="2"/>' +
+      '<path d="M372 344c0-18 12-34 28-34s28 16 28 34c0 12-6 22-14 28v10h-28v-10c-8-6-14-16-14-28z" fill="none" stroke="#D44515" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="400" y="458" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#1A1715">ZoOwill Equestrian</text>' +
+      '<text x="400" y="498" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3" fill="#736B65">IMAGE COMING SOON</text>' +
+    '</svg>'
+  );
+
+export const FALLBACK_IMG = NEUTRAL_PLACEHOLDER_IMG;
 
 export function handleImageError(e) {
   if (e.target.src !== FALLBACK_IMG) {
@@ -56,7 +71,9 @@ export const categories = [
   { id: "bridles", label: "Bridles & Bits" },
   { id: "halters", label: "Halters & Leads" },
   { id: "stirrups", label: "Stirrups & Girths" },
-  { id: "protection", label: "Horse Protection & Rugs" },
+  { id: "horsewear", label: "Horsewear" },
+  { id: "protective-gear", label: "Protective Gear" },
+  { id: "health-supplies", label: "Health Supplies" },
   { id: "grooming", label: "Grooming & Stable" },
   { id: "rider", label: "Rider & Apparel" },
 ];
@@ -372,7 +389,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Orange"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: orangeHorseLegWrapsShowcaseImg,
     specs: [
       "Soft breathable cotton-fleece blend supports tendons during work",
       "Wide hook-and-loop closure keeps wraps secure without slipping",
@@ -395,7 +412,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: burgundyHorseSaddlePadShowcaseImg,
     specs: [
       "Shock-absorbing quilted core protects the horse's back",
       "Breathable moisture-wicking underside keeps skin cool",
@@ -418,7 +435,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: redHorseBellBootsShowcaseImg,
     specs: [
       "Protects hooves and coronet bands from overreach injuries",
       "Strong double hook-and-loop straps stay secure during turnout",
@@ -441,7 +458,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Blue", "Multi"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "8-meter braided cotton-nylon blend for strength and flexibility",
       "Heavy-duty metal trigger snap hook for quick attachment",
@@ -464,7 +481,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Pony", "Cob", "Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "High-density shock-absorbing foam panels for torso protection",
       "Front zipper with adjustable side straps for a tailored fit",
@@ -487,7 +504,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Complete set of 4 forged steel shoes for front and hind hooves",
       "Includes 32 precision-tapered horseshoe nails (tilee)",
@@ -510,7 +527,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Plush fleece collar prevents rubbing on sensitive pasterns",
       "Tough outer shell shields hooves from overreach strikes",
@@ -533,7 +550,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Nylon-lined leather core resists stretching under heavy rider weight",
       "Rust-proof stainless steel buckles with numbered adjustment holes",
@@ -556,7 +573,7 @@ export const products = [
     reviewCount: 3,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["White", "Multi"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Soft anti-pill fleece provides even leg support and warmth",
       "Secure hook-and-loop fastening tab for quick wrapping",
@@ -579,7 +596,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full Size"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Supple black drum-dyed leather with soft poll and noseband padding",
       "Sparkling crystal rhinestone browband for show-ring elegance",
@@ -602,7 +619,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Flexible silicone nodules massage muscles and lift loose hair",
       "Ideal for shampooing, bathing, and sensitive face/leg grooming",
@@ -625,7 +642,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Single-jointed mouthpiece encourages gentle salivation and acceptance",
       "Free-moving loose rings prevent the horse from leaning on the bit",
@@ -648,7 +665,7 @@ export const products = [
     reviewCount: 2,
     sizes: ["Standard"],
     colors: ["Black", "Red"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Serrated metal curry rings remove heavy mud and shedding hair",
       "Sturdy ergonomic handle ensures a comfortable grip",
@@ -671,7 +688,7 @@ export const products = [
     reviewCount: 3,
     sizes: ["Small", "Medium", "Large"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=1200&q=85",
+    image: zoowilblackhorsehoofbootsImg,
     specs: [
       "Protective hoof boot for parade, stable, and light walking",
       "Adjustable straps ensure a snug, secure closure",
@@ -694,7 +711,7 @@ export const products = [
     reviewCount: 40,
     sizes: ['35"'],
     colors: ["Red", "Blue"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "35-inch high-capacity knotted cord hay bag",
       "Slow-feed openings prevent gulping and reduce forage waste",
@@ -717,7 +734,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Prevents the saddle from slipping back during jumping or hill work",
       "Crafted from supple drum-dyed black leather",
@@ -740,7 +757,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "1 pair (2 shoes) of forged steel horseshoes for front hooves",
       "Includes 16 steel horseshoe nails (tilee)",
@@ -763,7 +780,7 @@ export const products = [
     reviewCount: 3,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Shock-absorbing flexible rubber shell protects heels and hooves",
       "Soft fleece top trim prevents chafing around the pastern",
@@ -786,7 +803,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Blue"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Flowing fringe strands shield the horse's eyes from flies and dust",
       "Attaches easily to any standard bridle or halter browband",
@@ -809,7 +826,7 @@ export const products = [
     reviewCount: 40,
     sizes: ['3"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Gentle flexible rubber mouthpiece ideal for young or sensitive horses",
       "Polished rust-free stainless steel cheek rings",
@@ -832,7 +849,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Precision-cast stainless steel (127 mm width, 6.5 mm thickness)",
       "Provides extra in-hand control when leading spirited horses",
@@ -855,7 +872,7 @@ export const products = [
     reviewCount: 19,
     sizes: ['75"'],
     colors: ["Black", "Turquoise", "Multi"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof, breathable outer shell protects against rain and wind",
       "Lightweight 75-inch cut allows comfortable shoulder movement",
@@ -878,7 +895,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Soft, dense bristles sweep fine dust without scratching surfaces",
       "Long smooth wooden handle offers extended reach",
@@ -901,7 +918,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full Size"],
     colors: ["Blue"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Complete 4-in-1 set includes pad, stirrups, girth, and breast collar",
       "Soft fleece underside cushions the horse's spine",
@@ -924,7 +941,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Smooth-edged iron rings loosen caked mud and shedding hair",
       "Sturdy grip handle for comfortable daily grooming",
@@ -947,7 +964,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Traditional Aligarh heavy iron casting for balanced foot support",
       "Replaceable textured black rubber treads prevent boot slippage",
@@ -970,7 +987,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "High-tensile woven nylon resists stretching and moisture",
       "Stainless steel buckles with reinforced eyelet holes",
@@ -993,7 +1010,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full Size"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Heavy-duty black nylon webbing accented with rose-gold shimmer trim",
       "Adjustable crownpiece and noseband with sturdy metal buckles",
@@ -1016,7 +1033,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Moulded half-cup blinkers help keep the horse focused forward",
       "Breathable stretch hood with secure touch-tape closures",
@@ -1039,7 +1056,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Tough rubber bell construction shields heels from hind-hoof strikes",
       "Soft fleece neck trim eliminates pastern rubbing",
@@ -1062,7 +1079,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Lightweight adjustable nylon webbing for quick daily handling",
       "Rust-resistant metal buckles and tie ring",
@@ -1085,7 +1102,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Fixed D-ring cheeks provide clear lateral steering cues",
       "High-grade polished stainless steel resists rust and wear",
@@ -1108,7 +1125,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Smooth curved blade removes excess water and sweat in one stroke",
       "Reverse toothed edge works as a grooming and shedding comb",
@@ -1131,7 +1148,7 @@ export const products = [
     reviewCount: 7,
     sizes: ["Full Size"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Segmented shock-absorbing padding protects chest, ribs, and spine",
       "Heavy-duty front zip with adjustable side lacing",
@@ -1154,7 +1171,7 @@ export const products = [
     reviewCount: 2,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Flexible linked-chain mouthpiece conforms evenly across the tongue",
       "Sturdy iron rings for reliable rein communication",
@@ -1177,7 +1194,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Multi"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Heavy-duty nylon webbing with decorative woven horse-motif trim",
       "Solid metal buckles and reinforced eyelets",
@@ -1200,7 +1217,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full Size"],
     colors: ["Multi"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof outer shell with 200–500 g thermal fill for cold nights",
       "Soft fleece lining keeps the coat smooth and warm",
@@ -1223,7 +1240,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["32", "34", "36"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Polished rust-resistant stainless steel construction",
       "Includes durable woven nylon spur straps with metal buckles",
@@ -1246,7 +1263,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Triple-ply heavy nylon construction with woven Aztec ribbon",
       "Reinforced stitching at all stress points",
@@ -1269,7 +1286,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Multi"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Vibrant red nylon webbing with woven horse-pattern overlay",
       "Corrosion-resistant metal buckles and throat snap",
@@ -1292,7 +1309,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['5"'],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Solid rust-free stainless steel with 3.5-inch loose cheek rings",
       "Smooth jointed mouthpiece promotes relaxed chewing and acceptance",
@@ -1315,7 +1332,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Lightweight cast aluminium reduces ankle and knee fatigue",
       "Wide non-slip foot tread for stable boot placement",
@@ -1338,7 +1355,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Traditional dual-ring iron design for versatile rein attachment",
       "Smooth plain mouthpiece for consistent contact",
@@ -1361,7 +1378,7 @@ export const products = [
     reviewCount: 33,
     sizes: ['4"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Plush anti-chafe fleece lining prevents girth galls on sensitive skin",
       "Strong 4-inch nylon web spine distributes pressure evenly",
@@ -1384,7 +1401,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Flexible wiping edge clears sweat and bath water quickly",
       "Integrated comb teeth detangle and remove loose coat",
@@ -1407,7 +1424,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Heavy-duty stretch elastic allows full chest expansion during galloping",
       "Reinforced leather billet ends with stainless steel buckles",
@@ -1430,7 +1447,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["32", "34", "36"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Impact-resistant matte black outer shell with airflow vents",
       "Padded moisture-wicking inner liner for cool comfort",
@@ -1453,7 +1470,7 @@ export const products = [
     reviewCount: 26,
     sizes: ['75"'],
     colors: ["Black", "Turquoise"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Full-neck waterproof turnout rug shields from rain, wind, and chill",
       "Soft inner lining keeps the horse's coat clean and warm",
@@ -1476,7 +1493,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full Size"],
     colors: ["White"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Crisp white diamond-quilted cotton shell ideal for dressage and shows",
       "Shock-absorbing padding with breathable sweat-wicking lining",
@@ -1499,7 +1516,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full Size"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof outer shell with 150–200 g thermal insulation",
       "Attached neck cover provides complete head-to-tail warmth",
@@ -1522,7 +1539,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full Size"],
     colors: ["Grey", "Purple", "Pink"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Cushioned 70 x 55 cm saddle pad gaddi for even weight distribution",
       "Breathable cotton-blend lining reduces heat buildup",
@@ -1545,7 +1562,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Twisted iron mouthpiece provides sharper cues for strong horses",
       "Large dual rings prevent bit pull-through and offer rein options",
@@ -1568,7 +1585,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1450052590821-8bf91254a353?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Large airflow openings allow easy breathing and drinking",
       "Controls grass intake to help prevent overeating and laminitis",
@@ -1591,7 +1608,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Standard"],
     colors: ["White"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Traditional decorative plume ornament for wedding and parade horses",
       "Attaches securely to the bridle crown or forehead strap",
@@ -1614,7 +1631,7 @@ export const products = [
     reviewCount: 40,
     sizes: ['75"'],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof outer shell with warm fleece lining",
       "200–500 g thermal fill insulates against cold winter winds",
@@ -1637,7 +1654,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Blue"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Soft fleece padding protects the chest and shoulders from rubbing",
       "Heavy-duty red and navy nylon webbing with adjustable straps",
@@ -1660,7 +1677,7 @@ export const products = [
     reviewCount: 19,
     sizes: ['9"'],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Sharp curved stainless steel blade for accurate sole and frog trimming",
       "Contoured hardwood handle gives firm leverage and control",
@@ -1683,7 +1700,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Triple-ply heavy nylon construction with woven blue Aztec trim",
       "Adjustable crown and noseband with sturdy metal hardware",
@@ -1706,7 +1723,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Multi"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Complete ready-to-mount pair of high-strength polymer stirrups and straps",
       "Textured non-slip footpad ensures steady boot grip",
@@ -1729,7 +1746,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Hand-crocheted breathable cotton mesh keeps flies out of ears",
       "Soft stretch-fabric ears fit comfortably without pressure",
@@ -1752,7 +1769,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Breathable open-weave top with shock-absorbing foam core",
       "Includes reinforced girth straps for secure bareback riding",
@@ -1775,7 +1792,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Thick woven nylon webbing with strong iron buckles and rings",
       "Available with or without soft fleece nose/poll padding",
@@ -1798,7 +1815,7 @@ export const products = [
     reviewCount: 26,
     sizes: ['15"', '17"', '18"'],
     colors: ["Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Handcrafted from thick drum-dyed full-grain brown leather",
       "Reinforced tree built to withstand fast turns and polo chukkers",
@@ -1821,7 +1838,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Small"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Multi-panel impact-absorbing padding for equestrian and training safety",
       "Adjustable side lacing allows a close, custom torso fit",
@@ -1844,7 +1861,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["32", "34", "36"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Ultra-lightweight composite fiber body reduces boot heel fatigue",
       "Includes matching adjustable spur straps",
@@ -1867,7 +1884,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full Size"],
     colors: ["Blue"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Cushioned quilted construction absorbs saddle pressure",
       "Breathable underside wicks sweat away during long rides",
@@ -1890,7 +1907,7 @@ export const products = [
     reviewCount: 19,
     sizes: ['15"'],
     colors: ["Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Traditional Kashmiri Kathi handcrafted in rich brown leather",
       "Ornate brass-printed accents, front grab handle, and iron fittings",
@@ -1913,7 +1930,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full Size"],
     colors: ["White"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "High-elasticity white webbing flexes naturally as the horse breathes",
       "Reinforced leather ends with rust-free stainless steel buckles",
@@ -1936,7 +1953,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Durable black nylon webbing with decorative woven trim",
       "Sturdy metal buckles and lead-rope ring",
@@ -1959,7 +1976,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "6 concentric stainless steel rings clear heavy shedding coat fast",
       "Reversible smooth and fine-serrated edges",
@@ -1982,7 +1999,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Supple black leather body contoured for elbow freedom",
       "Heavy-duty double elastic ends equalize billet tension",
@@ -2005,7 +2022,7 @@ export const products = [
     reviewCount: 1,
     sizes: ['17"'],
     colors: ["Black", "Blue"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Handcrafted black leather Kashmiri Kathi with padded 17-inch seat",
       "Strong iron fittings and contrasting blue leather accent straps",
@@ -2028,7 +2045,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Heavy black nylon webbing accented with bold red decorative trim",
       "Solid metal buckles and reinforced tie ring",
@@ -2051,7 +2068,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['17"'],
     colors: ["Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Full-leather Kashmiri Kathi finished with decorative brass studs and star conchos",
       "Fleece-lined underside panels prevent back soreness",
@@ -2074,7 +2091,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red", "Blue"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Strong woven nylon head collar with rust-resistant metal buckles",
       "Adjustable noseband and crown strap for a secure fit",
@@ -2097,7 +2114,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full Size"],
     colors: ["Black", "Multi"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof, sweat-proof Biothane material wipes clean in seconds",
       "Flexible and lightweight — will not crack or stiffen in monsoon weather",
@@ -2120,7 +2137,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Standard"],
     colors: ["White", "Blue"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "One-click push button retracts pins to release collected hair instantly",
       "Fine bent wire bristles remove loose undercoat without scratching",
@@ -2143,7 +2160,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Standard"],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Soft rubber massage tips lift loose coat and lather shampoo evenly",
       "Flexible five-finger fit reaches around legs, face, and contours",
@@ -2166,7 +2183,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Cob", "Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Complete single-horse driving harness including bridle, reins, saddle pad, and breeching",
       "Double-stitched heavy vegetable-tanned leather for maximum load strength",
@@ -2189,7 +2206,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Pink"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "1.5-meter braided nylon rope with soft padded wrist loop",
       "360-degree metal swivel snap clip prevents tangling",
@@ -2212,7 +2229,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Cob", "Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Complete pair driving harness set for two-horse carriages and ceremonial teams",
       "Handcrafted from thick, supple drum-dyed leather with reinforced stress points",
@@ -2235,7 +2252,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full Size"],
     colors: ["Grey", "Purple", "Pink"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Shock-absorbing quilted saddle pad gaddi (70 x 55 cm)",
       "Breathable cotton lining keeps the horse's back dry",
@@ -2258,7 +2275,7 @@ export const products = [
     reviewCount: 12,
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Triple-ply striped nylon webbing for superior tensile strength",
       "Heavy metal buckles and throatlatch snap",
@@ -2281,7 +2298,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Thick thermal cushioning provides extra back warmth and shock absorption",
       "Anti-slip breathable underside prevents saddle shift",
@@ -2304,7 +2321,7 @@ export const products = [
     reviewCount: 26,
     sizes: ['18"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Deep, balanced 18-inch dressage seat promotes an upright rider posture",
       "Supple black leather flaps with supportive knee blocks",
@@ -2327,7 +2344,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Handwoven heavy textile blanket in classic brown and cream stripes",
       "Reinforced genuine leather wear leathers protect against cinch friction",
@@ -2350,7 +2367,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Yellow"],
-    image: "https://images.unsplash.com/photo-1509914398892-963f53e6e2f1?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "High-visibility red and yellow 3-ply nylon webbing",
       "Adjustable metal buckles and heavy lead ring",
@@ -2373,7 +2390,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['5"'],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Polished stainless steel curb bit with 7.5-inch cheek shanks",
       "Includes matching stainless steel curb chain and hooks",
@@ -2396,7 +2413,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Small"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Matching striped nylon collar and 1.5-meter leash set",
       "Sturdy metal buckle and swivel snap hook",
@@ -2419,7 +2436,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Soft fleece padding protects the chest from friction",
       "Adjustable neck and girth attachment straps",
@@ -2442,7 +2459,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full Size"],
     colors: ["Multi"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Waterproof outer shell keeps horses dry during rain showers",
       "Adjustable front chest buckles and belly surcingles",
@@ -2465,7 +2482,7 @@ export const products = [
     reviewCount: 40,
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1566251037378-5e04e3bec343?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Forward-cut English jumping flaps with padded knee rolls",
       "Handcrafted from supple drum-dyed black leather",
@@ -2488,7 +2505,7 @@ export const products = [
     reviewCount: 12,
     sizes: ['17"'],
     colors: ["Black"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Classic plain black full-leather Kashmiri Kathi with iron fittings",
       "Integrated front handle support for rider security on rough terrain",
@@ -2511,7 +2528,7 @@ export const products = [
     reviewCount: 19,
     sizes: ['75"'],
     colors: ["Blue"],
-    image: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "200–250 g warm thermal fill with waterproof outer shell",
       "Full-coverage neck hood shields from cold winds and rain",
@@ -2534,7 +2551,7 @@ export const products = [
     reviewCount: 26,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "High-torque 350W motor clips thick coats smoothly without snagging",
       "Precision-ground alloy stainless steel blades with adjustable tension",
@@ -2557,7 +2574,7 @@ export const products = [
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Blue"],
-    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=1200&q=85",
+    image: NEUTRAL_PLACEHOLDER_IMG,
     specs: [
       "Breathable hand-crocheted cotton net protects ears from flies and dust",
       "Soft stretch-knit ear covers fit comfortably under any bridle",
@@ -2616,8 +2633,8 @@ export const categoryShowcase = [
     image: stirrupsGirthsImg,
   },
   {
-    id: "protection",
-    label: "Horse Protection & Rugs",
+    id: "horsewear",
+    label: "Horsewear",
     count: countByCategory("protection"),
     description:
       "Waterproof winter turnout rugs (75-inch Jhool), leg wraps, bell boots, and hoof boots.",

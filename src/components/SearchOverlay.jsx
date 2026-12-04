@@ -1,58 +1,56 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
 import { products, handleImageError, formatPrice } from "../data/products";
+import {
+  NAV_CATEGORIES,
+  getCategoryLabel,
+  navigateToCatalogueFilter,
+} from "../data/navigation";
 
-const CAT_PILLS = [
-  { id: "saddles",    label: "Saddles & Kathis" },
-  { id: "harnesses",  label: "Harnesses" },
-  { id: "bridles",    label: "Bridles & Bits" },
-  { id: "halters",    label: "Halters & Leads" },
-  { id: "stirrups",   label: "Stirrups & Girths" },
-  { id: "protection", label: "Horse Protection & Rugs" },
-  { id: "grooming",   label: "Grooming & Stable" },
-  { id: "rider",      label: "Rider & Apparel" },
-];
-
-function jumpToCategory(catId, onClose) {
-  onClose();
+function jumpToCategory(catId, closeSearch) {
+  closeSearch();
   setTimeout(() => {
-    const el = document.getElementById("featured");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    try {
-      sessionStorage.setItem("zw_cat", catId);
-    } catch (_) { /* noop */ }
-    window.dispatchEvent(new CustomEvent("zw:filterCategory", { detail: catId }));
+    navigateToCatalogueFilter({
+      categoryId: catId,
+      heading: null,
+      itemLabel: null,
+      productIds: null,
+    });
   }, 200);
 }
 
 export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
+
+  const handleClose = useCallback(() => {
+    setQuery("");
+    setActiveIndex(0);
+    onClose();
+  }, [onClose]);
 
   /* Lock background scroll when open */
   useEffect(() => {
-    if (isOpen) {
-      const prevBody = document.body.style.overflow;
-      const prevHtml = document.documentElement.style.overflow;
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-      const timer = setTimeout(() => inputRef.current?.focus(), 140);
-      return () => {
-        clearTimeout(timer);
-        document.body.style.overflow = prevBody;
-        document.documentElement.style.overflow = prevHtml;
-      };
-    } else {
-      setQuery("");
-    }
+    if (!isOpen) return;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    const timer = setTimeout(() => inputRef.current?.focus(), 140);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevBody;
+      document.documentElement.style.overflow = prevHtml;
+    };
   }, [isOpen]);
 
   /* Escape key handler */
   const handleKey = useCallback(
     (e) => {
-      if (e.key === "Escape" && isOpen) onClose();
+      if (e.key === "Escape" && isOpen) handleClose();
     },
-    [isOpen, onClose]
+    [isOpen, handleClose]
   );
 
   useEffect(() => {
@@ -60,18 +58,26 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
     return () => window.removeEventListener("keydown", handleKey);
   }, [handleKey]);
 
-  /* Live search across Name, Category, SKU, ASIN & Colors */
+  /* Live search across Name, Category (including new 10 categories), Description, SKU, ASIN & Colors */
   const { results, totalMatches } = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q.length < 2) return { results: [], totalMatches: 0 };
 
+    const matchingCategoryIds = NAV_CATEGORIES.filter((cat) =>
+      cat.label.toLowerCase().includes(q)
+    );
+
     const matches = products.filter((p) => {
       const inName = p.name?.toLowerCase().includes(q);
-      const inCat = p.category?.toLowerCase().includes(q);
+      const inDesc = p.description?.toLowerCase().includes(q);
+      const inCat =
+        p.category?.toLowerCase().includes(q) ||
+        getCategoryLabel(p.category).toLowerCase().includes(q) ||
+        matchingCategoryIds.some((cat) => cat.matchProduct?.(p));
       const inSku = p.sku?.toLowerCase().includes(q);
       const inAsin = p.asin?.toLowerCase().includes(q);
       const inColor = p.colors?.some((c) => c.toLowerCase().includes(q));
-      return inName || inCat || inSku || inAsin || inColor;
+      return inName || inDesc || inCat || inSku || inAsin || inColor;
     });
 
     return {
@@ -79,6 +85,40 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
       totalMatches: matches.length,
     };
   }, [query]);
+
+  const openResultProduct = (product) => {
+    handleClose();
+    if (onViewProduct) {
+      onViewProduct(product);
+    } else {
+      window.location.hash = `product=${product.id}`;
+    }
+  };
+
+  const handleInputKeyDown = (e) => {
+    if (e.key === "ArrowDown" && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % results.length);
+    } else if (e.key === "ArrowUp" && results.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + results.length) % results.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (results.length > 0) {
+        const chosen = results[activeIndex] || results[0];
+        openResultProduct(chosen);
+      } else if (query.trim().length > 0) {
+        const rawQuery = query.trim();
+        handleClose();
+        setTimeout(() => {
+          navigateToCatalogueFilter({
+            categoryId: "all",
+            searchQuery: rawQuery,
+          });
+        }, 160);
+      }
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -260,8 +300,11 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
       `}</style>
 
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search ZoOwill Catalogue"
         data-lenis-prevent="true"
-        onClick={onClose}
+        onClick={handleClose}
         className="zw-search-backdrop"
       >
         <div
@@ -272,7 +315,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
           <div className="zw-search-topbar">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               aria-label="Close search"
               className="zw-search-close-btn"
             >
@@ -344,8 +387,12 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search saddles, bridles, harnesses, SKU..."
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActiveIndex(0);
+              }}
+              onKeyDown={handleInputKeyDown}
+              placeholder="Search saddles, bridles, horsewear, jhool, SKU..."
               aria-label="Search ZoOwill products"
               style={{
                 flex: 1,
@@ -402,11 +449,11 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
               Browse by Collection
             </p>
             <div className="zw-search-pills">
-              {CAT_PILLS.map((cat) => (
+              {NAV_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => jumpToCategory(cat.id, onClose)}
+                  onClick={() => jumpToCategory(cat.id, handleClose)}
                   className="zw-search-pill-btn"
                 >
                   {cat.label}
@@ -445,7 +492,16 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 {totalMatches > results.length && (
                   <button
                     type="button"
-                    onClick={() => jumpToCategory("all", onClose)}
+                    onClick={() => {
+                      const rawQuery = query.trim();
+                      handleClose();
+                      setTimeout(() => {
+                        navigateToCatalogueFilter({
+                          categoryId: "all",
+                          searchQuery: rawQuery,
+                        });
+                      }, 160);
+                    }}
                     style={{
                       background: "none",
                       border: "none",
@@ -456,94 +512,93 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                       cursor: "pointer",
                     }}
                   >
-                    View All →
+                    View All ({totalMatches}) →
                   </button>
                 )}
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                {results.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      if (onViewProduct) {
-                        onViewProduct(p);
-                      } else {
-                        const el = document.getElementById("featured");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    className="zw-search-result-row"
-                  >
-                    <div
+                {results.map((p, idx) => {
+                  const categoryLabel = getCategoryLabel(p.category);
+                  const isHighlighted = idx === activeIndex;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => openResultProduct(p)}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      className="zw-search-result-row"
                       style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 12,
-                        minWidth: 0,
-                        flex: 1,
+                        background: isHighlighted ? "#F3EFEA" : "transparent",
                       }}
                     >
                       <div
                         style={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: 10,
-                          overflow: "hidden",
-                          flexShrink: 0,
-                          background: "#F3EFEA",
-                          border: "1px solid rgba(231, 174, 175, 0.28)",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 12,
+                          minWidth: 0,
+                          flex: 1,
                         }}
                       >
-                        <img
-                          src={p.image}
-                          alt={p.name}
-                          onError={handleImageError}
+                        <div
                           style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                            display: "block",
-                          }}
-                        />
-                      </div>
-
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <p className="zw-search-result-title">{p.name}</p>
-                        <p
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 11.5,
-                            color: "#1A1715",
-                            marginTop: 3,
-                            fontWeight: 600,
+                            width: 48,
+                            height: 48,
+                            borderRadius: 10,
+                            overflow: "hidden",
+                            flexShrink: 0,
+                            background: "#F3EFEA",
+                            border: "1px solid rgba(231, 174, 175, 0.28)",
                           }}
                         >
-                          {formatPrice(p.priceINR, p.priceMax)}
-                          <span
+                          <img
+                            src={p.image}
+                            alt={`${p.name} — ${categoryLabel}`}
+                            onError={handleImageError}
                             style={{
-                              marginLeft: 8,
-                              fontSize: 10.5,
-                              color: "#8C827A",
-                              fontWeight: 500,
-                              textTransform: "capitalize",
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                              display: "block",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <p className="zw-search-result-title">{p.name}</p>
+                          <p
+                            style={{
+                              fontFamily: "'Plus Jakarta Sans', sans-serif",
+                              fontSize: 11.5,
+                              color: "#1A1715",
+                              marginTop: 3,
+                              fontWeight: 600,
                             }}
                           >
-                            · {p.category}
-                          </span>
-                        </p>
+                            {formatPrice(p.priceINR, p.priceMax)}
+                            <span
+                              style={{
+                                marginLeft: 8,
+                                fontSize: 10.5,
+                                color: "#8C827A",
+                                fontWeight: 500,
+                              }}
+                            >
+                              · {categoryLabel}
+                            </span>
+                          </p>
+                        </div>
                       </div>
-                    </div>
 
-                    <ArrowRight
-                      size={15}
-                      strokeWidth={1.6}
-                      style={{ color: "#D44515", flexShrink: 0 }}
-                    />
-                  </button>
-                ))}
+                      <ArrowRight
+                        size={15}
+                        strokeWidth={1.6}
+                        style={{ color: "#D44515", flexShrink: 0 }}
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

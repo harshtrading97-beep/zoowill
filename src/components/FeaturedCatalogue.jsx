@@ -10,8 +10,20 @@ import {
   ArrowUp,
   ArrowDown,
   Check,
+  MessageCircle,
 } from "lucide-react";
-import { products, categories } from "../data/products";
+import { products } from "../data/products";
+import {
+  CATALOGUE_TABS,
+  buildCatalogueHash,
+  buildCategoryWhatsAppUrl,
+  filterProductsByNavSelection,
+  getCategoryLabel,
+  getCategoryProductCount,
+  getNavCategoryById,
+  normalizeCategoryId,
+  parseCatalogueHash,
+} from "../data/navigation";
 import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,38 +44,128 @@ function parseDiscountPercent(discountStr) {
   return match ? parseInt(match[1], 10) : 0;
 }
 
+function normalizeIncomingFilter(detail) {
+  if (!detail) return { categoryId: "all", subId: null, productIds: null };
+  if (typeof detail === "string") {
+    return { categoryId: normalizeCategoryId(detail), subId: null, productIds: null };
+  }
+  return {
+    categoryId: normalizeCategoryId(detail.categoryId || "all"),
+    subId: detail.subId || null,
+    heading: detail.heading || null,
+    itemLabel: detail.itemLabel || null,
+    productIds: Array.isArray(detail.productIds) ? detail.productIds : null,
+    requiresConfirmation: Boolean(detail.requiresConfirmation),
+  };
+}
+
+function readInitialStateFromLocation() {
+  const fromHash = parseCatalogueHash(window.location.hash);
+  if (fromHash) {
+    return {
+      filter: normalizeIncomingFilter(fromHash),
+      query: fromHash.searchQuery || "",
+      fromHash: true,
+    };
+  }
+  try {
+    const savedFilter = sessionStorage.getItem("zw_filter");
+    const savedCat = sessionStorage.getItem("zw_cat");
+    if (savedFilter) {
+      sessionStorage.removeItem("zw_filter");
+      sessionStorage.removeItem("zw_cat");
+      const parsed = JSON.parse(savedFilter);
+      return {
+        filter: normalizeIncomingFilter(parsed),
+        query: parsed?.searchQuery || "",
+        fromHash: false,
+      };
+    }
+    if (savedCat) {
+      sessionStorage.removeItem("zw_cat");
+      return {
+        filter: normalizeIncomingFilter(savedCat),
+        query: "",
+        fromHash: false,
+      };
+    }
+  } catch {
+    /* noop */
+  }
+  return {
+    filter: { categoryId: "all", subId: null, productIds: null },
+    query: "",
+    fromHash: false,
+  };
+}
+
 export default function FeaturedCatalogue({ onView }) {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [searchQuery, setSearchQuery]       = useState("");
+  const [initialState] = useState(readInitialStateFromLocation);
+  const [activeFilter, setActiveFilter]     = useState(initialState.filter);
+  const [searchQuery, setSearchQuery]       = useState(initialState.query);
   const [priceFilter, setPriceFilter]       = useState("all");
   const [sort, setSort]                     = useState("featured");
   const [sortOpen, setSortOpen]             = useState(false);
   const [visibleCount, setVisibleCount]     = useState(INITIAL_BATCH);
+
+  const activeCategory = activeFilter.categoryId;
 
   const sectionRef  = useRef(null);
   const gridRef     = useRef(null);
   const sortRef     = useRef(null);
   const tabsWrapRef = useRef(null);
 
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem("zw_cat");
-      if (saved) {
-        setActiveCategory(saved);
-        sessionStorage.removeItem("zw_cat");
-      }
-    } catch (_) {}
+  const syncUrlToFilter = (nextFilter, nextSearch = "") => {
+    const nextHash = buildCatalogueHash({ ...nextFilter, searchQuery: nextSearch });
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, "", window.location.pathname + nextHash);
+    }
+  };
 
+  useEffect(() => {
+    // On direct page load with a shareable filter URL (#featured?category=...), scroll smoothly to #featured
+    if (initialState.fromHash && window.location.hash.startsWith("#featured")) {
+      const timer = setTimeout(() => {
+        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 220);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [initialState.fromHash]);
+
+  useEffect(() => {
     const handler = (e) => {
       if (e.detail) {
-        setActiveCategory(e.detail);
+        const nextFilter = normalizeIncomingFilter(e.detail);
+        setActiveFilter(nextFilter);
+        setSearchQuery(typeof e.detail === "object" && e.detail.searchQuery ? e.detail.searchQuery : "");
+        setPriceFilter("all");
+        setVisibleCount(INITIAL_BATCH);
+      }
+    };
+
+    const syncFromHash = () => {
+      const parsed = parseCatalogueHash(window.location.hash);
+      if (parsed) {
+        setActiveFilter(normalizeIncomingFilter(parsed));
+        setSearchQuery(parsed.searchQuery || "");
+        setVisibleCount(INITIAL_BATCH);
+      } else if (!window.location.hash || window.location.hash === "#") {
+        setActiveFilter({ categoryId: "all", subId: null, productIds: null });
         setSearchQuery("");
         setPriceFilter("all");
         setVisibleCount(INITIAL_BATCH);
       }
     };
+
     window.addEventListener("zw:filterCategory", handler);
-    return () => window.removeEventListener("zw:filterCategory", handler);
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+    return () => {
+      window.removeEventListener("zw:filterCategory", handler);
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
   }, []);
 
   useEffect(() => {
@@ -99,19 +201,17 @@ export default function FeaturedCatalogue({ onView }) {
 
   const categoryCounts = useMemo(() => {
     const counts = { all: products.length };
-    for (const p of products) {
-      counts[p.category] = (counts[p.category] || 0) + 1;
+    for (const tab of CATALOGUE_TABS) {
+      counts[tab.id] = getCategoryProductCount(products, tab.id);
     }
     return counts;
   }, []);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const baseList = filterProductsByNavSelection(products, activeFilter);
 
-    let list = products.filter((p) => {
-      if (activeCategory !== "all" && p.category !== activeCategory) {
-        return false;
-      }
+    let list = baseList.filter((p) => {
       if (priceFilter === "under500" && p.priceINR > 500) {
         return false;
       }
@@ -119,13 +219,14 @@ export default function FeaturedCatalogue({ onView }) {
         return false;
       }
       if (q) {
-        const inName   = p.name?.toLowerCase().includes(q);
-        const inDesc   = p.description?.toLowerCase().includes(q);
-        const inSku    = p.sku?.toLowerCase().includes(q);
-        const inAsin   = p.asin?.toLowerCase().includes(q);
-        const inCat    = p.category?.toLowerCase().includes(q);
-        const inColors = p.colors?.some((c) => c.toLowerCase().includes(q));
-        return inName || inDesc || inSku || inAsin || inCat || inColors;
+        const inName     = p.name?.toLowerCase().includes(q);
+        const inDesc     = p.description?.toLowerCase().includes(q);
+        const inSku      = p.sku?.toLowerCase().includes(q);
+        const inAsin     = p.asin?.toLowerCase().includes(q);
+        const inCat      = p.category?.toLowerCase().includes(q);
+        const inCatLabel = getCategoryLabel(p.category).toLowerCase().includes(q);
+        const inColors   = p.colors?.some((c) => c.toLowerCase().includes(q));
+        return inName || inDesc || inSku || inAsin || inCat || inCatLabel || inColors;
       }
       return true;
     });
@@ -143,12 +244,13 @@ export default function FeaturedCatalogue({ onView }) {
     }
 
     return list;
-  }, [activeCategory, searchQuery, priceFilter, sort]);
+  }, [activeFilter, searchQuery, priceFilter, sort]);
 
   const displayedProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
   const hasActiveFilters =
     activeCategory !== "all" ||
+    Boolean(activeFilter.itemLabel) ||
     searchQuery.trim() !== "" ||
     priceFilter !== "all" ||
     sort !== "featured";
@@ -180,20 +282,33 @@ export default function FeaturedCatalogue({ onView }) {
       );
     }, gridRef);
     return () => ctx.revert();
-  }, [activeCategory, sort, priceFilter, visibleCount]);
+  }, [activeFilter, sort, priceFilter, visibleCount]);
 
   const handleCategoryChange = (catId) => {
-    setActiveCategory(catId);
+    const nextFilter = { categoryId: catId, subId: null, productIds: null };
+    setActiveFilter(nextFilter);
     setVisibleCount(INITIAL_BATCH);
+    syncUrlToFilter(nextFilter, searchQuery);
+  };
+
+  const clearSubFilter = () => {
+    const nextFilter = { categoryId: activeFilter.categoryId, subId: null, productIds: null };
+    setActiveFilter(nextFilter);
+    setVisibleCount(INITIAL_BATCH);
+    syncUrlToFilter(nextFilter, searchQuery);
   };
 
   const resetAllFilters = () => {
-    setActiveCategory("all");
+    const nextFilter = { categoryId: "all", subId: null, productIds: null };
+    setActiveFilter(nextFilter);
     setSearchQuery("");
     setPriceFilter("all");
     setSort("featured");
     setVisibleCount(INITIAL_BATCH);
+    syncUrlToFilter(nextFilter, "");
   };
+
+  const activeCategoryObj = getNavCategoryById(activeCategory);
 
   const scrollToCatalogueTop = () => {
     sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -579,7 +694,7 @@ export default function FeaturedCatalogue({ onView }) {
 
           <div className="zw-toolbar-card">
             <div ref={tabsWrapRef} className="zw-cat-tabs-scroll">
-              {categories.map((cat) => {
+              {CATALOGUE_TABS.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
                   <button
@@ -742,29 +857,71 @@ export default function FeaturedCatalogue({ onView }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                flexWrap: "wrap",
                 gap: 10,
                 marginTop: 10,
                 paddingTop: 10,
                 borderTop: "1px dashed rgba(231, 174, 175, 0.35)",
               }}
             >
-              <p
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: 11.5,
-                  color: "#736B65",
-                }}
-              >
-                Showing{" "}
-                <strong style={{ color: "#1A1715", fontWeight: 600 }}>
-                  {displayedProducts.length}
-                </strong>{" "}
-                of{" "}
-                <strong style={{ color: "#1A1715", fontWeight: 600 }}>
-                  {filtered.length}
-                </strong>{" "}
-                products
-              </p>
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+                <p
+                  style={{
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontSize: 11.5,
+                    color: "#736B65",
+                  }}
+                >
+                  Showing{" "}
+                  <strong style={{ color: "#1A1715", fontWeight: 600 }}>
+                    {displayedProducts.length}
+                  </strong>{" "}
+                  of{" "}
+                  <strong style={{ color: "#1A1715", fontWeight: 600 }}>
+                    {filtered.length}
+                  </strong>{" "}
+                  products
+                </p>
+
+                {activeFilter.itemLabel && (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "3px 10px",
+                      borderRadius: 100,
+                      background: "#FDF4F4",
+                      border: "1px solid rgba(212, 69, 21, 0.32)",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 11,
+                      fontWeight: 600,
+                      color: "#D44515",
+                    }}
+                  >
+                    <span>
+                      {activeCategoryObj ? `${activeCategoryObj.label} › ` : ""}
+                      {activeFilter.itemLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearSubFilter}
+                      aria-label="Clear subcategory filter"
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "#D44515",
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        padding: 0,
+                      }}
+                    >
+                      <X size={12} strokeWidth={2.2} />
+                    </button>
+                  </span>
+                )}
+              </div>
 
               {hasActiveFilters && (
                 <button
@@ -878,11 +1035,11 @@ export default function FeaturedCatalogue({ onView }) {
             <div
               style={{
                 textAlign: "center",
-                padding: "52px 20px",
+                padding: "52px 24px",
                 background: "#FFFFFF",
                 borderRadius: 24,
                 border: "1px solid rgba(231, 174, 175, 0.45)",
-                maxWidth: 480,
+                maxWidth: 520,
                 margin: "0 auto",
                 boxShadow: "0 20px 50px -15px rgba(26, 23, 21, 0.08)",
               }}
@@ -896,7 +1053,9 @@ export default function FeaturedCatalogue({ onView }) {
                   marginBottom: 8,
                 }}
               >
-                No Matching Products Found
+                {activeFilter.requiresConfirmation && activeFilter.itemLabel
+                  ? `${activeFilter.itemLabel} — Coming Soon`
+                  : "No Matching Products Found"}
               </h3>
               <p
                 style={{
@@ -904,23 +1063,62 @@ export default function FeaturedCatalogue({ onView }) {
                   fontSize: 13.5,
                   color: "#736B65",
                   marginBottom: 24,
-                  lineHeight: 1.6,
+                  lineHeight: 1.65,
                 }}
               >
-                No items matched your current search or filter selection. Reset filters to view the complete ZoOwill equestrian catalogue.
+                {activeFilter.requiresConfirmation && activeFilter.itemLabel
+                  ? `Products for ${activeFilter.itemLabel} under ${activeCategoryObj?.label || "this collection"} are coming soon. Enquire on WhatsApp for availability and wholesale details, or browse other equipment in ${activeCategoryObj?.label || "our catalogue"}.`
+                  : "No items matched your current search or filter selection. Reset filters to view the complete ZoOwill equestrian catalogue."}
               </p>
-              <button
-                type="button"
-                onClick={resetAllFilters}
-                className="zw-load-more-btn is-reset"
+
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 12,
+                }}
               >
-                <span style={{ position: "relative", zIndex: 2 }}>
-                  Reset &amp; View All Products
-                </span>
-                <span className="zw-load-more-badge" aria-hidden="true">
-                  <RotateCcw size={14} strokeWidth={2.1} />
-                </span>
-              </button>
+                {activeFilter.requiresConfirmation && activeFilter.itemLabel && (
+                  <a
+                    href={buildCategoryWhatsAppUrl(activeFilter.itemLabel)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-terra"
+                    style={{ textDecoration: "none" }}
+                  >
+                    <MessageCircle size={15} strokeWidth={1.9} />
+                    <span>Enquire About {activeFilter.itemLabel}</span>
+                  </a>
+                )}
+
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "center",
+                    gap: 10,
+                  }}
+                >
+                  {activeFilter.itemLabel && activeCategory !== "all" && (
+                    <button
+                      type="button"
+                      onClick={clearSubFilter}
+                      className="zw-chip-toggle active"
+                    >
+                      View All {activeCategoryObj?.label}
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="zw-chip-toggle"
+                  >
+                    View All {products.length} Products
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

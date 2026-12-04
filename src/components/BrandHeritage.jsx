@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
 import { handleImageError } from "../data/products";
+import { NAV_CATEGORIES, navigateToCatalogueFilter } from "../data/navigation";
 import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -76,20 +77,22 @@ export default function BrandHeritage() {
     <>
       <style>{`
         .zw-heritage-sec {
-          padding: 68px 16px 76px;
+          padding: 56px 16px 56px;
           background: linear-gradient(180deg, #FAF8F5 0%, #F4EFE8 100%);
           position: relative;
           width: 100%;
           overflow-x: clip;
+          scroll-margin-top: 112px;
         }
         @media (min-width: 640px) {
           .zw-heritage-sec {
-            padding: 92px 24px 100px;
+            padding: 72px 24px 72px;
           }
         }
         @media (min-width: 1024px) {
           .zw-heritage-sec {
-            padding: 120px 32px 124px;
+            padding: 84px 32px 84px;
+            scroll-margin-top: 158px;
           }
         }
 
@@ -316,11 +319,11 @@ export default function BrandHeritage() {
           transform: rotate(45deg);
         }
 
-        /* ── Dedicated Amazon Storefront Section Below Story ── */
+        /* ── Dedicated Amazon Section Below Story ── */
         .zw-amazon-strip {
           position: relative;
           overflow: hidden;
-          margin-top: 48px;
+          margin-top: 32px;
           background: #FFFFFF;
           border: 1px solid rgba(231, 174, 175, 0.5);
           border-radius: 22px;
@@ -338,9 +341,9 @@ export default function BrandHeritage() {
         }
         @media (min-width: 768px) {
           .zw-amazon-strip {
-            margin-top: 68px;
+            margin-top: 40px;
             border-radius: 26px;
-            padding: 34px 40px;
+            padding: 32px 38px;
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
@@ -628,10 +631,10 @@ export default function BrandHeritage() {
                 </p>
               </div>
 
-              {/* Evergreen Heritage Pillars (No hardcoded product counts) */}
+              {/* Evergreen Heritage Pillars derived from single data source */}
               <div className="reveal-line zw-heritage-stats">
                 {[
-                  { num: "08", label: "Curated Disciplines" },
+                  { num: String(NAV_CATEGORIES.length).padStart(2, "0"), label: "Curated Categories" },
                   { num: "PAN-India", label: "Retail & Wholesale" },
                   { num: "Kanpur", label: "Artisan Saddlery Origin" },
                 ].map((stat) => (
@@ -699,7 +702,14 @@ export default function BrandHeritage() {
 
               {/* Bespoke Luxury Collection CTA */}
               <div className="reveal-line">
-                <a href="#featured" className="zw-heritage-cta">
+                <a
+                  href="#featured"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToCatalogueFilter({ categoryId: "all" });
+                  }}
+                  className="zw-heritage-cta"
+                >
                   <span style={{ position: "relative", zIndex: 2 }}>
                     Discover the ZoOwill Collection
                   </span>
@@ -725,7 +735,7 @@ export default function BrandHeritage() {
                   marginBottom: 4,
                 }}
               >
-                Official ZoOwill Amazon Storefront
+                ZoOwill Products on Amazon India
               </span>
               <h3
                 style={{
@@ -747,7 +757,7 @@ export default function BrandHeritage() {
                   lineHeight: 1.62,
                 }}
               >
-                Explore our official Amazon storefront and discover our complete range of handcrafted saddlery, riding tack, and horse-care essentials with verified PAN-India delivery.
+                Browse ZoOwill listings directly on Amazon India for handcrafted saddlery, riding tack, and horse-care essentials with PAN-India delivery.
               </p>
             </div>
 
@@ -767,7 +777,7 @@ export default function BrandHeritage() {
                 }}
               >
                 <ShoppingBag size={14} strokeWidth={1.9} />
-                <span>Explore Our Amazon Store</span>
+                <span>Shop ZoOwill on Amazon</span>
               </span>
               <span className="zw-amazon-btn-badge" aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={2.1} />

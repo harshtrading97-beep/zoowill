@@ -3,8 +3,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../data/products";
+import { navigateToCatalogueFilter } from "../data/navigation";
 import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
-import groomingStableImg from "../assets/grooming-&-stable.webp";
+import horseProtectionRugsImg from "../assets/horse-protection-&-rugs.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,14 +23,14 @@ const COLLECTIONS = [
   },
   {
     num: "02",
-    tag: "Daily Care & Protection",
-    category: "grooming",
-    title: "The Horse & Stable\nEssentials Edit",
-    sub: "Practical equipment for everyday horse care and stable routines — from 75-inch waterproof turnout rugs and hoof boots to iron khararas and halters.",
-    highlights: ['75" Turnout Rugs', "Hoof & Bell Boots", "Iron Khararas"],
-    image: groomingStableImg,
-    cta: "Explore Horse Care",
-    href: "#featured",
+    tag: "Daily Care & Horsewear",
+    category: "horsewear",
+    title: "The Horsewear\n& Turnout Edit",
+    sub: "Practical equipment for everyday horse care and turnout routines — from 75-inch waterproof turnout rugs and hoof boots to protective wraps and fly veils.",
+    highlights: ['75" Turnout Rugs', "Hoof & Bell Boots", "Fly Masks"],
+    image: horseProtectionRugsImg,
+    cta: "Explore Horsewear",
+    href: "#featured?category=horsewear",
   },
 ];
 
@@ -71,12 +72,7 @@ export default function Collections() {
   const jumpToCollection = (e, catId) => {
     e.preventDefault();
     e.stopPropagation();
-    const el = document.getElementById("featured");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    try {
-      sessionStorage.setItem("zw_cat", catId);
-    } catch (_) {}
-    window.dispatchEvent(new CustomEvent("zw:filterCategory", { detail: catId }));
+    navigateToCatalogueFilter({ categoryId: catId });
   };
 
   return (

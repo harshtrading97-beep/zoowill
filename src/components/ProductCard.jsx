@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Eye } from "lucide-react";
+import { Check, Eye } from "lucide-react";
 import { formatPrice, handleImageError } from "../data/products";
+import { getCategoryLabel } from "../data/navigation";
 
 const COLOR_MAP = {
   Black: "#1A1715", Brown: "#7B4D2A", Tan: "#C4956A", White: "#F5F5F0",
@@ -10,9 +11,14 @@ const COLOR_MAP = {
 };
 
 export default function ProductCard({ product, onView }) {
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
-  const [selectedSize,  setSelectedSize]  = useState(product.sizes[0]);
+  const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || "");
+  const [selectedSize,  setSelectedSize]  = useState(product.sizes?.[0] || "");
   const [hovered, setHovered] = useState(false);
+
+  const variantData = product.variantMap?.[selectedColor] || product.variants?.[selectedColor];
+  const displayImage = variantData?.image || product.image;
+  const displayName = variantData?.name || product.name;
+  const categoryLabel = getCategoryLabel(product.category);
 
   return (
     <div
@@ -38,19 +44,28 @@ export default function ProductCard({ product, onView }) {
       onClick={() => onView(product)}
     >
       <div>
-        <div
+        <a
+          href={`#product=${product.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onView(product);
+          }}
+          aria-label={`View ${displayName}`}
           style={{
+            display: "block",
             position: "relative",
             borderRadius: 13,
             overflow: "hidden",
             background: "#F3EFEA",
             aspectRatio: "4 / 4.2",
             marginBottom: 10,
+            textDecoration: "none",
           }}
         >
           <img
-            src={product.image}
-            alt={product.name}
+            src={displayImage}
+            alt={`${displayName} — ${categoryLabel}`}
             onError={handleImageError}
             style={{
               width: "100%",
@@ -62,18 +77,14 @@ export default function ProductCard({ product, onView }) {
             }}
           />
 
-          <div style={{ position: "absolute", top: 8, left: 8, right: 8 }}>
+          <div style={{ position: "absolute", top: 8, left: 8, right: 8, pointerEvents: "none" }}>
             <span className="badge" style={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {product.badge}
             </span>
           </div>
 
           <div className="prod-hover-overlay">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onView(product);
-              }}
+            <span
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -82,7 +93,6 @@ export default function ProductCard({ product, onView }) {
                 border: "none",
                 borderRadius: 100,
                 padding: "10px 18px",
-                cursor: "pointer",
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: 10.5,
                 fontWeight: 600,
@@ -93,9 +103,9 @@ export default function ProductCard({ product, onView }) {
               }}
             >
               <Eye size={13} strokeWidth={1.6} /> View Details
-            </button>
+            </span>
           </div>
-        </div>
+        </a>
 
         <div style={{ paddingLeft: 2, paddingRight: 2 }}>
           <p
@@ -109,7 +119,7 @@ export default function ProductCard({ product, onView }) {
               marginBottom: 4,
             }}
           >
-            {product.category}
+            {categoryLabel}
           </p>
 
           <p
@@ -127,29 +137,64 @@ export default function ProductCard({ product, onView }) {
               minHeight: "2.56em",
             }}
           >
-            {product.name}
+            {displayName}
           </p>
 
-          <div style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
-            {product.colors.map((c) => (
-              <button
-                key={c}
-                title={c}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedColor(c);
-                }}
-                className={`color-swatch ${selectedColor === c ? "active" : ""}`}
-                style={{ background: COLOR_MAP[c] || "#ccc" }}
-              />
-            ))}
-          </div>
+          {product.colors?.length > 0 && (
+            <div style={{ display: "flex", gap: 5, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
+              {product.colors.map((c) => {
+                const isSelected = selectedColor === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={isSelected}
+                    title={`Colour: ${c}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedColor(c);
+                    }}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                      padding: "3px 8px 3px 5px",
+                      borderRadius: 100,
+                      border: `1.5px solid ${isSelected ? "#D44515" : "rgba(26,23,21,0.14)"}`,
+                      background: isSelected ? "#FDF4F4" : "#FFFFFF",
+                      color: isSelected ? "#D44515" : "#5C544E",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: 10,
+                      fontWeight: isSelected ? 700 : 500,
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: "50%",
+                        background: COLOR_MAP[c] || "#C8B6A6",
+                        border: "1px solid rgba(26,23,21,0.22)",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>{c}</span>
+                    {isSelected && <Check size={9} strokeWidth={2.4} style={{ color: "#D44515" }} />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-          {product.sizes.length > 1 && (
+          {product.sizes?.length > 1 && (
             <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 8 }}>
               {product.sizes.slice(0, 3).map((sz) => (
                 <button
                   key={sz}
+                  type="button"
+                  aria-pressed={selectedSize === sz}
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedSize(sz);
@@ -197,6 +242,7 @@ export default function ProductCard({ product, onView }) {
         </div>
 
         <button
+          type="button"
           onClick={(e) => {
             e.stopPropagation();
             onView(product);

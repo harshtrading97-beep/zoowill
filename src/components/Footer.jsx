@@ -10,6 +10,12 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import {
+  EXTRA_SUBFILTERS,
+  buildCatalogueHash,
+  navigateToCatalogueFilter,
+  resolveSubFilterById,
+} from "../data/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,19 +24,19 @@ const FOOTER_COLS = [
     heading: "Saddlery",
     cat: "saddles",
     links: [
-      { label: "English Saddles", cat: "saddles" },
-      { label: "Dressage Saddles", cat: "saddles" },
-      { label: "Jumping Saddles", cat: "saddles" },
-      { label: "Polo Saddles", cat: "saddles" },
-      { label: "Kashmiri Kathis", cat: "saddles" },
+      { label: "English Saddles", cat: "saddles", subId: "footer-english-saddles" },
+      { label: "Dressage Saddles", cat: "saddles", subId: "footer-dressage-saddles" },
+      { label: "Jumping Saddles", cat: "saddles", subId: "footer-jumping-saddles" },
+      { label: "Polo Saddles", cat: "saddles", subId: "footer-polo-saddles" },
+      { label: "Kashmiri Kathis", cat: "saddles", subId: "kashmiri-kathis" },
     ],
   },
   {
     heading: "Horse & Stable",
-    cat: "protection",
+    cat: "horsewear",
     links: [
-      { label: "Turnout Rugs & Jhool", cat: "protection" },
-      { label: "Fly Veils & Boots", cat: "protection" },
+      { label: "Turnout Rugs & Jhool", cat: "horsewear", subId: "blankets-sheets" },
+      { label: "Fly Veils & Boots", cat: "horsewear", subId: "footer-fly-veils-boots" },
       { label: "Leather Harnesses", cat: "harnesses" },
       { label: "Halters & Rope Leads", cat: "halters" },
       { label: "Grooming & Stable", cat: "grooming" },
@@ -40,11 +46,11 @@ const FOOTER_COLS = [
     heading: "Rider & Tack",
     cat: "rider",
     links: [
-      { label: "Riding Breeches", cat: "rider" },
-      { label: "Body Protectors & Spurs", cat: "rider" },
-      { label: "Aligarh Stirrups & Girths", cat: "stirrups" },
-      { label: "Bridles & Browbands", cat: "bridles" },
-      { label: "Stainless Steel Bits", cat: "bridles" },
+      { label: "Riding Breeches", cat: "rider", subId: "footer-riding-breeches" },
+      { label: "Body Protectors & Spurs", cat: "rider", subId: "footer-body-protectors-spurs" },
+      { label: "Aligarh Stirrups & Girths", cat: "stirrups", subId: "footer-stirrups-girths" },
+      { label: "Bridles & Browbands", cat: "bridles", subId: "footer-bridles-browbands" },
+      { label: "Stainless Steel Bits", cat: "bridles", subId: "stainless-steel-iron-bits" },
     ],
   },
   {
@@ -98,14 +104,23 @@ export default function Footer() {
     if (link.external) return;
     if (link.cat) {
       e.preventDefault();
-      const el = document.getElementById("featured");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      try {
-        sessionStorage.setItem("zw_cat", link.cat);
-      } catch (_) { /* noop */ }
-      window.dispatchEvent(
-        new CustomEvent("zw:filterCategory", { detail: link.cat })
-      );
+      if (link.subId) {
+        const resolved =
+          EXTRA_SUBFILTERS[link.subId]
+            ? { ...EXTRA_SUBFILTERS[link.subId], subId: link.subId }
+            : resolveSubFilterById(link.subId, link.cat);
+        if (resolved) {
+          navigateToCatalogueFilter(resolved);
+          return;
+        }
+      }
+      navigateToCatalogueFilter({
+        categoryId: link.cat,
+        subId: null,
+        heading: null,
+        itemLabel: null,
+        productIds: null,
+      });
     }
   };
 
@@ -575,7 +590,14 @@ export default function Footer() {
 
             {/* Bespoke Luxury Action Buttons */}
             <div className="zw-footer-cta-actions">
-              <a href="#featured" className="zw-footer-btn-primary">
+              <a
+                href="#featured"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToCatalogueFilter({ categoryId: "all" });
+                }}
+                className="zw-footer-btn-primary"
+              >
                 <span style={{ position: "relative", zIndex: 2 }}>
                   Explore the Catalogue
                 </span>
@@ -719,19 +741,30 @@ export default function Footer() {
                     {col.heading}
                   </p>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                    {col.links.map((link) => (
-                      <li key={link.label} style={{ marginBottom: 9 }}>
-                        <a
-                          href={link.href || "#featured"}
-                          target={link.external ? "_blank" : undefined}
-                          rel={link.external ? "noopener noreferrer" : undefined}
-                          onClick={(e) => handleLinkClick(e, link)}
-                          className="zw-footer-link"
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
+                    {col.links.map((link) => {
+                      const computedHref =
+                        link.href ||
+                        (link.cat
+                          ? buildCatalogueHash({
+                              categoryId: link.cat,
+                              subId: link.subId || "",
+                            })
+                          : "#featured");
+
+                      return (
+                        <li key={link.label} style={{ marginBottom: 9 }}>
+                          <a
+                            href={computedHref}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noopener noreferrer" : undefined}
+                            onClick={(e) => handleLinkClick(e, link)}
+                            className="zw-footer-link"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
