@@ -69,7 +69,7 @@ export default function CategoryShowcase() {
     <>
       <style>{`
         .zw-cat-sec {
-          padding: 64px 14px 72px;
+          padding: 58px 14px 48px;
           background: linear-gradient(180deg, #FAF8F5 0%, #F5F0E9 100%);
           border-top: 1px solid rgba(231, 174, 175, 0.3);
           width: 100%;
@@ -77,12 +77,12 @@ export default function CategoryShowcase() {
         }
         @media (min-width: 640px) {
           .zw-cat-sec {
-            padding: 84px 22px 92px;
+            padding: 76px 22px 58px;
           }
         }
         @media (min-width: 1024px) {
           .zw-cat-sec {
-            padding: 108px 28px 116px;
+            padding: 94px 28px 66px;
           }
         }
 

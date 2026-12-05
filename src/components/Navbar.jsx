@@ -1,4 +1,5 @@
-// Reusable Main Navbar component with ~165ms hover-intent mega menu, direct category navigation & keyboard support.
+// Reusable Main Navbar component with single-owner mega menu state, safe diagonal hover-intent,
+// deterministic 1-click chevron toggle, direct category label navigation & keyboard accessibility.
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
@@ -10,6 +11,11 @@ import {
 } from "../data/navigation";
 import MegaMenu from "./MegaMenu";
 import "./Navigation.css";
+
+const HOVER_OPEN_DELAY_MS = 160;
+const HOVER_DIAGONAL_GRACE_MS = 270;
+const HOVER_CLOSE_DELAY_MS = 185;
+const RECENT_HOVER_CLICK_PIN_MS = 450;
 
 function getRouteActiveCategory() {
   if (typeof window === "undefined") return null;
@@ -24,44 +30,114 @@ export default function Navbar() {
   const [activeMegaId, setActiveMegaId] = useState(null);
   const [activeRouteCategory, setActiveRouteCategory] = useState(getRouteActiveCategory);
 
+  const activeMegaRef = useRef(null);
   const openTimerRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const openMethodRef = useRef(null); // "hover" | "click" | "keyboard" | null
+  const lastOpenedAtRef = useRef(0);
+  const chevronPressActionRef = useRef(null); // { catId, action: "open" | "close" } | null
+  const recentPointerMovesRef = useRef([]);
+
   const wrapperRef = useRef(null);
   const linkRefs = useRef({});
   const chevronRefs = useRef({});
 
+  useEffect(() => {
+    activeMegaRef.current = activeMegaId;
+  }, [activeMegaId]);
+
   const clearTimers = () => {
-    clearTimeout(openTimerRef.current);
-    clearTimeout(closeTimerRef.current);
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
   };
 
-  const openMegaImmediate = (id) => {
-    clearTimers();
-    setActiveMegaId(id);
+  const setMegaState = (nextId, method = null) => {
+    activeMegaRef.current = nextId;
+    setActiveMegaId(nextId);
+    openMethodRef.current = nextId ? method : null;
+    if (nextId) {
+      lastOpenedAtRef.current = Date.now();
+    }
   };
 
-  // Hover delay (~165ms) prevents diagonal pointer movement from flickering adjacent categories
-  const scheduleOpenMega = (id) => {
+  const openMegaImmediate = (id, method = "click") => {
     clearTimers();
-    if (activeMegaId === id) return;
-    openTimerRef.current = setTimeout(() => {
-      setActiveMegaId(id);
-    }, 165);
-  };
-
-  const scheduleCloseMega = () => {
-    clearTimers();
-    closeTimerRef.current = setTimeout(() => {
-      setActiveMegaId(null);
-    }, 185);
+    setMegaState(id, method);
   };
 
   const closeMegaNow = (returnFocusToId = null) => {
     clearTimers();
-    setActiveMegaId(null);
+    setMegaState(null, null);
     if (returnFocusToId && chevronRefs.current[returnFocusToId]) {
       chevronRefs.current[returnFocusToId].focus();
     }
+  };
+
+  const isMovingDiagonallyIntoPanel = () => {
+    const pts = recentPointerMovesRef.current;
+    if (pts.length < 2) return false;
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    if (last.t - first.t > 180) return false;
+    const dx = last.x - first.x;
+    const dy = last.y - first.y;
+    return dy > 3 && dy >= Math.abs(dx) * 0.45;
+  };
+
+  // Safe hover-intent (~160ms) with diagonal movement protection toward open panels
+  const scheduleOpenMega = (id) => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (activeMegaRef.current === id) {
+      if (openTimerRef.current) {
+        clearTimeout(openTimerRef.current);
+        openTimerRef.current = null;
+      }
+      return;
+    }
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+    }
+
+    const delay =
+      activeMegaRef.current && isMovingDiagonallyIntoPanel()
+        ? HOVER_DIAGONAL_GRACE_MS
+        : HOVER_OPEN_DELAY_MS;
+
+    openTimerRef.current = setTimeout(() => {
+      openTimerRef.current = null;
+      setMegaState(id, "hover");
+    }, delay);
+  };
+
+  const scheduleCloseMega = () => {
+    if (openTimerRef.current) {
+      clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = null;
+      setMegaState(null, null);
+    }, HOVER_CLOSE_DELAY_MS);
+  };
+
+  const handleNavBarMouseMove = (e) => {
+    const now = Date.now();
+    const next = [...recentPointerMovesRef.current, { x: e.clientX, y: e.clientY, t: now }].filter(
+      (pt) => now - pt.t <= 160
+    );
+    recentPointerMovesRef.current = next.slice(-6);
   };
 
   // Keep active orange underline synced with catalogue route changes
@@ -103,37 +179,37 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && activeMegaId) {
+      if (e.key === "Escape" && activeMegaRef.current) {
         e.preventDefault();
-        const prevId = activeMegaId;
+        const prevId = activeMegaRef.current;
         clearTimers();
-        setActiveMegaId(null);
+        setMegaState(null, null);
         chevronRefs.current[prevId]?.focus();
       }
     };
 
-    const handleOutsideClick = (e) => {
+    const handleOutsideMouseDown = (e) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
         clearTimers();
-        setActiveMegaId(null);
+        setMegaState(null, null);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("mousedown", handleOutsideMouseDown);
 
     return () => {
       clearTimers();
       window.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("mousedown", handleOutsideMouseDown);
     };
-  }, [activeMegaId]);
+  }, []);
 
   const handleCategoryLabelClick = (e, catId) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     clearTimers();
-    setActiveMegaId(null);
+    setMegaState(null, null);
     setActiveRouteCategory(catId);
     navigateToCatalogueFilter({
       categoryId: catId,
@@ -144,23 +220,61 @@ export default function Navbar() {
     });
   };
 
-  // Dedicated single-click toggle on chevron without onFocus race condition
+  // Capture click intent on pointerdown BEFORE hover timers can flip state mid-click
+  const handleChevronPointerDown = (e, catId) => {
+    if (e.button !== 0) return;
+    clearTimers();
+    const currentlyOpenSame = activeMegaRef.current === catId;
+    const justOpenedViaHover =
+      currentlyOpenSame &&
+      openMethodRef.current === "hover" &&
+      Date.now() - lastOpenedAtRef.current < RECENT_HOVER_CLICK_PIN_MS;
+
+    chevronPressActionRef.current = {
+      catId,
+      action: currentlyOpenSame && !justOpenedViaHover ? "close" : "open",
+    };
+  };
+
   const handleChevronClick = (e, catId) => {
     e.preventDefault();
     e.stopPropagation();
     clearTimers();
-    setActiveMegaId((prev) => (prev === catId ? null : catId));
+
+    const press = chevronPressActionRef.current;
+    chevronPressActionRef.current = null;
+
+    if (press && press.catId === catId) {
+      if (press.action === "open") {
+        openMegaImmediate(catId, "click");
+      } else {
+        setMegaState(null, null);
+      }
+      return;
+    }
+
+    // Keyboard Enter/Space activation or synthetic click without pointerdown
+    if (activeMegaRef.current === catId) {
+      setMegaState(null, null);
+    } else {
+      openMegaImmediate(catId, "keyboard");
+    }
   };
 
+  // Only close on focus leaving the entire wrapper (ignore clicks onto non-focusable panel margins where relatedTarget is null)
   const handleBlur = (e) => {
-    if (wrapperRef.current && !wrapperRef.current.contains(e.relatedTarget)) {
+    if (
+      e.relatedTarget &&
+      wrapperRef.current &&
+      !wrapperRef.current.contains(e.relatedTarget)
+    ) {
       clearTimers();
-      setActiveMegaId(null);
+      setMegaState(null, null);
     }
   };
 
   const openAndFocusFirstMenuItem = (catId) => {
-    openMegaImmediate(catId);
+    openMegaImmediate(catId, "keyboard");
     requestAnimationFrame(() => {
       const firstLink = document.querySelector(
         `#zw-mega-${catId} a, #zw-mega-${catId} button`
@@ -171,7 +285,11 @@ export default function Navbar() {
 
   return (
     <div ref={wrapperRef} onMouseLeave={scheduleCloseMega} onBlur={handleBlur}>
-      <nav className="zw-cat-nav-bar" aria-label="Product Categories">
+      <nav
+        className="zw-cat-nav-bar"
+        aria-label="Product Categories"
+        onMouseMove={handleNavBarMouseMove}
+      >
         {NAV_CATEGORIES.map((cat, idx) => {
           const isMegaOpen = activeMegaId === cat.id;
           const isRouteActive = activeRouteCategory === cat.id;
@@ -194,6 +312,7 @@ export default function Navbar() {
                 }}
                 href={buildCatalogueHash({ categoryId: cat.id })}
                 aria-current={isRouteActive ? "page" : undefined}
+                onMouseEnter={() => scheduleOpenMega(cat.id)}
                 onClick={(e) => handleCategoryLabelClick(e, cat.id)}
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") {
@@ -221,6 +340,8 @@ export default function Navbar() {
                 aria-haspopup="true"
                 aria-controls={`zw-mega-${cat.id}`}
                 aria-label={`Toggle ${cat.label} submenu`}
+                onMouseEnter={() => scheduleOpenMega(cat.id)}
+                onMouseDown={(e) => handleChevronPointerDown(e, cat.id)}
                 onClick={(e) => handleChevronClick(e, cat.id)}
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") {
@@ -228,13 +349,10 @@ export default function Navbar() {
                     openAndFocusFirstMenuItem(cat.id);
                   } else if (e.key === "ArrowRight") {
                     e.preventDefault();
-                    linkRefs.current[nextCat.id]?.focus();
+                    chevronRefs.current[nextCat.id]?.focus();
                   } else if (e.key === "ArrowLeft") {
                     e.preventDefault();
-                    linkRefs.current[prevCat.id]?.focus();
-                  } else if (e.key === " ") {
-                    e.preventDefault();
-                    setActiveMegaId((prev) => (prev === cat.id ? null : cat.id));
+                    chevronRefs.current[prevCat.id]?.focus();
                   }
                 }}
                 className={`zw-nav-chevron-btn ${isMegaOpen ? "is-open" : ""}`}
@@ -245,6 +363,7 @@ export default function Navbar() {
                   style={{
                     transform: isMegaOpen ? "rotate(180deg)" : "none",
                     transition: "transform 0.25s ease",
+                    pointerEvents: "none",
                   }}
                 />
               </button>
@@ -259,7 +378,7 @@ export default function Navbar() {
           key={cat.id}
           item={cat}
           isOpen={activeMegaId === cat.id}
-          onEnter={() => openMegaImmediate(cat.id)}
+          onEnter={() => openMegaImmediate(cat.id, openMethodRef.current || "hover")}
           onLeave={scheduleCloseMega}
           onClose={() => closeMegaNow(null)}
         />

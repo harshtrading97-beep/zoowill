@@ -31,7 +31,7 @@ import {
   parseCatalogueHash,
   resolveSubFilterById,
 } from "../data/navigation";
-import { smoothScrollTo } from "../utils/smoothScroll";
+import { refreshSmoothScroll, smoothScrollTo } from "../utils/smoothScroll";
 import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -143,7 +143,12 @@ function readInitialStateFromLocation() {
       };
     }
   }
+  let pendingMountScroll = false;
   try {
+    pendingMountScroll = sessionStorage.getItem("zw_pending_scroll") === "1";
+    if (pendingMountScroll) {
+      sessionStorage.removeItem("zw_pending_scroll");
+    }
     const savedFilter = sessionStorage.getItem("zw_filter");
     const savedCat = sessionStorage.getItem("zw_cat");
     if (savedFilter) {
@@ -153,7 +158,7 @@ function readInitialStateFromLocation() {
       return {
         filter: normalizeIncomingFilter(parsed),
         query: parsed?.searchQuery || "",
-        fromHash: false,
+        fromHash: pendingMountScroll,
       };
     }
     if (savedCat) {
@@ -161,7 +166,7 @@ function readInitialStateFromLocation() {
       return {
         filter: normalizeIncomingFilter(savedCat),
         query: "",
-        fromHash: false,
+        fromHash: pendingMountScroll,
       };
     }
   } catch {
@@ -170,7 +175,7 @@ function readInitialStateFromLocation() {
   return {
     filter: normalizeIncomingFilter(null),
     query: "",
-    fromHash: false,
+    fromHash: pendingMountScroll,
   };
 }
 
@@ -182,14 +187,17 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
   const [sort, setSort]                     = useState("featured");
   const [sortOpen, setSortOpen]             = useState(false);
   const [visibleCount, setVisibleCount]     = useState(INITIAL_BATCH);
+  const [scrollTick, setScrollTick]         = useState(0);
 
   const activeCategory = activeFilter.categoryId;
   const activeKeyRef = useRef(getFilterIdentityKey(initialState.filter, initialState.query));
+  const pendingScrollImmediateRef = useRef(false);
 
-  const sectionRef  = useRef(null);
-  const gridRef     = useRef(null);
-  const sortRef     = useRef(null);
-  const tabsWrapRef = useRef(null);
+  const sectionRef   = useRef(null);
+  const topAnchorRef = useRef(null);
+  const gridRef      = useRef(null);
+  const sortRef      = useRef(null);
+  const tabsWrapRef  = useRef(null);
 
   useEffect(() => {
     activeKeyRef.current = getFilterIdentityKey(activeFilter, searchQuery);
@@ -208,7 +216,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     }
   };
 
-  // Direct load or reload with #featured or #category=... lands immediately on the catalogue
+  // Direct load or reload with #featured or #category=... lands immediately on #zw-catalogue-top
   useEffect(() => {
     if (isOverlayRoute) return undefined;
     const h = window.location.hash;
@@ -216,13 +224,37 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
       initialState.fromHash &&
       (h.startsWith("#featured") || h.startsWith("#category="))
     ) {
-      const timer = setTimeout(() => {
-        smoothScrollTo(sectionRef.current || "#featured", { immediate: true });
-      }, 140);
-      return () => clearTimeout(timer);
+      const raf = requestAnimationFrame(() => {
+        refreshSmoothScroll();
+        smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured", {
+          immediate: true,
+        });
+      });
+      return () => cancelAnimationFrame(raf);
     }
     return undefined;
   }, [initialState.fromHash, isOverlayRoute]);
+
+  // Post-render scroll synchronization so Lenis measures exact height AFTER filter/grid renders
+  useEffect(() => {
+    if (scrollTick === 0 || isOverlayRoute) return undefined;
+    const immediate = pendingScrollImmediateRef.current;
+    pendingScrollImmediateRef.current = false;
+
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        refreshSmoothScroll();
+        smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured", {
+          immediate,
+        });
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [scrollTick, isOverlayRoute]);
 
   // Listen to zw:filterCategory custom events and hashchange / popstate (preserving state on back from product!)
   useEffect(() => {
@@ -238,6 +270,15 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         if (nextKey !== activeKeyRef.current) {
           setPriceFilter("all");
           setVisibleCount(INITIAL_BATCH);
+        }
+        try {
+          sessionStorage.removeItem("zw_pending_scroll");
+        } catch {
+          /* noop */
+        }
+        if (e.detail._shouldScroll) {
+          pendingScrollImmediateRef.current = false;
+          setScrollTick((t) => t + 1);
         }
       }
     };
@@ -257,6 +298,8 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         if (nextKey !== activeKeyRef.current) {
           setPriceFilter("all");
           setVisibleCount(INITIAL_BATCH);
+          pendingScrollImmediateRef.current = false;
+          setScrollTick((t) => t + 1);
         }
       } else if (!hash || hash === "#") {
         const defaultFilter = normalizeIncomingFilter(null);
@@ -463,6 +506,8 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     setPriceFilter("all");
     setVisibleCount(INITIAL_BATCH);
     syncUrlToFilter(nextFilter, searchQuery);
+    pendingScrollImmediateRef.current = false;
+    setScrollTick((t) => t + 1);
     window.dispatchEvent(
       new CustomEvent("zw:filterCategory", {
         detail: { categoryId: catId, subId: null, itemLabel: null, searchQuery },
@@ -483,6 +528,8 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     setPriceFilter("all");
     setVisibleCount(INITIAL_BATCH);
     syncUrlToFilter(nextFilter, searchQuery);
+    pendingScrollImmediateRef.current = false;
+    setScrollTick((t) => t + 1);
   };
 
   const clearSubFilter = () => {
@@ -520,7 +567,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
   };
 
   const scrollToCatalogueTop = () => {
-    smoothScrollTo(sectionRef.current || "#featured");
+    smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured");
   };
 
   // Determine whether current subId belongs inside one of the column groups (for secondary pills highlight)
@@ -541,7 +588,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         }
 
         .zw-feat-sec {
-          padding: 64px 12px 76px;
+          padding: 36px 12px 68px;
           background: linear-gradient(180deg, #FAF8F5 0%, #F6F1EB 100%);
           border-top: 1px solid rgba(231, 174, 175, 0.3);
           width: 100%;
@@ -549,12 +596,12 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         }
         @media (min-width: 640px) {
           .zw-feat-sec {
-            padding: 84px 20px 92px;
+            padding: 44px 20px 80px;
           }
         }
         @media (min-width: 1024px) {
           .zw-feat-sec {
-            padding: 108px 28px 116px;
+            padding: 52px 28px 96px;
           }
         }
 
@@ -974,7 +1021,11 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
       `}</style>
 
       <section id="featured" ref={sectionRef} className="zw-feat-sec">
-        <div style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>
+        <div
+          id="zw-catalogue-top"
+          ref={topAnchorRef}
+          style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}
+        >
           {/* Breadcrumb when inside a Category, Subcategory, or Invalid selection */}
           {(activeCategory !== "all" || activeFilter.subId || isInvalidSelection) && (
             <nav className="zw-breadcrumb-nav" aria-label="Breadcrumb">

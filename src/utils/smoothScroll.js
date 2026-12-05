@@ -40,17 +40,25 @@ export function getLenisInstance() {
 }
 
 /**
- * Compute negative vertical offset equal to the sticky header height + breathing room,
- * matching the CSS scroll-margin-top breakpoints so anchored sections sit cleanly below the header.
+ * Compute negative vertical offset equal to the sticky header height + comfortable breathing gap (16-24px),
+ * so anchored sections and catalogue headings sit directly below the sticky header.
  */
 export function getHeaderOffset() {
   if (typeof window === "undefined" || typeof document === "undefined") return 0;
   const header = document.querySelector(".zw-site-header");
   if (header) {
     const height = Math.ceil(header.getBoundingClientRect().height);
-    if (height > 0) return -(height + 12);
+    if (height > 0) return -(height + 16);
   }
-  return window.innerWidth >= 1024 ? -158 : -112;
+  return window.innerWidth >= 1024 ? -156 : -116;
+}
+
+export function refreshSmoothScroll() {
+  if (typeof window === "undefined") return;
+  if (lenisInstance) {
+    lenisInstance.resize();
+  }
+  ScrollTrigger.refresh();
 }
 
 function syncScrollLockState() {
@@ -74,8 +82,7 @@ export function releaseScrollLock(lockId = "default") {
 
 /**
  * Scroll smoothly (via Lenis when active, or native scrollTo fallback when disabled / reduced motion).
- * Numeric targets default to 0 offset unless explicitly overridden; element/selector targets default
- * to the sticky header offset so headings never tuck under the header.
+ * Resolves element targets to an exact numeric pixel Y so Lenis does NOT double-subtract CSS scroll-margin-top.
  */
 export function smoothScrollTo(target, options = {}) {
   if (typeof window === "undefined") return;
@@ -91,7 +98,13 @@ export function smoothScrollTo(target, options = {}) {
   const resolvedImmediate = Boolean(immediate) || !isSmoothScrollEnabled();
 
   let resolvedTarget = target;
-  if (typeof target === "string" && target !== "top" && target !== "bottom" && target !== "start" && target !== "end") {
+  if (
+    typeof target === "string" &&
+    target !== "top" &&
+    target !== "bottom" &&
+    target !== "start" &&
+    target !== "end"
+  ) {
     const el = document.querySelector(target);
     if (!el) return;
     resolvedTarget = el;
@@ -104,9 +117,24 @@ export function smoothScrollTo(target, options = {}) {
         ? 0
         : getHeaderOffset();
 
+  let targetTop = 0;
+  if (typeof resolvedTarget === "number") {
+    targetTop = Math.max(0, resolvedTarget + resolvedOffset);
+  } else if (resolvedTarget === "top" || resolvedTarget === "start") {
+    targetTop = 0;
+  } else if (resolvedTarget === "bottom" || resolvedTarget === "end") {
+    targetTop = document.documentElement.scrollHeight;
+  } else if (resolvedTarget && typeof resolvedTarget.getBoundingClientRect === "function") {
+    const currentY = lenisInstance ? lenisInstance.scroll : window.scrollY;
+    targetTop = Math.max(
+      0,
+      Math.round(currentY + resolvedTarget.getBoundingClientRect().top + resolvedOffset)
+    );
+  }
+
   if (lenisInstance && isSmoothScrollEnabled()) {
-    lenisInstance.scrollTo(resolvedTarget, {
-      offset: resolvedOffset,
+    lenisInstance.resize();
+    lenisInstance.scrollTo(targetTop, {
       immediate: resolvedImmediate,
       duration,
       easing,
@@ -115,17 +143,8 @@ export function smoothScrollTo(target, options = {}) {
     return;
   }
 
-  let targetTop = 0;
-  if (typeof resolvedTarget === "number") {
-    targetTop = resolvedTarget + resolvedOffset;
-  } else if (resolvedTarget === "bottom" || resolvedTarget === "end") {
-    targetTop = document.documentElement.scrollHeight;
-  } else if (resolvedTarget && typeof resolvedTarget.getBoundingClientRect === "function") {
-    targetTop = window.scrollY + resolvedTarget.getBoundingClientRect().top + resolvedOffset;
-  }
-
   window.scrollTo({
-    top: Math.max(0, targetTop),
+    top: targetTop,
     behavior: "auto",
   });
 }

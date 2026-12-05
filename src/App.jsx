@@ -359,14 +359,14 @@ export default function App() {
       window.history.pushState(null, "", "/" + targetHash);
       setNotFoundPath(false);
     } else {
-      window.location.hash = targetHash;
+      window.history.pushState(null, "", window.location.pathname + targetHash);
     }
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
     requestAnimationFrame(() => {
       if (restore.inCatalogue) {
         smoothScrollTo(restore.scrollY, { immediate: true });
       } else {
-        smoothScrollTo("#featured");
+        smoothScrollTo("#zw-catalogue-top");
       }
     });
   }, [notFoundPath]);

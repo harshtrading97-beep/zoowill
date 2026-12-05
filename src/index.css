@@ -48,11 +48,11 @@ body {
 }
 
 /* Fixed header anchor offset & accessible keyboard focus states */
-section[id], footer[id] {
-  scroll-margin-top: 112px;
+section[id], footer[id], #zw-catalogue-top {
+  scroll-margin-top: 118px;
 }
 @media (min-width: 1024px) {
-  section[id], footer[id] {
+  section[id], footer[id], #zw-catalogue-top {
     scroll-margin-top: 158px;
   }
 }

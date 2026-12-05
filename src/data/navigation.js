@@ -9,7 +9,6 @@ import {
   getProductsByCategory,
   getProductsBySubcategory,
 } from "./products";
-import { smoothScrollTo } from "../utils/smoothScroll";
 
 import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
 import harnessesImg from "../assets/harnesses.webp";
@@ -1279,25 +1278,36 @@ export function navigateToCatalogueFilter(payload, options = {}) {
 
   if (updateUrl) {
     if (scroll) {
+      // Use history.pushState instead of window.location.hash = to avoid native browser hash-jump fighting Lenis
       if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
+        window.history.pushState(null, "", window.location.pathname + targetHash);
       }
-      smoothScrollTo("#featured");
     } else {
       window.history.replaceState(null, "", window.location.pathname + "#");
     }
-  } else if (scroll) {
-    smoothScrollTo("#featured");
   }
 
   try {
     sessionStorage.setItem("zw_filter", JSON.stringify(detail));
     sessionStorage.setItem("zw_cat", detail.categoryId);
+    if (scroll) {
+      sessionStorage.setItem("zw_pending_scroll", "1");
+    } else {
+      sessionStorage.removeItem("zw_pending_scroll");
+    }
   } catch {
     /* noop */
   }
 
-  window.dispatchEvent(new CustomEvent("zw:filterCategory", { detail }));
+  window.dispatchEvent(
+    new CustomEvent("zw:filterCategory", {
+      detail: {
+        ...detail,
+        _shouldScroll: Boolean(scroll),
+        _scrollNonce: Date.now(),
+      },
+    })
+  );
 }
 
 /**
