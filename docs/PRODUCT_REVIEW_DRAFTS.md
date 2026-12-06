@@ -1,6 +1,6 @@
 # DEMO review drafts
 
-Five fictional examples per product. The product page labels these examples and their star ratings as fictional in the Customer reviews section.
+Five fictional examples per product. The Customer reviews section identifies the demo profiles and illustrative star ratings. The profiles use invented Indian names and generated portraits.
 
 Approved customer feedback belongs in `src/data/reviews.js`. Publishing customer feedback for a product replaces its fictional examples and uses the customer's submitted rating.
 

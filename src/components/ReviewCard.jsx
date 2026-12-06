@@ -58,7 +58,7 @@ function ReviewPhotos({ photos }) {
   );
 }
 
-export default function ReviewCard({ review }) {
+export default function ReviewCard({ review, avatar }) {
   const name = review.name?.trim() || "Customer";
   const initials = name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join("").toUpperCase();
   const date = review.date && new Date(review.date);
@@ -67,7 +67,10 @@ export default function ReviewCard({ review }) {
   return (
     <article className="zw-review">
       <header className="zw-review-meta">
-        <span className="zw-review-avatar" aria-hidden="true">{initials}</span>
+        <span className="zw-review-avatar" aria-hidden="true">
+          {initials}
+          {avatar}
+        </span>
         <div className="zw-review-author">
           <strong>{name}</strong>
           {review.date && <time dateTime={review.date}>{dateLabel}</time>}

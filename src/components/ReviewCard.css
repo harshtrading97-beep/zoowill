@@ -30,8 +30,16 @@
   margin-bottom: 0.8rem;
 }
 .zw-review-avatar {
+  position: relative;
+  overflow: hidden;
   font: 600 1.05rem/1 var(--font-display);
   letter-spacing: 0.035em;
+}
+.zw-review-avatar-photo {
+  position: absolute;
+  inset: 0;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
 }
 .zw-review-author {
   display: grid;
@@ -111,6 +119,14 @@
 .zw-review-examples {
   container-type: inline-size;
 }
+
+.zw-review-examples .zw-review-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.6rem;
+}
+
+.zw-review-examples .zw-review-avatar { grid-row: span 2; }
 
 .zw-review-disclosure {
   margin-bottom: 0.85rem;
