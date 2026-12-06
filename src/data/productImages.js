@@ -74,6 +74,19 @@ export { default as blackMeshBarebackSaddlePadImg } from "../assets/products/73-
 export { default as redHeavyNylonHorseHalterImg } from "../assets/products/74-red-heavy-nylon-horse-halter.webp";
 export { default as brownPoloLeatherSaddleImg } from "../assets/products/75-brown-heavy-duty-polo-leather-saddle.webp";
 export { default as smallSideLaceBodyProtectorImg } from "../assets/products/76-small-black-side-lace-body-protector.webp";
+export { default as compositeFibreRidingSpursImg } from "../assets/products/77-composite-fibre-riding-spurs.webp";
+export { default as dustyBlueQuiltedSaddlePadImg } from "../assets/products/78-dusty-blue-quilted-saddle-pad.webp";
+export { default as brownBrassStuddedKathiImg } from "../assets/products/79-brown-brass-studded-kashmiri-kathi.webp";
+export { default as whiteRaceElasticGirthImg } from "../assets/products/80-white-race-elastic-girth-surcingle.webp";
+export { default as blackDecorativeTrimHalterImg } from "../assets/products/81-black-nylon-halter-decorative-trim.webp";
+export { default as sixRingSteelHorseScraperImg } from "../assets/products/82-six-ring-steel-horse-hair-scraper.webp";
+export { default as blackLeatherBellyGirthImg } from "../assets/products/83-black-leather-belly-girth-132cm.webp";
+export { default as blackKathiBlueStrapsImg } from "../assets/products/84-black-kashmiri-kathi-blue-straps.webp";
+export { default as blackNylonHalterBlueTrimImg } from "../assets/products/85-black-nylon-halter-blue-trim.webp";
+export { default as brownStuddedKathi17Img } from "../assets/products/86-brown-studded-kashmiri-kathi-17-inch.webp";
+export { default as blueAdjustableHeadCollarImg } from "../assets/products/87-blue-adjustable-nylon-head-collar.webp";
+export { default as blackBiothaneBridleImg } from "../assets/products/88-black-biothane-bridle-with-reins.webp";
+export { default as blueWhiteSlickerBrushImg } from "../assets/products/89-blue-white-self-cleaning-slicker-brush.webp";
 
 // Category artwork
 export { default as saddlesKathisImg } from "../assets/categories/saddles-kathis.webp";

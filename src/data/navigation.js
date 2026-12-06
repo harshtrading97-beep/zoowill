@@ -452,7 +452,7 @@ const RAW_NAV_CATEGORIES = [
           {
             id: "spurs",
             label: "Spurs",
-            shortDesc: "Stainless steel and lightweight composite fiber riding spurs with straps.",
+            shortDesc: "Stainless steel and lightweight composite fibre riding spurs.",
           },
           {
             id: "saddle-blankets-pads",
