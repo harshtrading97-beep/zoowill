@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zoowill.vercel.app/sitemap.xml
+Sitemap: https://zoowill.com/sitemap.xml

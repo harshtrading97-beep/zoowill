@@ -6,7 +6,7 @@
 4. Confirm the image assignments for #3 and #26. Supply missing photography using the [shoot list](MISSING_PRODUCT_IMAGES.csv) and [photo guide](CLIENT_PHOTOGRAPHY_GUIDE.md).
 5. Confirm the Rider & Apparel group names, the legacy rating sources and the outstanding specifications in the [content audit](PRODUCT_CONTENT_AUDIT.md). Keep the demo review document outside the customer-facing catalogue.
 6. Commit the reviewed changes and push the target branch. Suggested message `Polish ZoOwill catalogue content, navigation, and product presentation`.
-7. Redeploy through the existing Vercel project. The Vite build outputs to `dist/`. The existing rewrite keeps direct paths on the branded app shell.
-8. Check the live homepage, category and product hash links, placeholders, mobile navigation, contact links, `robots.txt` and `sitemap.xml`. Inspect the final page title, description and brand share preview. [Live ZoOwill site](https://zoowill.vercel.app/)
+7. Redeploy through the existing Vercel project. The Vite build writes the app, product pages, sitemap and error page to `dist/`. Vercel serves product pages at `/products/<id>`.
+8. Check the live homepage, category navigation, direct product links, mobile navigation, contact links, `robots.txt` and `sitemap.xml`. Inspect the product title, canonical URL and share preview. [Live ZoOwill site](https://zoowill.com/)
 
 The current task leaves committing, pushing and deploying with the project owner.

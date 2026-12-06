@@ -12,6 +12,7 @@ import {
 } from "./products";
 
 import { getProductRating } from "./reviews";
+import { getProductPath } from "../utils/productRoutes";
 
 import {
   saddlesKathisImg,
@@ -1277,7 +1278,7 @@ export function filterProductsByNavSelection(productsList, activeFilter) {
  */
 export function getPageTitleForRoute({ product = null, activeFilter = null } = {}) {
   if (product) {
-    return `${product.name} — ZoOwill Equestrian`;
+    return product.name.startsWith("ZoOwill") ? product.name : `${product.name} | ZoOwill`;
   }
   if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
     return "Collection Not Found — ZoOwill Equestrian";
@@ -1294,7 +1295,7 @@ export function getPageTitleForRoute({ product = null, activeFilter = null } = {
 
 export function getPageMetadata({ product = null, activeFilter = null } = {}) {
   const title = getPageTitleForRoute({ product, activeFilter });
-  if (product) return { title, description: product.caption };
+  if (product) return { title, description: product.caption, path: getProductPath(product.id), product };
   if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
     return { title, description: "Browse current collections in the ZoOwill Equestrian catalogue.", noindex: true };
   }
@@ -1307,12 +1308,12 @@ export function getPageMetadata({ product = null, activeFilter = null } = {}) {
 }
 
 /**
- * Opens a specific product full-screen detail view (#product=<id>).
+ * Opens a specific product full-screen detail view.
  */
 export function openProductHash(productId, categoryId = null) {
-  const hash = `#product=${productId}`;
-  if (!productId || window.location.hash === hash) return;
-  window.history.pushState({ productCategory: categoryId }, "", hash);
+  const path = getProductPath(productId);
+  if (!productId || window.location.pathname === path) return;
+  window.history.pushState({ productCategory: categoryId }, "", path);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 

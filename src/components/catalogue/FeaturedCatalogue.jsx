@@ -34,6 +34,7 @@ import {
 } from "../../data/navigation";
 import { refreshSmoothScroll, smoothScrollTo } from "../../utils/smoothScroll";
 import { applyPageMetadata } from "../../utils/pageMetadata";
+import { getProductIdFromPath } from "../../utils/productRoutes";
 import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -263,7 +264,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
 
     const syncFromHash = () => {
       const hash = window.location.hash;
-      if (hash.startsWith("#product=")) return;
+      if (hash.startsWith("#product=") || getProductIdFromPath(window.location.pathname)) return;
 
       const parsed = parseCatalogueHash(hash);
       if (parsed) {

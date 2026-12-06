@@ -21,6 +21,7 @@ import {
 import ProductReviews, { ProductRating } from "../reviews/ProductReviews";
 import { acquireScrollLock, releaseScrollLock } from "../../utils/smoothScroll";
 import { keepDialogFocus } from "../../utils/dialogFocus";
+import { getProductPath } from "../../utils/productRoutes";
 import ProductCard from "./ProductCard";
 import ProductImage from "./ProductImage";
 
@@ -56,15 +57,16 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
   useEffect(() => () => clearTimeout(shareTimer.current), []);
 
   const handleShare = useCallback(async () => {
+    const url = new URL(getProductPath(product.id), window.location.origin).href;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       clearTimeout(shareTimer.current);
       shareTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copy the product link", window.location.href);
+      window.prompt("Copy the product link", url);
     }
-  }, []);
+  }, [product.id]);
 
   useEffect(() => {
     const origBodyOverflow = document.body.style.overflow;

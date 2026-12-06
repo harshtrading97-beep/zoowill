@@ -12,6 +12,7 @@ import MobileMenu from "./components/layout/MobileMenu";
 import NotFoundPage from "./components/pages/NotFoundPage";
 import { getProductById, productBelongsToCategory } from "./data/products";
 import { applyPageMetadata } from "./utils/pageMetadata";
+import { getProductIdFromPath } from "./utils/productRoutes";
 import { keepDialogFocus } from "./utils/dialogFocus";
 import {
   WHATSAPP_ENQUIRY_URL,
@@ -33,11 +34,10 @@ const ProductModal = lazy(() => import("./components/catalogue/QuickViewModal"))
 /* ─── Hash & Route Helpers ──────────────────────────────── */
 function parseProductRoute() {
   const hash = window.location.hash;
-  const match = hash.match(/^#product=([^&#?]+)$/i);
-  if (!match) {
+  const requestedId = getProductIdFromPath(window.location.pathname) ?? hash.match(/^#product=([^&#?]+)$/i)?.[1];
+  if (!requestedId) {
     return { isProductRoute: false, requestedId: null, product: null };
   }
-  const requestedId = match[1];
   const candidate = getProductById(requestedId);
   const product = String(candidate?.id) === requestedId ? candidate : null;
   const category = window.history.state?.productCategory;
@@ -49,7 +49,7 @@ function parseProductRoute() {
 
 function isUnknownPathname() {
   const path = window.location.pathname;
-  return path !== "/" && path !== "/index.html";
+  return path !== "/" && path !== "/index.html" && !getProductIdFromPath(path);
 }
 
 function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
@@ -273,7 +273,7 @@ export default function App() {
   useEffect(() => {
     const recordIfCatalogueHash = () => {
       const h = window.location.hash;
-      if (!h) lastCatalogueHashRef.current = "#featured";
+      if (!h && !getProductIdFromPath(window.location.pathname)) lastCatalogueHashRef.current = "#featured";
       if (h === "#featured" || h.startsWith("#featured?") || h.startsWith("#category=")) {
         lastCatalogueHashRef.current = h;
       }
@@ -375,12 +375,8 @@ export default function App() {
     const restore = catalogueScrollRestoreRef.current;
     catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
 
-    if (notFoundPath) {
-      window.history.pushState(null, "", "/" + targetHash);
-      setNotFoundPath(false);
-    } else {
-      window.history.pushState(null, "", window.location.pathname + targetHash);
-    }
+    window.history.pushState(null, "", "/" + targetHash);
+    setNotFoundPath(false);
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
     requestAnimationFrame(() => {
       if (restore.inCatalogue) {
@@ -389,7 +385,7 @@ export default function App() {
         smoothScrollTo("#zw-catalogue-top");
       }
     });
-  }, [notFoundPath]);
+  }, []);
 
   // Breadcrumb Home & Logo return cleanly to top of home view
   const goHome = useCallback(() => {

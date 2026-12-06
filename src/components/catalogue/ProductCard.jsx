@@ -4,6 +4,7 @@ import { formatPrice } from "../../data/products";
 import { ProductRating } from "../reviews/ProductReviews";
 import ProductImage from "./ProductImage";
 import { getCategoryLabel } from "../../data/navigation";
+import { getProductPath } from "../../utils/productRoutes";
 
 const COLOR_MAP = {
   Black: "#1A1715", Brown: "#7B4D2A", Tan: "#C4956A", White: "#F5F5F0",
@@ -45,10 +46,11 @@ export default function ProductCard({ product, onView }) {
     >
       <div>
         <a
-          href={`#product=${product.id}`}
+          href={getProductPath(product.id)}
           onClick={(e) => {
-            e.preventDefault();
             e.stopPropagation();
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
             onView(product);
           }}
           aria-label={`View ${product.name}`}

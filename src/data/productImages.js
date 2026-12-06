@@ -87,6 +87,26 @@ export { default as brownStuddedKathi17Img } from "../assets/products/86-brown-s
 export { default as blueAdjustableHeadCollarImg } from "../assets/products/87-blue-adjustable-nylon-head-collar.webp";
 export { default as blackBiothaneBridleImg } from "../assets/products/88-black-biothane-bridle-with-reins.webp";
 export { default as blueWhiteSlickerBrushImg } from "../assets/products/89-blue-white-self-cleaning-slicker-brush.webp";
+export { default as blackRubberGroomingMittImg } from "../assets/products/90-black-textured-rubber-grooming-mitt.webp";
+
+export { default as singleHorseDrivingHarnessImg } from "../assets/products/91-single-horse-leather-driving-harness-cob.webp";
+export { default as braidedRopeDogLeashImg } from "../assets/products/92-braided-rope-leash-1-5m-padded-handle.webp";
+export { default as doubleHorseDrivingHarnessImg } from "../assets/products/93-double-horse-leather-driving-harness-cob.webp";
+export { default as purpleQuiltedSaddlePadGaddiImg } from "../assets/products/94-purple-breathable-quilted-saddle-pad-gaddi.webp";
+export { default as redGreenStripedNylonHalterImg } from "../assets/products/95-red-green-striped-3-ply-nylon-halter.webp";
+export { default as warmQuiltedWinterSaddlePadImg } from "../assets/products/96-warm-quilted-winter-saddle-pad.webp";
+export { default as blackWoolFlockedDressageSaddleImg } from "../assets/products/97-black-leather-dressage-saddle-18-inch.webp";
+export { default as brownCreamWesternSaddlePadImg } from "../assets/products/98-brown-cream-woven-western-saddle-blanket.webp";
+export { default as redYellowThreePlyHalterImg } from "../assets/products/99-red-yellow-heavy-duty-3-ply-nylon-halter.webp";
+export { default as springkandareCurbBitImg } from "../assets/products/100-stainless-steel-springkandare-curb-bit.webp";
+export { default as stripedDogCollarLeashSetImg } from "../assets/products/101-small-striped-nylon-dog-collar-leash-set.webp";
+export { default as bluePinkPaddedSeenebandImg } from "../assets/products/102-blue-pink-padded-horse-chest-collar-seeneband.webp";
+export { default as multicolourTurnoutRainSheetImg } from "../assets/products/103-multicolour-waterproof-turnout-rain-sheet-jhool.webp";
+export { default as blackEnglishJumpingSaddleImg } from "../assets/products/104-black-all-purpose-english-leather-jumping-saddle.webp";
+export { default as blackKathiWithHandleImg } from "../assets/products/105-black-kashmiri-kathi-front-handle-17-inch.webp";
+export { default as blueWinterTurnoutNeckRugImg } from "../assets/products/106-blue-winter-turnout-rug-neck-cover-75-inch.webp";
+export { default as st020HorseClipperKitImg } from "../assets/products/107-st020-350w-horse-clipper-with-carry-case.webp";
+export { default as blueCrochetHorseFlyVeilImg } from "../assets/products/108-blue-crochet-fly-veil-ear-bonnet-sehra.webp";
 
 // Category artwork
 export { default as saddlesKathisImg } from "../assets/categories/saddles-kathis.webp";

@@ -27,7 +27,7 @@ Open `http://localhost:5173/` or the address Vite prints. Keep the terminal open
 | `src/data/reviews.js` | Approved customer reviews and confirmed external ratings. |
 | `src/components/layout/`, `home/`, `catalogue/`, `reviews/`, `pages/` | Site components grouped by where they appear. |
 | `src/styles/` | Global styles. Component styles sit beside their component. |
-| `public/` | Public static files for the favicon, sitemap, robots file and live logo at `/logo.jpeg`. |
+| `public/` | Public static files for the favicon, robots file and live logo at `/logo.jpeg`. |
 | `docs/`, `preview/`, `scripts/` | Reference documents, photo previews and the photo preparation script. |
 
 `src/main.jsx` starts the app. `src/App.jsx` connects the homepage, catalogue and product detail views.
@@ -47,7 +47,7 @@ Keep the photo inventory table and approval sheets under `preview/studio-images/
 
 3. In `src/data/products.js`, add `newProductImg` to the image import at the top. Copy a similar product record and replace its ID, name, price, category, subcategories, ASIN and Amazon URL with the correct details. Set `image: newProductImg`.
 4. Use the category and subcategory IDs defined in `src/data/navigation.js`. Products with the same subcategory ID appear in that catalogue filter. Add the product ID to the relevant menu entry if you want a direct product link in the menu.
-5. Open the product by selecting it in the catalogue or visiting `/#product=109`. Check its card, detail page and search result.
+5. Open the product by selecting it in the catalogue or visiting `/products/109`. Check its card, detail page and search result. The production build creates the static product pages and sitemap from the catalogue.
 
 ## Photo kaise badlein
 
