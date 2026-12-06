@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback, useRef } from "react";
 import {
   X,
   ArrowLeft,
@@ -27,6 +27,8 @@ import {
 import { getReviews } from "../data/reviews";
 import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
 import ProductCard from "./ProductCard";
+
+const DemoReviews = lazy(() => import("./DemoReviews"));
 
 const COLOR_MAP = {
   Black: "#1A1715",
@@ -1415,7 +1417,7 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
               </ul>
             </div>
 
-            <div className="zw-pm-info-card">
+            <section className="zw-pm-info-card" aria-labelledby="product-reviews">
               <div
                 style={{
                   display: "flex",
@@ -1430,6 +1432,7 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
               >
                 <div>
                   <h3
+                    id="product-reviews"
                     style={{
                       fontFamily: "'Cormorant Garamond', serif",
                       fontSize: 23,
@@ -1440,16 +1443,6 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                   >
                     Customer Reviews
                   </h3>
-                  <p
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 11.5,
-                      color: "#736B65",
-                      marginTop: 3,
-                    }}
-                  >
-                    Product-specific buyer feedback
-                  </p>
                 </div>
 
                 {hasWrittenReviews && avgRating && (
@@ -1614,49 +1607,53 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                   })}
                 </div>
               ) : (
-                <div
-                  style={{
-                    padding: "18px 16px",
-                    borderRadius: 16,
-                    background: "#FAF8F5",
-                    border: "1px solid rgba(231, 174, 175, 0.35)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 8,
-                  }}
-                >
-                  <p
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 13.5,
-                      fontWeight: 600,
-                      color: "#1A1715",
-                    }}
-                  >
-                    No reviews yet
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 12.5,
-                      color: "#6B625C",
-                      lineHeight: 1.55,
-                    }}
-                  >
-                    Verified written customer reviews for this specific item have not been published on the site yet. You can view buyer ratings on{" "}
-                    <a
-                      href={product.amazonUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "#D44515", fontWeight: 600, textDecoration: "underline" }}
+                <Suspense fallback={<p role="status">Loading review examples...</p>}>
+                  <DemoReviews productId={product.id}>
+                    <div
+                      style={{
+                        padding: "18px 16px",
+                        borderRadius: 16,
+                        background: "#FAF8F5",
+                        border: "1px solid rgba(231, 174, 175, 0.35)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                      }}
                     >
-                      Amazon India
-                    </a>
-                    .
-                  </p>
-                </div>
+                      <p
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontSize: 13.5,
+                          fontWeight: 600,
+                          color: "#1A1715",
+                        }}
+                      >
+                        No reviews yet
+                      </p>
+                      <p
+                        style={{
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontSize: 12.5,
+                          color: "#6B625C",
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        Verified written customer reviews for this specific item have not been published on the site yet. You can view buyer ratings on{" "}
+                        <a
+                          href={product.amazonUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "#D44515", fontWeight: 600, textDecoration: "underline" }}
+                        >
+                          Amazon India
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  </DemoReviews>
+                </Suspense>
               )}
-            </div>
+            </section>
           </div>
         </main>
 
