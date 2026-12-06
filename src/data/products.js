@@ -2,35 +2,40 @@
 // Manufacturer: Harsh International, Kanpur, Uttar Pradesh, India
 // Currency: INR (₹) | Verified Equestrian & Stable Listings Only
 
-import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
-import harnessesImg from "../assets/harnesses.webp";
-import bridlesBitsImg from "../assets/bridles-&-bits.webp";
-import haltersLeadsImg from "../assets/halters-&-leads.webp";
-import stirrupsGirthsImg from "../assets/stirrups-&-girths.webp";
-import horseProtectionRugsImg from "../assets/horse-protection-&-rugs.webp";
-import groomingStableImg from "../assets/grooming-&-stable.webp";
-import riderApparelImg from "../assets/rider-&-apparel.webp";
-
-import hero1Img from "../assets/hero1.webp";
-import hero2Img from "../assets/hero2.webp";
-import hero3Img from "../assets/hero3.webp";
-import hero4Img from "../assets/hero4.webp";
-
-import zoowilgroominganimalbrushImg from "../assets/zoowil-grooming-animal-brush.png";
-import zoowilblackridingbreechesImg from "../assets/zoowil-black-riding_breeches.png";
-import zoowilblackhorsehoofbootsImg from "../assets/zoowil-black-horse-hoof-boots.webp";
-import zoowilhorseandcowmetalbrushImg from "../assets/zoowil-horse-cow-metal-grooming-brush.png";
-import zoowilrednylonfoalhalterImg from "../assets/zoowil-red-nylon-foal-halter-pony-size.webp";
-import zoowilHorseGroomingWoodenBrushRedBristlesImg from "../assets/zoowil-horse-grooming-wooden-brush-red-bristles.webp";
-import horseGroomingBrushShowcaseImg from "../assets/horse-grooming-brush-showcase.webp";
-import redHorseHayNetShowcaseImg from "../assets/red-horse-hay-net-showcase.webp";
-import horseHoofPickBrushShowcaseImg from "../assets/horse-hoof-pick-brush-showcase.webp";
-import whiteFlatHorseLeadRopeShowcaseImg from "../assets/white-flat-horse-lead-rope-showcase.webp";
-import blackRubberCurryCombShowcaseImg from "../assets/black-rubber-curry-comb-showcase.webp";
-import brownLeatherBeltShowcaseImg from "../assets/brown-leather-belt-showcase.webp";
-import orangeHorseLegWrapsShowcaseImg from "../assets/orange-horse-leg-wraps-showcase.webp";
-import burgundyHorseSaddlePadShowcaseImg from "../assets/burgundy-horse-saddle-pad-showcase.webp";
-import redHorseBellBootsShowcaseImg from "../assets/red-horse-bell-boots-showcase.webp";
+import {
+  saddlesKathisImg,
+  harnessesImg,
+  bridlesBitsImg,
+  haltersLeadsImg,
+  stirrupsGirthsImg,
+  horseProtectionRugsImg,
+  groomingStableImg,
+  riderApparelImg,
+  hero1Img,
+  hero2Img,
+  hero3Img,
+  hero4Img,
+  zoowilgroominganimalbrushImg,
+  zoowilblackridingbreechesImg,
+  zoowilblackhorsehoofbootsImg,
+  zoowilhorseandcowmetalbrushImg,
+  zoowilrednylonfoalhalterImg,
+  zoowilHorseGroomingWoodenBrushRedBristlesImg,
+  horseGroomingBrushShowcaseImg,
+  redHorseHayNetShowcaseImg,
+  horseHoofPickBrushShowcaseImg,
+  whiteFlatHorseLeadRopeShowcaseImg,
+  blueHandwovenLeadRopeImg,
+  ponyBodyProtectorVestImg,
+  fullSteelHorseshoeSetImg,
+  fleeceLinedBellBootsImg,
+  whiteFleeceLegWrapsImg,
+  blackRubberCurryCombShowcaseImg,
+  brownLeatherBeltShowcaseImg,
+  orangeHorseLegWrapsShowcaseImg,
+  burgundyHorseSaddlePadShowcaseImg,
+  redHorseBellBootsShowcaseImg,
+} from "./productImages";
 
 export const heroImages = [hero1Img, hero2Img, hero3Img, hero4Img];
 
@@ -529,9 +534,9 @@ export const products = [
     rating: 4.8,
     reviewCount: 33,
     sizes: ["Full", "Cob", "Pony"],
-    colors: ["Red", "Blue", "Multi"],
-    image: NEUTRAL_PLACEHOLDER_IMG,
-    caption: "An eight-metre handwoven cotton-nylon lead with a metal trigger snap.",
+    colors: ["Blue", "Red", "Multi"],
+    image: blueHandwovenLeadRopeImg,
+    caption: "Blue eight-metre handwoven cotton-nylon lead with a loop handle and metal snap hook.",
     description:
       "This long lead is braided from cotton and nylon, with a metal trigger snap at the attachment end. Its eight-metre length gives you extra line for suitable groundwork as well as routine livestock handling. The woven grip is a useful option if you prefer a braided line to flat webbing.",
     highlights: ["8 m cotton-nylon braid", "Metal trigger snap", "For leading and groundwork"],
@@ -559,7 +564,7 @@ export const products = [
     reviewCount: 40,
     sizes: ["Pony", "Cob", "Full Size"],
     colors: ["Black", "Brown"],
-    image: NEUTRAL_PLACEHOLDER_IMG,
+    image: ponyBodyProtectorVestImg,
     caption: "A black Pony/X-Small riding vest with foam panels and side adjustment.",
     description:
       "This black body protector is listed in Pony/X-Small. It has foam panels, a front zip and adjustable side straps for fitting around the torso. Confirm the correct fit and any applicable riding or competition requirements before choosing equipment for a young rider.",
@@ -588,7 +593,7 @@ export const products = [
     reviewCount: 1,
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
-    image: NEUTRAL_PLACEHOLDER_IMG,
+    image: fullSteelHorseshoeSetImg,
     caption: "Four forged-steel Naal horseshoes and 32 tapered nails for farrier fitting.",
     description:
       "This Naal set contains four forged-steel horseshoes for the front and hind hooves, plus 32 tapered nails. The shoes have pre-punched nail holes. The complete set is useful when sourcing front and hind shoes together. Confirm the sizes and fitting requirements with the farrier who will fit them.",
@@ -617,7 +622,7 @@ export const products = [
     reviewCount: 19,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
-    image: NEUTRAL_PLACEHOLDER_IMG,
+    image: fleeceLinedBellBootsImg,
     caption: "A matched pair of overreach bell boots with plush fleece collars.",
     description:
       "These bell boots have a shaped outer shell, a plush fleece collar and dual hook-and-loop fasteners. They are sold as a pair for riders who prefer fleece trim around the top of the boot. When comparing this listing with rubber bell boots, pay particular attention to the height and position of the collar on the horse.",
@@ -673,7 +678,7 @@ export const products = [
     reviewCount: 3,
     sizes: ["Full", "Cob", "Pony"],
     colors: ["White", "Multi"],
-    image: NEUTRAL_PLACEHOLDER_IMG,
+    image: whiteFleeceLegWrapsImg,
     caption: "White fleece bandages with hook-and-loop tabs, supplied as a pair.",
     description:
       "Each bandage in this white fleece pair measures 11 × 300 cm and has a hook-and-loop fastening tab. Use them where fleece leg wraps suit your training or stable routine. The white finish is a practical choice when you want a matched set and can clean the wraps between uses.",

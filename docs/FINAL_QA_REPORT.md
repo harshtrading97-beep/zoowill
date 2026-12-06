@@ -1,0 +1,33 @@
+# Final QA report
+
+Chrome ran against `http://localhost:5173/` and the production preview at `http://127.0.0.1:4173/`. The checks used browser interactions, rendered geometry, visual screenshots, the accessibility tree, and structural comparison against the original catalogue records.
+
+| Test | Expected result | Observed result | Status | Remaining issue |
+| --- | --- | --- | --- | --- |
+| 1. Desktop mega menus | All 10 open on the first click and by hover, close on the second click, Escape and outside click, and route from category, heading and product links | All 10 passed the click, hover, close and link checks. Down Arrow entered the menu and Escape restored focus. The first and last desktop controls remained visible at 1024, 1080, 1200, 1280, 1440 and 1920 px | PASS | — |
+| 2. Catalogue landing | Direct links, category labels, mega-menu headings, subcategory chips, hero, showcase and footer links land below the sticky header | All selected paths landed with the catalogue anchor 8–32 CSS px below the header in Chrome. The direct Rider category check measured about 16 px | PASS | — |
+| 3. Product images | All 108 sources resolve consistently. Show a placeholder where no photo is available | Chrome decoded all sources. Eight products, including #22 and #75, matched across cards, search and detail. Related cards matched their own records. A forced error displayed the fallback without changing frame size. Eight actual product frames were visually inspected | PARTIAL | 92 photos are still needed. The shared #3 and #26 boot image requires size confirmation. Amazon appearance was unavailable |
+| 4. Product content | All 108 products have individualized copy and preserve original product facts | 108 unique descriptions and captions, three or four authored highlights per item, and all original facts and recorded specifications retained in the data | PASS | Owner confirmation for specifications listed in the [content audit](PRODUCT_CONTENT_AUDIT.md) |
+| 5. Reviews and ratings | Display approved feedback and reconciled ratings by product ID. Keep drafts outside public reviews | The live application data produced the honest empty state. A temporary browser-only fixture tested a confirmed aggregate in cards, search and details, plus written review title, date, score and verified badge on mobile. A fresh page removed the fixture. The production bundle contains no demo drafts | PASS | Zero genuine local written reviews. The 108 stored aggregates await source confirmation |
+| 6. Rider & Apparel | All eight products are reachable through four groups on desktop and mobile | Group results showed 2, 3, 1 and 2 products. Tested desktop menu, every chip, mobile accordion and contextual product breadcrumbs | PASS | Final grouping approval |
+| 7. Counts and filtering | Show 108 unique products with accurate filtered counts, search, sorting, clear and pagination | All Products showed 16 of 108, then 32 of 108 after Load More. Under ₹500 matched 40 and 55%+ Off matched 52. Verified price sorting and ASIN search with Enter. Clear restored 16 of 108 | PASS | Category membership counts include cross-listings as described in the UI |
+| 8. Navigation and routing | Home resets, product Back restores the listing, and invalid routes show branded recovery | Tested header and footer logos, catalogue and product Home breadcrumbs, root reload with stale storage, listing quantity and scroll restoration, Back and Forward, variants, related products and all three not-found states | PASS | — |
+| 9. Responsive layout | Home, catalogue, details and reviews fit desktop, tablet and mobile widths | Checked 320, 375, 390, 430, 768, 1024, 1440 and 1920 px. Measured square image frames and zero horizontal document or detail overflow. Visually checked review layouts and corrected desktop category clipping at 1024 px | PASS | — |
+| 10. External links | Stored Amazon URL and ASIN match. Enquiry links retain the intended recipient | All 108 Amazon links structurally matched their unique stored ASINs. Eleven sampled storefront requests returned HTTP 503. The WhatsApp URL redirected to the existing phone number and returned HTTP 200. Telephone and email URI destinations matched the catalogue. The footer contains WhatsApp and email as its external contact links | PARTIAL | Amazon identity and availability, actual telephone and email delivery, and sending a WhatsApp message were unverified |
+| 11. SEO and accessibility | Product and category metadata, valid page hierarchy, keyboard focus and informative image labels | Verified route titles and descriptions, robots, sitemap, homepage canonical, keyboard focus and reduced motion. A product route exposed one H1 in Chrome’s accessibility tree. Checked real and fallback alt text and confirmed there is no rating structured data | PASS | Separate indexing and share previews are constrained by hash routes |
+| 12. Production build | Clean lint and build. The compiled app serves its main routes without runtime errors | `npm run lint` and `npm run build` passed. The largest JS chunk was 373.44 kB minified. Production preview rendered home, Rider & Apparel, a lazy-loaded product and the branded 404 with no browser console errors in that pass | PASS | The project has no configured npm test command |
+
+## Asset proof
+
+`git diff --name-status -- src/assets public/logo.jpeg public/favicon.svg public/icons.svg logo.jpeg` returned no changes. Comparing working-tree content hashes with Git found zero mismatches across 33 tracked image and SVG files. The product data comparison found zero changed image assignments.
+
+## Lenis
+
+The installed Lenis integration was active in normal motion mode, and the native fallback was active with reduced motion enabled. Header anchors and product Back navigation passed in Chrome. The Lenis utility and package declarations remain as supplied.
+
+## Review follow-up
+
+- **PASS** — Chrome loaded all 108 product detail routes with the development preview enabled. Each route displayed its five matching drafts. The 540 texts and 540 sample reviewer labels were distinct.
+- **PASS** — A browser-only fixture rendered two photos with descriptive alt text and full-size links. A broken image was hidden. The review panel and gallery fit at 320, 390, 768 and 1440 px.
+- **PASS** — Lint and the production build passed. The production preview continued to display the genuine review state even with the preview query present. The build excluded the demo review content and temporary fixture.
+- **PARTIAL** — The project contained zero approved written reviews or customer photos to publish.

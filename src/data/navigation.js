@@ -13,16 +13,18 @@ import {
 
 import { getProductRating } from "./reviews";
 
-import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
-import harnessesImg from "../assets/harnesses.webp";
-import bridlesBitsImg from "../assets/bridles-&-bits.webp";
-import haltersLeadsImg from "../assets/halters-&-leads.webp";
-import stirrupsGirthsImg from "../assets/stirrups-&-girths.webp";
-import horseProtectionRugsImg from "../assets/horse-protection-&-rugs.webp";
-import groomingStableImg from "../assets/grooming-&-stable.webp";
-import riderApparelImg from "../assets/rider-&-apparel.webp";
-import redHorseBellBootsImg from "../assets/red-horse-bell-boots-showcase.webp";
-import redHorseHayNetImg from "../assets/red-horse-hay-net-showcase.webp";
+import {
+  saddlesKathisImg,
+  harnessesImg,
+  bridlesBitsImg,
+  haltersLeadsImg,
+  stirrupsGirthsImg,
+  horseProtectionRugsImg,
+  groomingStableImg,
+  riderApparelImg,
+  redHorseBellBootsShowcaseImg as redHorseBellBootsImg,
+  redHorseHayNetShowcaseImg as redHorseHayNetImg,
+} from "./productImages";
 
 export const DEFAULT_DOCUMENT_TITLE =
   "ZoOwill Equestrian | Saddlery, Tack & Stable Essentials";

@@ -1,15 +1,15 @@
 import { lazy, Suspense, useEffect, useState, useRef, useCallback } from "react";
 import { ArrowLeft, Compass, MessageCircle, X } from "lucide-react";
-import Header from "./components/Header";
-import HeroSlider from "./components/HeroSlider";
-import CategoryShowcase from "./components/CategoryShowcase";
-import FeaturedCatalogue from "./components/FeaturedCatalogue";
-import BestSellers from "./components/BestSellers";
-import BrandHeritage from "./components/BrandHeritage";
-import Collections from "./components/Collections";
-import Footer from "./components/Footer";
-import MobileMenu from "./components/MobileMenu";
-import NotFoundPage from "./components/NotFoundPage";
+import Header from "./components/layout/Header";
+import HeroSlider from "./components/home/HeroSlider";
+import CategoryShowcase from "./components/home/CategoryShowcase";
+import FeaturedCatalogue from "./components/catalogue/FeaturedCatalogue";
+import BestSellers from "./components/home/BestSellers";
+import BrandHeritage from "./components/home/BrandHeritage";
+import Collections from "./components/home/Collections";
+import Footer from "./components/layout/Footer";
+import MobileMenu from "./components/layout/MobileMenu";
+import NotFoundPage from "./components/pages/NotFoundPage";
 import { getProductById, productBelongsToCategory } from "./data/products";
 import { applyPageMetadata } from "./utils/pageMetadata";
 import { keepDialogFocus } from "./utils/dialogFocus";
@@ -28,7 +28,7 @@ import {
   smoothScrollTo,
 } from "./utils/smoothScroll";
 
-const ProductModal = lazy(() => import("./components/QuickViewModal"));
+const ProductModal = lazy(() => import("./components/catalogue/QuickViewModal"));
 
 /* ─── Hash & Route Helpers ──────────────────────────────── */
 function parseProductRoute() {

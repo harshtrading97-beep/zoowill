@@ -1,9 +1,9 @@
-import portraits1 from "../assets/demo-reviewers/portraits-1.webp";
-import portraits2 from "../assets/demo-reviewers/portraits-2.webp";
-import portraits3 from "../assets/demo-reviewers/portraits-3.webp";
-import portraits4 from "../assets/demo-reviewers/portraits-4.webp";
-import portraits5 from "../assets/demo-reviewers/portraits-5.webp";
-import portraits6 from "../assets/demo-reviewers/portraits-6.webp";
+import portraits1 from "../assets/reviewers/portraits-1.webp";
+import portraits2 from "../assets/reviewers/portraits-2.webp";
+import portraits3 from "../assets/reviewers/portraits-3.webp";
+import portraits4 from "../assets/reviewers/portraits-4.webp";
+import portraits5 from "../assets/reviewers/portraits-5.webp";
+import portraits6 from "../assets/reviewers/portraits-6.webp";
 
 // Names follow each portrait sheet from left to right, then top to bottom.
 const portraitSheets = [

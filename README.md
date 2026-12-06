@@ -1,85 +1,84 @@
-# ZoOwill — Premier International Equestrian Website
+# ZoOwill Equestrian
 
-A production-ready, single-page luxury equestrian e-commerce homepage built with React 19 + Vite, Tailwind CSS v4, GSAP, and Lenis smooth scroll.
+A Vite and React catalogue for ZoOwill riding tack, horsewear and stable equipment. Use this guide to update the site locally before publishing it.
 
-## 🚀 Quick Start
+## Start the site
 
-```bash
-cd zoowill-app
-npm install
+Open a terminal in this folder and run:
+
+```sh
+npm ci
 npm run dev
 ```
 
-Then open **http://localhost:5173** (or the port shown in terminal).
+Open `http://localhost:5173/` or the address Vite prints. Keep the terminal open while you work.
 
-## 📦 Tech Stack
+## Kya kahan rakha hai
 
-| Library | Version | Purpose |
-|---------|---------|---------|
-| React | 19 | UI framework |
-| Vite | 8 | Build tool |
-| Tailwind CSS | v4 | Styling (`@theme` custom properties) |
-| GSAP | 3 | Scroll-triggered animations |
-| Lenis | latest | Silky smooth scrolling |
-| Lucide React | latest | Fine-line 1.5 stroke icons |
+| Folder or file | What to look for |
+| --- | --- |
+| `src/assets/products/` | Product photos. Each active photo starts with its product ID. |
+| `src/assets/products/originals/` | Original PNG backups. |
+| `src/assets/products/studio/` | Studio previews awaiting approval. The photo preparation script creates this folder when needed. |
+| `src/assets/categories/`, `hero/`, `reviewers/`, `brand/` | Category artwork, homepage slides, demo portraits and the archived logo source. |
+| `src/data/productImages.js` | Named image exports used by products, categories and the hero. |
+| `src/data/products.js` | Product records, including names, prices, colours and Amazon links. |
+| `src/data/navigation.js` | Category, subcategory and menu definitions. |
+| `src/data/reviews.js` | Approved customer reviews and confirmed external ratings. |
+| `src/components/layout/`, `home/`, `catalogue/`, `reviews/`, `pages/` | Site components grouped by where they appear. |
+| `src/styles/` | Global styles. Component styles sit beside their component. |
+| `public/` | Public static files for the favicon, sitemap, robots file and live logo at `/logo.jpeg`. |
+| `docs/`, `preview/`, `scripts/` | Reference documents, photo previews and the photo preparation script. |
 
-## 🏗️ Project Structure
+`src/main.jsx` starts the app. `src/App.jsx` connects the homepage, catalogue and product detail views.
 
+The catalogue grid is in `src/components/catalogue/FeaturedCatalogue.jsx`. Shared colours such as `--color-surface` and `--color-blush` are defined in `src/styles/index.css`.
+
+Keep the photo inventory table and approval sheets under `preview/studio-images/`.
+
+## Naya product kaise add karein
+
+1. Choose a new product ID. Save the product photo as `src/assets/products/<id>-<short-name>.webp`, using small letters and hyphens.
+2. Export the photo in `src/data/productImages.js`. For a product with ID `109`, the entry might look like this:
+
+   ```js
+   export { default as newProductImg } from "../assets/products/109-new-product.webp";
+   ```
+
+3. In `src/data/products.js`, add `newProductImg` to the image import at the top. Copy a similar product record and replace its ID, name, price, category, subcategories, ASIN and Amazon URL with the correct details. Set `image: newProductImg`.
+4. Use the category and subcategory IDs defined in `src/data/navigation.js`. Products with the same subcategory ID appear in that catalogue filter. Add the product ID to the relevant menu entry if you want a direct product link in the menu.
+5. Open the product by selecting it in the catalogue or visiting `/#product=109`. Check its card, detail page and search result.
+
+## Photo kaise badlein
+
+Find the product ID in `src/data/products.js`. Find the image name used by that record, then locate its export in `src/data/productImages.js`. Save the replacement in `src/assets/products/` and update the export path. The card, detail page, search and related products share the catalogue image source.
+
+For a studio-preview version, keep the original photo in the project and run the preparation script. It produces a 1200 × 1200 WebP and a before/after page under `preview/studio-images/`.
+
+```sh
+uv run --with Pillow python scripts/prepare-studio-image.py 109 new-product path/to/original.jpg
 ```
-src/
-├── data/
-│   └── products.js          # 24 real ZoOwill SKUs with INR/USD pricing
-├── components/
-│   ├── Logo.jsx              # SVG logo with blush + orange swoosh
-│   ├── Header.jsx            # Sticky glassmorphic two-tier header
-│   ├── MegaMenu.jsx          # Full-width luxury mega-menu
-│   ├── SearchOverlay.jsx     # Command-style search overlay
-│   ├── MobileMenu.jsx        # Slide-in mobile navigation
-│   ├── HeroSlider.jsx        # Auto-advancing GSAP hero (3 slides, 2.5s)
-│   ├── CategoryShowcase.jsx  # 6-card bento grid with scroll animations
-│   ├── FeaturedCatalogue.jsx # Filtered product grid with sort
-│   ├── ProductCard.jsx       # 4:5 portrait card with hover glass bar
-│   ├── BestSellers.jsx       # Horizontal runway of 8 flagship items
-│   ├── BrandHeritage.jsx     # 2-col editorial with GSAP parallax
-│   ├── Collections.jsx       # Lookbook architectural duo cards
-│   ├── Footer.jsx            # Light editorial footer with watermark
-│   ├── BagDrawer.jsx         # Slide-out shopping bag drawer
-│   └── QuickViewModal.jsx    # Full product quick view modal
-├── App.jsx                   # Root — Lenis init + state management
-├── main.jsx                  # React entry point
-└── index.css                 # Tailwind v4 @theme + global styles
+
+Once the preview is approved, move the accepted WebP into the main product photos folder and update the matching export. Use `NEUTRAL_PLACEHOLDER_IMG` for a product whose photo is pending.
+
+## Review kaise add karein
+
+Open `src/data/reviews.js` and find `PRODUCT_REVIEWS`. Add the approved customer feedback under the product ID. Each entry can include a reviewer name, title, review text, rating from 1 to 5 and an ISO date such as `2026-12-06`. Set `verified` to `true` only for a confirmed purchase. Demo review copy lives in `docs/PRODUCT_REVIEW_DRAFTS.md` and its profiles in `src/data/demoReviewProfiles.js`.
+
+## Build aur publish
+
+```sh
+npm run lint
+npm run build
+npm run preview
 ```
 
-## 🎨 Color System
+Use the preview URL to check the production build in `dist/`. Review the files in `git status`, stage the changes for this release, then commit and push:
 
-| Token | Value | Use |
-|-------|-------|-----|
-| `--color-bg` | `#FDFCFB` | Main canvas |
-| `--color-surface` | `#F7F4F0` | Cards & alternating sections |
-| `--color-blush` | `#E7AEAF` | Logo accent, hairline borders |
-| `--color-terracotta` | `#D94E1F` | CTAs, active states |
-| `--color-ink` | `#1C1917` | Primary typography |
-| `--color-muted` | `#78716C` | Secondary text |
-| `--color-champagne` | `#C8B6A6` | Subtle borders |
+```sh
+git diff --cached --stat
+git commit -m "Describe the ZoOwill update"
+git push origin main
+```
 
-## 🛍️ Features
-
-- **Interactive Currency Switcher** (INR Rs. <-> USD $) — recalculates all prices live
-- **Mega-menu navigation** with 7 category columns + featured product cards
-- **Command-style Search** with live product filtering
-- **GSAP Hero Slider** — crossfade + scale zoom + staggered headline reveal, auto-pauses on hover
-- **Category Showcase** — 6-card bento grid with ScrollTrigger reveals
-- **Featured Catalogue** — filter tabs + sort dropdown + 24-product grid
-- **Best Sellers Runway** — horizontal scrolling with 8 flagship items
-- **Quick View Modal** — full product detail, size/color selectors
-- **Shopping Bag Drawer** — qty controls, subtotal, WhatsApp inquiry CTA
-- **Brand Heritage** — GSAP parallax image reveal + stat counters
-- **Collections Lookbook** — glassmorphic overlay cards
-- **Light Editorial Footer** — giant ZoOwill watermark, email/WhatsApp CTA
-- **Lenis Smooth Scroll** synced with GSAP ticker at 60fps
-
-## 📋 Product Catalogue (24 SKUs)
-
-Categories: Harnesses, Saddles, Horse Wear, Bridles & Bits, Girths & Stirrups, Rider & Stable
-
-Pricing: INR Rs.380 -> Rs.40,000 | USD $3.96 -> $416.65
+Open the existing ZoOwill project in Vercel and check its deployment for that commit. Redeploy there if needed, then check the homepage, category navigation and the updated product on the live site.
