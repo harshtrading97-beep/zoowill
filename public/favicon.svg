@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <text y="36" font-size="40" font-family="serif" fill="#E7AEAF">Z</text>
-  <path d="M 4 42 Q 24 48 44 42" stroke="#E24903" stroke-width="3" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#241814"/>
+  <path d="M20 19h24L15 44h24" fill="none" stroke="#F39EAC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 8c16 0 23 16 14 34 2-16-3-28-14-34ZM10 53c13-3 30-4 45-4-12 5-30 8-45 4Z" fill="#FF540B"/>
 </svg>

@@ -1108,6 +1108,38 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               </ul>
             </section>
 
+            {product.sizeGuide && (
+              <section aria-label="Size guide">
+                <h2>Size guide</h2>
+                <p className="zw-product-overview">{product.sizeGuide.flatMeasurements}</p>
+                <p className="zw-product-overview">
+                  Compare your chest, waist and over-shoulder measurements with the manufacturer’s size ranges below.
+                </p>
+                <div style={{ overflowX: "auto" }}>
+                  <table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse", fontSize: 13 }}>
+                    <caption style={{ textAlign: "left", padding: "8px 0" }}>Body measurements in cm</caption>
+                    <thead>
+                      <tr>
+                        {["Size", "Chest", "Waist", "Over shoulder"].map((label) => (
+                          <th key={label} scope="col" style={{ padding: "8px" }}>{label}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {product.sizeGuide.rows.map(({ size, chest, waist, overShoulder }) => (
+                        <tr key={size} style={{ borderTop: "1px solid #E7DCD6" }}>
+                          <th scope="row" style={{ padding: "8px" }}>{size}</th>
+                          {[chest, waist, overShoulder].map((range, index) => (
+                            <td key={index} style={{ padding: "8px", whiteSpace: "nowrap" }}>{range}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
             <ProductReviews product={product} />
           </div>
         </main>

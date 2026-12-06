@@ -73,6 +73,7 @@ export { default as redCrochetFlyVeilImg } from "../assets/products/72-red-croch
 export { default as blackMeshBarebackSaddlePadImg } from "../assets/products/73-black-mesh-bareback-saddle-pad.webp";
 export { default as redHeavyNylonHorseHalterImg } from "../assets/products/74-red-heavy-nylon-horse-halter.webp";
 export { default as brownPoloLeatherSaddleImg } from "../assets/products/75-brown-heavy-duty-polo-leather-saddle.webp";
+export { default as smallSideLaceBodyProtectorImg } from "../assets/products/76-small-black-side-lace-body-protector.webp";
 
 // Category artwork
 export { default as saddlesKathisImg } from "../assets/categories/saddles-kathis.webp";
