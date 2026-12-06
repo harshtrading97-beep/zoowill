@@ -15,6 +15,7 @@ export default function BrandHeritage() {
   const amazonRef  = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         imgRef.current,
@@ -459,6 +460,8 @@ export default function BrandHeritage() {
                 <img
                   src={saddlesKathisImg}
                   alt="ZoOwill Artisan Saddlery & Kashmiri Kathis"
+                  loading="lazy"
+                  decoding="async"
                   onError={handleImageError}
                   style={{
                     width: "100%",

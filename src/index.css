@@ -212,6 +212,135 @@ html.lenis { height: auto; }
 }
 
 .product-card { position: relative; }
+
+.zw-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  padding: 4%;
+  background: #F3EFEA;
+}
+
+.zw-product-caption,
+.zw-count-note,
+.zw-result-count {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #645a53;
+}
+
+.zw-product-caption { margin-bottom: 0.6rem; }
+.zw-count-note { margin: 0.65rem 0 0.75rem; }
+.zw-detail-caption,
+.zw-product-overview {
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  line-height: 1.7;
+  color: #524a44;
+}
+
+.zw-product-section-heading {
+  margin-bottom: 0.5rem;
+  font: 600 clamp(1.35rem, 2vw, 1.65rem)/1.15 var(--font-display);
+}
+
+.zw-product-rating {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: #645a53;
+  font-size: 0.75rem;
+  margin-block: 0.25rem;
+}
+
+.zw-product-rating svg { color: #a63210; }
+
+.zw-reviews-heading,
+.zw-reviews-summary,
+.zw-review-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.zw-reviews-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+.zw-reviews-heading h2 { margin: 0; }
+.zw-review-count,
+.zw-reviews-summary,
+.zw-review-author time {
+  color: #645a53;
+  font-size: 0.75rem;
+}
+.zw-review-count {
+  background: #F3EFEA;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+}
+.zw-reviews-summary {
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: #F7F1EB;
+}
+.zw-review-empty {
+  padding: 0.95rem;
+  border: 1px dashed #dccdc2;
+  border-radius: 14px;
+  background: #FAF8F5;
+  color: #524a44;
+  font-size: 0.875rem;
+}
+.zw-review-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: #f3e8df;
+  color: #923716;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #9e2d0d;
+  outline-offset: 3px;
+}
+.zw-inline-search:focus-within { outline: 2px solid #9e2d0d; outline-offset: 2px; }
+.zw-skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: #FAF8F5;
+  color: #1A1715;
+  transform: translateY(-200%);
+}
+.zw-skip-link:focus { transform: none; }
+.zw-product-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #FAF8F5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .prod-hover-overlay {
   position: absolute; inset: 0;
   background: rgba(26,23,21,0.32);

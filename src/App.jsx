@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from "react";
+import { lazy, Suspense, useEffect, useState, useRef, useCallback } from "react";
 import { ArrowLeft, Compass, MessageCircle, X } from "lucide-react";
 import Header from "./components/Header";
 import HeroSlider from "./components/HeroSlider";
@@ -8,14 +8,17 @@ import BestSellers from "./components/BestSellers";
 import BrandHeritage from "./components/BrandHeritage";
 import Collections from "./components/Collections";
 import Footer from "./components/Footer";
-import ProductModal from "./components/QuickViewModal";
 import MobileMenu from "./components/MobileMenu";
 import NotFoundPage from "./components/NotFoundPage";
-import { products } from "./data/products";
+import { getProductById, productBelongsToCategory } from "./data/products";
+import { applyPageMetadata } from "./utils/pageMetadata";
+import { keepDialogFocus } from "./utils/dialogFocus";
 import {
   WHATSAPP_ENQUIRY_URL,
   buildCatalogueHash,
-  getPageTitleForRoute,
+  getPageMetadata,
+  openProductHash,
+  parseCatalogueHash,
   navigateToCatalogueFilter,
 } from "./data/navigation";
 import {
@@ -25,6 +28,8 @@ import {
   smoothScrollTo,
 } from "./utils/smoothScroll";
 
+const ProductModal = lazy(() => import("./components/QuickViewModal"));
+
 /* ─── Hash & Route Helpers ──────────────────────────────── */
 function parseProductRoute() {
   const hash = window.location.hash;
@@ -33,8 +38,13 @@ function parseProductRoute() {
     return { isProductRoute: false, requestedId: null, product: null };
   }
   const requestedId = match[1];
-  const product = products.find((p) => String(p.id) === requestedId) || null;
-  return { isProductRoute: true, requestedId, product };
+  const candidate = getProductById(requestedId);
+  const product = String(candidate?.id) === requestedId ? candidate : null;
+  const category = window.history.state?.productCategory;
+  const contextCategory = category && category !== "all" && productBelongsToCategory(product, category)
+    ? category
+    : null;
+  return { isProductRoute: true, requestedId, product, contextCategory };
 }
 
 function isUnknownPathname() {
@@ -66,6 +76,11 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
   return (
     <div
       data-lenis-prevent="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-not-found-title"
+      onKeyDown={keepDialogFocus}
+      ref={(node) => node?.querySelector("h1")?.focus({ preventScroll: true })}
       style={{
         position: "fixed",
         inset: 0,
@@ -154,7 +169,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
             Unavailable Listing · ID #{requestedId}
           </span>
 
-          <h1
+          <h1 id="product-not-found-title" tabIndex={-1}
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: "clamp(30px, 4.5vw, 42px)",
@@ -258,6 +273,7 @@ export default function App() {
   useEffect(() => {
     const recordIfCatalogueHash = () => {
       const h = window.location.hash;
+      if (!h) lastCatalogueHashRef.current = "#featured";
       if (h === "#featured" || h.startsWith("#featured?") || h.startsWith("#category=")) {
         lastCatalogueHashRef.current = h;
       }
@@ -302,22 +318,21 @@ export default function App() {
     };
   }, []);
 
-  // Sync document title when fullscreen overlay routes are active
   useEffect(() => {
-    if (notFoundPath) {
-      document.title = "Page Not Found — ZoOwill Equestrian";
-      return;
-    }
-    if (productRoute.isProductRoute) {
-      document.title = productRoute.product
-        ? getPageTitleForRoute({ product: productRoute.product })
-        : "Product Not Found — ZoOwill Equestrian";
+    if (notFoundPath || (productRoute.isProductRoute && !productRoute.product)) {
+      applyPageMetadata({
+        title: `${notFoundPath ? "Page" : "Product"} Not Found — ZoOwill Equestrian`,
+        description: "Find equestrian tack and stable essentials in the ZoOwill catalogue.",
+        noindex: true,
+      });
+    } else if (productRoute.product) {
+      applyPageMetadata(getPageMetadata({ product: productRoute.product }));
     }
   }, [notFoundPath, productRoute]);
 
   // Pause background smooth scroll when fullscreen product or product-not-found overlay is active
   useEffect(() => {
-    if (productRoute.isProductRoute) {
+    if (productRoute.isProductRoute && !notFoundPath) {
       acquireScrollLock("product-route");
     } else {
       releaseScrollLock("product-route");
@@ -325,10 +340,15 @@ export default function App() {
     return () => {
       releaseScrollLock("product-route");
     };
-  }, [productRoute.isProductRoute]);
+  }, [notFoundPath, productRoute.isProductRoute]);
 
   const openProduct = useCallback((product) => {
     if (!product) return;
+    const existingRoute = parseProductRoute();
+    if (existingRoute.isProductRoute) {
+      openProductHash(product.id, existingRoute.contextCategory);
+      return;
+    }
     const featuredEl = document.getElementById("featured");
     const rect = featuredEl?.getBoundingClientRect();
     if (
@@ -345,7 +365,7 @@ export default function App() {
     if (h === "#featured" || h.startsWith("#featured?") || h.startsWith("#category=")) {
       lastCatalogueHashRef.current = h;
     }
-    window.location.hash = `product=${product.id}`;
+    openProductHash(product.id, parseCatalogueHash(h)?.categoryId);
   }, []);
 
   // Back / Close returns to the exact same catalogue filter + scroll position when opened from #featured,
@@ -375,10 +395,12 @@ export default function App() {
   const goHome = useCallback(() => {
     catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
     lastCatalogueHashRef.current = "#featured";
-    window.history.pushState(null, "", "/#");
+    if (window.location.pathname !== "/" || window.location.hash) {
+      window.history.pushState(null, "", "/");
+    }
     setNotFoundPath(false);
     setProductRoute({ isProductRoute: false, requestedId: null, product: null });
-    navigateToCatalogueFilter({ categoryId: "all" }, { scroll: false, updateUrl: false });
+    navigateToCatalogueFilter({ categoryId: "all" }, { scroll: false, updateUrl: false, reset: true });
     requestAnimationFrame(() => {
       smoothScrollTo(0);
     });
@@ -393,43 +415,52 @@ export default function App() {
     navigateToCatalogueFilter({ categoryId: catId, subId });
   }, []);
 
-  const isOverlayRoute = Boolean(productRoute.isProductRoute || notFoundPath);
+  const hasProductOverlay = productRoute.isProductRoute && !notFoundPath;
+  const backgroundInert = hasProductOverlay || mobileMenuOpen;
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   return (
     <div style={{ background: "#FAF8F5", minHeight: "100vh" }}>
-      <Header
-        onMobileMenuOpen={() => setMobileMenuOpen(true)}
-        onViewProduct={openProduct}
-      />
+      <div inert={backgroundInert}>
+        <a href="#main-content" className="zw-skip-link">Skip to content</a>
+        <Header
+          onMobileMenuOpen={() => setMobileMenuOpen(true)}
+          onViewProduct={openProduct}
+          onGoHome={goHome}
+          isDisabled={backgroundInert}
+        />
 
-      {notFoundPath ? (
-        <main>
-          <NotFoundPage onGoHome={goHome} onGoToCatalogue={goToCatalogue} />
+        <main id="main-content" tabIndex={-1}>
+          {notFoundPath ? (
+            <NotFoundPage onGoHome={goHome} onGoToCatalogue={goToCatalogue} />
+          ) : (
+            <>
+              <HeroSlider />
+              <CategoryShowcase />
+              <FeaturedCatalogue onView={openProduct} onGoHome={goHome} isOverlayRoute={hasProductOverlay} />
+              <BestSellers onView={openProduct} />
+              <BrandHeritage />
+              <Collections />
+            </>
+          )}
         </main>
-      ) : (
-        <main>
-          <HeroSlider />
-          <CategoryShowcase />
-          <FeaturedCatalogue onView={openProduct} isOverlayRoute={isOverlayRoute} />
-          <BestSellers onView={openProduct} />
-          <BrandHeritage />
-          <Collections />
-        </main>
-      )}
 
-      <Footer />
+        <Footer onGoHome={goHome} />
+      </div>
 
-      {/* Full-Screen Product Detail Page or Product Not Found State */}
-      {productRoute.isProductRoute &&
+      {hasProductOverlay &&
         (productRoute.product ? (
-          <ProductModal
-            key={productRoute.product.id}
-            product={productRoute.product}
-            onClose={goToCatalogue}
-            onGoHome={goHome}
-            onGoToCategory={goToCategory}
-            onViewProduct={openProduct}
-          />
+          <Suspense fallback={<div className="zw-product-loading" role="status">Loading product…</div>}>
+            <ProductModal
+              key={productRoute.product.id}
+              product={productRoute.product}
+              contextCategory={productRoute.contextCategory}
+              onClose={goToCatalogue}
+              onGoHome={goHome}
+              onGoToCategory={goToCategory}
+              onViewProduct={openProduct}
+            />
+          </Suspense>
         ) : (
           <ProductNotFoundOverlay
             requestedId={productRoute.requestedId}
@@ -438,8 +469,7 @@ export default function App() {
           />
         ))}
 
-      {/* Mobile Nav Accordion Drawer */}
-      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} />
     </div>
   );
 }

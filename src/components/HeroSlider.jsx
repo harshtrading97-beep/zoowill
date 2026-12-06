@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from "lucide-react";
 import { handleImageError } from "../data/products";
 import { buildCatalogueHash, navigateToCatalogueFilter } from "../data/navigation";
 
@@ -14,16 +14,16 @@ const SLIDES = [
     num: "01",
     eyebrow: "Indian Saddlemaking & Equestrian Craft",
     headline: ["Crafted with Purpose.", "Made for Every Ride."],
-    sub: "A considered collection of saddles, leather harnesses, and stable essentials — uniting traditional Indian craftsmanship with modern horse care.",
+    sub: "Indian saddlery, leather harnesses and stable essentials for everyday riding and horse care.",
     cta1: { label: "Explore the Collection", href: "#featured", filterCategory: "all" },
-    cta2: { label: "Best Sellers", href: "#bestsellers" },
+    cta2: { label: "Featured Products", href: "#bestsellers" },
     image: hero1,
   },
   {
     num: "02",
     eyebrow: "For the Arena, the Track & Beyond",
     headline: ["Ready for the", "Ride Ahead."],
-    sub: "From dressage and jumping saddles to polo and endurance tack, discover riding equipment engineered for balance and control.",
+    sub: "Explore English saddles for dressage and jumping, plus polo tack and everyday rider equipment.",
     cta1: { label: "Riding Equipment", href: buildCatalogueHash({ categoryId: "rider" }), filterCategory: "rider" },
     cta2: { label: "Browse Saddlery", href: buildCatalogueHash({ categoryId: "saddles" }), filterCategory: "saddles" },
     image: hero2,
@@ -41,7 +41,7 @@ const SLIDES = [
     num: "04",
     eyebrow: "Master Artisan Heritage",
     headline: ["Uncompromising", "Leather Quality."],
-    sub: "Handcrafted drum-dyed leather goods built to enduring equestrian standards with solid brass and stainless steel fittings.",
+    sub: "Explore traditional Kashmiri Kathis alongside leather bridles, breastplates and driving harnesses.",
     cta1: { label: "Full Catalogue", href: "#featured", filterCategory: "all" },
     cta2: {
       label: "Enquire on WhatsApp",
@@ -56,7 +56,13 @@ const INTERVAL = 4200;
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [pointerPause, setPointerPause] = useState(false);
+  const [focusPause, setFocusPause] = useState(false);
+  const [userPause, setUserPause] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [inView, setInView] = useState(true);
+  const [previous, setPrevious] = useState(0);
+  const frameRef = useRef(null);
+  const paused = pointerPause || focusPause || userPause || !inView;
   const [progKey, setProgKey] = useState(0);
 
   const contentRef = useRef(null);
@@ -65,7 +71,7 @@ export default function HeroSlider() {
   const ctx = useRef(null);
 
   const animateIn = () => {
-    if (!contentRef.current) return;
+    if (!contentRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ctx.current?.revert();
     ctx.current = gsap.context(() => {
       gsap.fromTo(
@@ -93,18 +99,27 @@ export default function HeroSlider() {
 
   useEffect(() => {
     animateIn();
+    return () => ctx.current?.revert();
   }, [current]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (paused) return;
     intervalRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDES.length);
+      setPrevious(current);
+      setCurrent((current + 1) % SLIDES.length);
       setProgKey((k) => k + 1);
     }, INTERVAL);
     return () => clearInterval(intervalRef.current);
-  }, [paused]);
+  }, [current, paused]);
 
   const goTo = (i) => {
+    setPrevious(current);
     setCurrent(i);
     setProgKey((k) => k + 1);
   };
@@ -113,12 +128,12 @@ export default function HeroSlider() {
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
-    setPaused(true);
+    setPointerPause(true);
   };
 
   const handleTouchEnd = (e) => {
     if (touchStartX.current === null) {
-      setPaused(false);
+      setPointerPause(false);
       return;
     }
     const diff = touchStartX.current - e.changedTouches[0].clientX;
@@ -127,7 +142,7 @@ export default function HeroSlider() {
       else prev();
     }
     touchStartX.current = null;
-    setPaused(false);
+    setPointerPause(false);
   };
 
   const slide = SLIDES[current];
@@ -207,6 +222,19 @@ export default function HeroSlider() {
           }
         }
 
+        .zw-hero-pause {
+          display: inline-grid;
+          place-items: center;
+          width: 36px;
+          height: 36px;
+          border: 1px solid rgba(255, 255, 255, 0.65);
+          border-radius: 50%;
+          background: rgba(26, 23, 21, 0.6);
+          color: #FAF8F5;
+          cursor: pointer;
+        }
+        .zw-hero-pause:focus-visible { outline-color: #FAF8F5; }
+
         .zw-hero-top {
           position: relative;
           z-index: 10;
@@ -216,7 +244,20 @@ export default function HeroSlider() {
           padding: 18px 18px 0;
         }
         @media (min-width: 768px) {
-          .zw-hero-top {
+          .zw-hero-pause {
+          display: inline-grid;
+          place-items: center;
+          width: 36px;
+          height: 36px;
+          border: 1px solid rgba(255, 255, 255, 0.65);
+          border-radius: 50%;
+          background: rgba(26, 23, 21, 0.6);
+          color: #FAF8F5;
+          cursor: pointer;
+        }
+        .zw-hero-pause:focus-visible { outline-color: #FAF8F5; }
+
+        .zw-hero-top {
             padding: 26px 32px 0 84px;
           }
         }
@@ -504,8 +545,13 @@ export default function HeroSlider() {
       <section className="zw-hero-wrapper" aria-label="Featured Collections">
         <div
           className="zw-hero-frame"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          ref={frameRef}
+          onFocus={() => setFocusPause(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setFocusPause(false);
+          }}
+          onMouseEnter={() => setPointerPause(true)}
+          onMouseLeave={() => setPointerPause(false)}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -520,9 +566,11 @@ export default function HeroSlider() {
                 transition: "opacity 1.1s cubic-bezier(0.76, 0, 0.24, 1)",
               }}
             >
-              <img
+              {(i === current || i === previous || i === (current + 1) % SLIDES.length) && <img
                 src={s.image}
-                alt={s.eyebrow}
+                alt=""
+                decoding="async"
+                fetchPriority={i === current ? "high" : "low"}
                 onError={handleImageError}
                 style={{
                   width: "100%",
@@ -533,7 +581,7 @@ export default function HeroSlider() {
                   transform: i === current ? "scale(1)" : "scale(1.05)",
                   transition: "transform 1.2s cubic-bezier(0.76, 0, 0.24, 1)",
                 }}
-              />
+              />}
             </div>
           ))}
 
@@ -555,18 +603,14 @@ export default function HeroSlider() {
               ZoOwill Equestrian
             </span>
 
-            <span
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: "italic",
-                fontSize: 16,
-                fontWeight: 500,
-                letterSpacing: "0.08em",
-                color: "rgba(255, 255, 255, 0.9)",
-              }}
+            <button
+              type="button"
+              className="zw-hero-pause"
+              onClick={() => setUserPause((previousPause) => !previousPause)}
+              aria-label={userPause ? "Play slideshow" : "Pause slideshow"}
             >
-              {String(current + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
-            </span>
+              {userPause ? <Play size={15} /> : <Pause size={15} />}
+            </button>
           </div>
 
           {/* Center-Bottom Editorial Copy & Actions */}
@@ -682,6 +726,7 @@ export default function HeroSlider() {
                   type="button"
                   onClick={() => goTo(i)}
                   aria-label={`Go to slide ${i + 1}`}
+                  aria-current={i === current ? "true" : undefined}
                   style={{
                     width: i === current ? 22 : 7,
                     height: 7,
@@ -744,6 +789,7 @@ export default function HeroSlider() {
                 type="button"
                 onClick={() => goTo(i)}
                 aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === current ? "true" : undefined}
                 style={{
                   width: i === current ? 26 : 8,
                   height: 8,

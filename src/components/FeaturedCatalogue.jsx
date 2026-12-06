@@ -14,6 +14,7 @@ import {
   MessageCircle,
   Home,
 } from "lucide-react";
+import { getProductRating } from "../data/reviews";
 import { products } from "../data/products";
 import {
   CATALOGUE_TABS,
@@ -24,7 +25,7 @@ import {
   getCategoryProductCount,
   getCategorySubcategoryChips,
   getNavCategoryById,
-  getPageTitleForRoute,
+  getPageMetadata,
   getSecondarySubcategoryPills,
   isValidCategoryId,
   normalizeCategoryId,
@@ -32,6 +33,7 @@ import {
   resolveSubFilterById,
 } from "../data/navigation";
 import { refreshSmoothScroll, smoothScrollTo } from "../utils/smoothScroll";
+import { applyPageMetadata } from "../utils/pageMetadata";
 import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -143,43 +145,10 @@ function readInitialStateFromLocation() {
       };
     }
   }
-  let pendingMountScroll = false;
-  try {
-    pendingMountScroll = sessionStorage.getItem("zw_pending_scroll") === "1";
-    if (pendingMountScroll) {
-      sessionStorage.removeItem("zw_pending_scroll");
-    }
-    const savedFilter = sessionStorage.getItem("zw_filter");
-    const savedCat = sessionStorage.getItem("zw_cat");
-    if (savedFilter) {
-      sessionStorage.removeItem("zw_filter");
-      sessionStorage.removeItem("zw_cat");
-      const parsed = JSON.parse(savedFilter);
-      return {
-        filter: normalizeIncomingFilter(parsed),
-        query: parsed?.searchQuery || "",
-        fromHash: pendingMountScroll,
-      };
-    }
-    if (savedCat) {
-      sessionStorage.removeItem("zw_cat");
-      return {
-        filter: normalizeIncomingFilter(savedCat),
-        query: "",
-        fromHash: pendingMountScroll,
-      };
-    }
-  } catch {
-    /* noop */
-  }
-  return {
-    filter: normalizeIncomingFilter(null),
-    query: "",
-    fromHash: pendingMountScroll,
-  };
+  return { filter: normalizeIncomingFilter(null), query: "", fromHash: false };
 }
 
-export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
+export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = false }) {
   const [initialState] = useState(readInitialStateFromLocation);
   const [activeFilter, setActiveFilter]     = useState(initialState.filter);
   const [searchQuery, setSearchQuery]       = useState(initialState.query);
@@ -192,6 +161,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
   const activeCategory = activeFilter.categoryId;
   const activeKeyRef = useRef(getFilterIdentityKey(initialState.filter, initialState.query));
   const pendingScrollImmediateRef = useRef(false);
+  const appliedScrollTickRef = useRef(0);
 
   const sectionRef   = useRef(null);
   const topAnchorRef = useRef(null);
@@ -206,7 +176,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
   // Update browser document.title for category/subcategory views unless overridden by modal/404
   useEffect(() => {
     if (isOverlayRoute) return;
-    document.title = getPageTitleForRoute({ activeFilter });
+    applyPageMetadata(getPageMetadata({ activeFilter }));
   }, [activeFilter, isOverlayRoute]);
 
   const syncUrlToFilter = (nextFilter, nextSearch = "") => {
@@ -218,32 +188,38 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
 
   // Direct load or reload with #featured or #category=... lands immediately on #zw-catalogue-top
   useEffect(() => {
-    if (isOverlayRoute) return undefined;
     const h = window.location.hash;
     if (
       initialState.fromHash &&
       (h.startsWith("#featured") || h.startsWith("#category="))
     ) {
-      const raf = requestAnimationFrame(() => {
-        refreshSmoothScroll();
-        smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured", {
-          immediate: true,
+      let cancelled = false;
+      let raf;
+      document.fonts.ready.then(() => {
+        if (cancelled || window.location.hash !== h) return;
+        raf = requestAnimationFrame(() => {
+          refreshSmoothScroll();
+          smoothScrollTo(topAnchorRef.current, { immediate: true });
         });
       });
-      return () => cancelAnimationFrame(raf);
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(raf);
+      };
     }
     return undefined;
-  }, [initialState.fromHash, isOverlayRoute]);
+  }, [initialState.fromHash]);
 
   // Post-render scroll synchronization so Lenis measures exact height AFTER filter/grid renders
   useEffect(() => {
-    if (scrollTick === 0 || isOverlayRoute) return undefined;
+    if (scrollTick === appliedScrollTickRef.current || isOverlayRoute) return undefined;
     const immediate = pendingScrollImmediateRef.current;
     pendingScrollImmediateRef.current = false;
 
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
+        appliedScrollTickRef.current = scrollTick;
         refreshSmoothScroll();
         smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured", {
           immediate,
@@ -267,14 +243,16 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
 
         setActiveFilter(nextFilter);
         setSearchQuery(nextSearch);
-        if (nextKey !== activeKeyRef.current) {
+        if (e.detail._reset || nextKey !== activeKeyRef.current) {
           setPriceFilter("all");
           setVisibleCount(INITIAL_BATCH);
         }
-        try {
-          sessionStorage.removeItem("zw_pending_scroll");
-        } catch {
-          /* noop */
+
+        if (e.detail._reset) {
+          setSort("featured");
+          setSortOpen(false);
+          appliedScrollTickRef.current = 0;
+          setScrollTick(0);
         }
         if (e.detail._shouldScroll) {
           pendingScrollImmediateRef.current = false;
@@ -307,7 +285,10 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         setSearchQuery("");
         setPriceFilter("all");
         setSort("featured");
+        setSortOpen(false);
         setVisibleCount(INITIAL_BATCH);
+        appliedScrollTickRef.current = 0;
+        setScrollTick(0);
       }
     };
 
@@ -397,7 +378,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     const q = searchQuery.trim().toLowerCase();
 
     let list = baseList.filter((p) => {
-      if (priceFilter === "under500" && p.priceINR > 500) {
+      if (priceFilter === "under500" && p.priceINR >= 500) {
         return false;
       }
       if (priceFilter === "bestDeal" && parseDiscountPercent(p.discount) < 55) {
@@ -422,7 +403,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     } else if (sort === "price-desc") {
       list = [...list].sort((a, b) => b.priceINR - a.priceINR);
     } else if (sort === "rating") {
-      list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      list = [...list].sort((a, b) => (getProductRating(b.id).averageRating || 0) - (getProductRating(a.id).averageRating || 0));
     } else if (sort === "discount") {
       list = [...list].sort(
         (a, b) => parseDiscountPercent(b.discount) - parseDiscountPercent(a.discount)
@@ -457,21 +438,14 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         ? activeCategoryObj.label
         : "Explore the Full Range";
 
-  const scopeEyebrow = isInvalidSelection
-    ? "Unavailable Collection"
-    : activeCategoryObj && activeFilter.subId
-      ? activeCategoryObj.label
-      : activeCategoryObj
-        ? `Category ${activeCategoryObj.num}`
-        : "The ZoOwill Collection";
-
   const scopeDescription = isInvalidSelection
     ? "The requested category or subcategory link could not be found in our current catalogue."
     : activeSubInfo?.shortDesc ||
       activeCategoryObj?.shortDesc ||
-      "From handcrafted Kashmiri Kathis and English saddlery to everyday stable essentials — browse our complete equestrian catalogue built for modern horse care.";
+      "Explore English saddles, Kashmiri Kathis, bridles, horsewear and practical essentials for the stable.";
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".feat-heading",
@@ -560,12 +534,6 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
     );
   };
 
-  const resetHomeAndScrollTop = () => {
-    resetToAllCatalogue();
-    window.history.replaceState(null, "", window.location.pathname + "#");
-    smoothScrollTo(0);
-  };
-
   const scrollToCatalogueTop = () => {
     smoothScrollTo(topAnchorRef.current || sectionRef.current || "#featured");
   };
@@ -606,7 +574,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
         }
 
         .zw-breadcrumb-nav {
-          margin-bottom: 14px;
+          margin-bottom: 8px;
         }
 
         .zw-breadcrumb-list {
@@ -1033,7 +1001,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                 <li>
                   <button
                     type="button"
-                    onClick={resetHomeAndScrollTop}
+                    onClick={onGoHome}
                     className="zw-breadcrumb-btn"
                   >
                     <Home size={12} strokeWidth={1.9} />
@@ -1125,17 +1093,18 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
             }}
           >
             <div className="zw-header-meta-row">
-              <span
+              <h2
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
-                  fontStyle: "italic",
-                  fontSize: "clamp(17px, 1.6vw, 21px)",
-                  fontWeight: 500,
-                  color: "#D44515",
+                  fontSize: "clamp(30px, 4.8vw, 52px)",
+                  fontWeight: 400,
+                  color: "#1A1715",
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.01em",
                 }}
               >
-                {scopeEyebrow}
-              </span>
+                {scopeLabel}
+              </h2>
 
               {!isInvalidSelection && (
                 <span className="zw-count-badge">
@@ -1143,20 +1112,6 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                 </span>
               )}
             </div>
-
-            <h2
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "clamp(30px, 4.8vw, 52px)",
-                fontWeight: 400,
-                color: "#1A1715",
-                lineHeight: 1.1,
-                letterSpacing: "-0.01em",
-                marginBottom: 10,
-              }}
-            >
-              {scopeLabel}
-            </h2>
 
             <p
               style={{
@@ -1257,6 +1212,10 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
               </div>
             )}
 
+            {!activeFilter.subId && !isInvalidSelection && (
+              <p className="zw-count-note">Some products appear in multiple categories. Category counts may overlap.</p>
+            )}
+
             {/* Scoped Search, Quick Filters & Sort */}
             <div className="zw-controls-row">
               <div className="zw-inline-search">
@@ -1267,6 +1226,9 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
                     setVisibleCount(INITIAL_BATCH);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") syncUrlToFilter(activeFilter, searchQuery);
                   }}
                   placeholder={
                     activeCategory !== "all" && !isInvalidSelection
@@ -1292,7 +1254,11 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => setSearchQuery("")}
+                    onClick={() => {
+                      setSearchQuery("");
+                      setVisibleCount(INITIAL_BATCH);
+                      syncUrlToFilter(activeFilter);
+                    }}
                     aria-label="Clear filter search"
                     style={{
                       background: "none",
@@ -1317,6 +1283,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                       setPriceFilter((prev) => (prev === "under500" ? "all" : "under500"));
                       setVisibleCount(INITIAL_BATCH);
                     }}
+                    aria-pressed={priceFilter === "under500"}
                     className={`zw-chip-toggle ${priceFilter === "under500" ? "active" : ""}`}
                   >
                     Under ₹500
@@ -1327,6 +1294,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                       setPriceFilter((prev) => (prev === "bestDeal" ? "all" : "bestDeal"));
                       setVisibleCount(INITIAL_BATCH);
                     }}
+                    aria-pressed={priceFilter === "bestDeal"}
                     className={`zw-chip-toggle ${priceFilter === "bestDeal" ? "active" : ""}`}
                   >
                     55%+ Off
@@ -1336,6 +1304,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
                 <div ref={sortRef} style={{ position: "relative", flexShrink: 0 }}>
                   <button
                     type="button"
+                    aria-expanded={sortOpen}
                     onClick={() => setSortOpen((prev) => !prev)}
                     style={{
                       display: "inline-flex",
@@ -1419,13 +1388,7 @@ export default function FeaturedCatalogue({ onView, isOverlayRoute = false }) {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-                <p
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 11.5,
-                    color: "#736B65",
-                  }}
-                >
+                <p className="zw-result-count" role="status">
                   Showing{" "}
                   <strong style={{ color: "#1A1715", fontWeight: 600 }}>
                     {displayedProducts.length}

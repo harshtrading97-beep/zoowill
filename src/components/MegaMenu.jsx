@@ -1,9 +1,8 @@
 // Reusable Full-Width Desktop Mega Menu component driven by centralized NAV_CATEGORIES.
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../data/products";
 import {
   buildCatalogueHash,
-  buildCategoryWhatsAppUrl,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../data/navigation";
@@ -14,11 +13,9 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
 
   const colCount = item.columns?.length || 0;
   const hasSplitCol = item.columns?.some((c) => c.splitItemsColumns === 2);
-  const isCompactWidth = item.isPendingConfirmation || colCount === 1;
+  const isCompactWidth = colCount === 1;
 
-  const gridClass = item.isPendingConfirmation
-    ? "zw-mega-grid zw-mega-grid--pending"
-    : `zw-mega-grid zw-mega-grid--cols-${colCount} ${hasSplitCol ? "is-split" : ""}`;
+  const gridClass = `zw-mega-grid zw-mega-grid--cols-${colCount} ${hasSplitCol ? "is-split" : ""}`;
 
   const handleMainCategorySelect = (e) => {
     if (e) e.preventDefault();
@@ -46,7 +43,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
   const handleItemSelect = (categoryId, column, leafItem) => {
     onClose?.();
     if (leafItem.openProductId) {
-      openProductHash(leafItem.openProductId);
+      openProductHash(leafItem.openProductId, categoryId);
       return;
     }
 
@@ -67,7 +64,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
       id={`zw-mega-${item.id}`}
       role="region"
       aria-label={`${item.label} submenu`}
-      aria-hidden={!isOpen}
+      inert={!isOpen}
       data-lenis-prevent="true"
       className={`zw-mega-panel ${isOpen ? "is-open" : ""}`}
       onMouseEnter={onEnter}
@@ -75,68 +72,15 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
     >
       <div className="zw-mega-container">
         <div className={gridClass}>
-          {item.isPendingConfirmation ? (
-            <div className="zw-mega-pending-card">
-              <div>
-                <p
-                  style={{
-                    fontFamily: "'Cormorant Garamond', serif",
-                    fontStyle: "italic",
-                    fontSize: 22,
-                    fontWeight: 600,
-                    color: "#D44515",
-                    marginBottom: 8,
-                    lineHeight: 1.2,
-                  }}
-                >
-                  Rider &amp; Apparel Collection
-                </p>
-                <p
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 13.5,
-                    color: "#4D4640",
-                    lineHeight: 1.65,
-                    maxWidth: 460,
-                  }}
-                >
-                  {item.pendingMessage}
-                </p>
-              </div>
-
-              <div className="zw-mega-pending-actions">
-                <a
-                  href={categoryHref}
-                  onClick={handleMainCategorySelect}
-                  className="zw-mega-btn-primary"
-                >
-                  <span>Explore Rider Essentials</span>
-                  <ArrowRight size={13} strokeWidth={2} />
-                </a>
-
-                <a
-                  href={buildCategoryWhatsAppUrl(item.label)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => onClose?.()}
-                  className="zw-mega-btn-secondary"
-                >
-                  <MessageCircle size={13} strokeWidth={1.9} style={{ color: "#D44515" }} />
-                  <span>Enquire for Apparel</span>
-                </a>
-              </div>
-            </div>
-          ) : (
-            item.columns.map((col) => (
-              <MegaMenuColumn
-                key={col.id}
-                categoryId={item.id}
-                column={col}
-                onHeadingSelect={handleHeadingSelect}
-                onItemSelect={handleItemSelect}
-              />
-            ))
-          )}
+          {item.columns.map((col) => (
+            <MegaMenuColumn
+              key={col.id}
+              categoryId={item.id}
+              column={col}
+              onHeadingSelect={handleHeadingSelect}
+              onItemSelect={handleItemSelect}
+            />
+          ))}
 
           {/* Featured Category Card */}
           {item.featured && (
@@ -149,6 +93,8 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
               <img
                 src={item.featured.img}
                 alt={item.featured.title}
+                loading="lazy"
+                decoding="async"
                 onError={handleImageError}
                 className="zw-mega-featured-img"
               />

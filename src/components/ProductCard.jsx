@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Check, Eye } from "lucide-react";
-import { formatPrice, handleImageError } from "../data/products";
+import { formatPrice } from "../data/products";
+import { ProductRating } from "./ProductReviews";
+import ProductImage from "./ProductImage";
 import { getCategoryLabel } from "../data/navigation";
 
 const COLOR_MAP = {
@@ -15,9 +17,6 @@ export default function ProductCard({ product, onView }) {
   const [selectedSize,  setSelectedSize]  = useState(product.sizes?.[0] || "");
   const [hovered, setHovered] = useState(false);
 
-  const variantData = product.variantMap?.[selectedColor] || product.variants?.[selectedColor];
-  const displayImage = variantData?.image || product.image;
-  const displayName = variantData?.name || product.name;
   const categoryLabel = getCategoryLabel(product.category);
 
   return (
@@ -28,6 +27,7 @@ export default function ProductCard({ product, onView }) {
         flexDirection: "column",
         justifyContent: "space-between",
         height: "100%",
+        minWidth: 0,
         background: "white",
         borderRadius: 18,
         padding: "10px 10px 14px",
@@ -51,37 +51,23 @@ export default function ProductCard({ product, onView }) {
             e.stopPropagation();
             onView(product);
           }}
-          aria-label={`View ${displayName}`}
+          aria-label={`View ${product.name}`}
           style={{
             display: "block",
             position: "relative",
             borderRadius: 13,
             overflow: "hidden",
             background: "#F3EFEA",
-            aspectRatio: "4 / 4.2",
+            aspectRatio: "1",
             marginBottom: 10,
             textDecoration: "none",
           }}
         >
-          <img
-            src={displayImage}
-            alt={`${displayName} — ${categoryLabel}`}
-            loading="lazy"
-            decoding="async"
-            onError={handleImageError}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              display: "block",
-              transform: hovered ? "scale(1.06)" : "scale(1)",
-              transition: "transform 0.7s cubic-bezier(0.22,1,0.36,1)",
-            }}
-          />
+          <ProductImage product={product} />
 
           <div style={{ position: "absolute", top: 8, left: 8, right: 8, pointerEvents: "none" }}>
             <span className="badge" style={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {product.badge}
+              {product.discount}
             </span>
           </div>
 
@@ -117,7 +103,7 @@ export default function ProductCard({ product, onView }) {
               fontWeight: 600,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "#8C827A",
+              color: "#6B625C",
               marginBottom: 4,
             }}
           >
@@ -139,8 +125,11 @@ export default function ProductCard({ product, onView }) {
               minHeight: "2.56em",
             }}
           >
-            {displayName}
+            {product.name}
           </p>
+
+          <p className="zw-product-caption">{product.caption}</p>
+          <ProductRating productId={product.id} />
 
           {product.colors?.length > 0 && (
             <div style={{ display: "flex", gap: 5, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>

@@ -58,7 +58,7 @@ const FOOTER_COLS = [
     links: [
       { label: "About ZoOwill", href: "#about" },
       { label: "Complete Catalogue", href: "#featured", cat: "all" },
-      { label: "Customer Favourites", href: "#bestsellers" },
+      { label: "Featured Products", href: "#bestsellers" },
       {
         label: "Wholesale Enquiries",
         href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
@@ -76,11 +76,12 @@ const FOOTER_COLS = [
 const WHATSAPP_BULK_URL =
   "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
 
-export default function Footer() {
+export default function Footer({ onGoHome }) {
   const footerRef = useRef(null);
   const ctaRef    = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       if (ctaRef.current) {
         gsap.fromTo(
@@ -633,14 +634,11 @@ export default function Footer() {
             {/* Brand Column */}
             <div className="zw-footer-brand-box">
               <a
-                href="#"
+                href="/"
                 onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
-                  navigateToCatalogueFilter(
-                    { categoryId: "all", subId: null, itemLabel: null, productIds: null },
-                    { scroll: false, updateUrl: true }
-                  );
-                  scrollToTop();
+                  onGoHome();
                 }}
                 style={{ display: "inline-block", marginBottom: 14 }}
               >

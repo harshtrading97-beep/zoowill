@@ -1,22 +1,16 @@
-import { lazy, Suspense, useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   X,
   ArrowLeft,
   ArrowUpRight,
   ShoppingBag,
   MessageCircle,
-  Star,
-  CheckCircle,
-  ShieldCheck,
-  Truck,
-  Award,
   ChevronRight,
   Layers,
-  RotateCcw,
   Share2,
   Check,
 } from "lucide-react";
-import { CATALOGUE_META, formatPrice, handleImageError, products } from "../data/products";
+import { CATALOGUE_META, formatPrice, products } from "../data/products";
 import {
   getCategoryLabel,
   getProductPrimarySubcategory,
@@ -24,11 +18,11 @@ import {
   normalizeCategoryId,
   openProductHash,
 } from "../data/navigation";
-import { getReviews } from "../data/reviews";
+import ProductReviews, { ProductRating } from "./ProductReviews";
 import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
+import { keepDialogFocus } from "../utils/dialogFocus";
 import ProductCard from "./ProductCard";
-
-const DemoReviews = lazy(() => import("./DemoReviews"));
+import ProductImage from "./ProductImage";
 
 const COLOR_MAP = {
   Black: "#1A1715",
@@ -52,46 +46,23 @@ const COLOR_MAP = {
   Pink: "#D47A92",
 };
 
-function StarRow({ rating = 5, size = 14 }) {
-  return (
-    <div style={{ display: "inline-flex", alignItems: "center", gap: 3 }}>
-      {[1, 2, 3, 4, 5].map((s) => (
-        <Star
-          key={s}
-          size={size}
-          strokeWidth={0}
-          fill={s <= Math.round(rating) ? "#D44515" : "#E2D9D0"}
-        />
-      ))}
-    </div>
-  );
-}
-
-export default function ProductModal({ product, onClose, onGoHome, onGoToCategory, onViewProduct }) {
+export default function ProductModal({ product, contextCategory, onClose, onGoHome, onGoToCategory, onViewProduct }) {
   const [selectedColor, setSelectedColor] = useState(product?.colors?.[0] || "");
   const [selectedSize, setSelectedSize]   = useState(product?.sizes?.[0] || "");
   const [copied, setCopied]               = useState(false);
   const scrollContainerRef                = useRef(null);
+  const shareTimer = useRef(null);
 
-  const handleShare = useCallback(() => {
-    const url = window.location.href;
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(url).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      });
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = url;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
+  useEffect(() => () => clearTimeout(shareTimer.current), []);
+
+  const handleShare = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(shareTimer.current);
+      shareTimer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Copy the product link", window.location.href);
     }
   }, []);
 
@@ -113,6 +84,7 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
   useEffect(() => {
     if (product && scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
+      scrollContainerRef.current.querySelector("#product-title")?.focus({ preventScroll: true });
     }
   }, [product]);
 
@@ -130,16 +102,8 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
 
   if (!product) return null;
 
-  const reviews = getReviews(product.id);
-  const hasWrittenReviews = reviews.length > 0;
-  const avgRating = hasWrittenReviews
-    ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
-    : product.rating
-      ? Number(product.rating).toFixed(1)
-      : null;
-
-  const categoryId = normalizeCategoryId(product.category);
-  const categoryLabel = getCategoryLabel(product.category);
+  const categoryId = normalizeCategoryId(contextCategory || product.category);
+  const categoryLabel = getCategoryLabel(categoryId);
   const primarySub = getProductPrimarySubcategory(product, categoryId);
   const relatedProducts = getRelatedProducts(product, products, 4);
 
@@ -200,33 +164,42 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
         .zw-pm-header-inner {
           max-width: 1320px;
           margin: 0 auto;
-          height: 62px;
-          padding: 0 14px;
-          display: flex;
+          min-height: 62px;
+          padding: 8px 14px;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: 4px 12px;
         }
         @media (min-width: 768px) {
           .zw-pm-header-inner {
-            height: 70px;
-            padding: 0 28px;
+            min-height: 70px;
+            padding-inline: 28px;
           }
         }
 
+        .zw-pm-brand-row { display: contents; }
         .zw-pm-breadcrumb {
-          display: none;
+          display: flex;
+          grid-area: 2 / 1 / 3 / -1;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 5px;
+          min-width: 0;
+          font: 11px var(--font-ui);
+          color: #645a53;
         }
+        .zw-pm-crumb-current,
+        .zw-pm-crumb-tail { display: none; }
         @media (min-width: 860px) {
+          .zw-pm-brand-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
           .zw-pm-breadcrumb {
-            display: flex;
-            align-items: center;
+            flex-wrap: nowrap;
             gap: 8px;
-            min-width: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 11px;
-            color: #736B65;
           }
+          .zw-pm-crumb-current,
+          .zw-pm-crumb-tail { display: block; }
         }
 
         .zw-pm-crumb-btn {
@@ -334,8 +307,8 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
           position: relative;
           border-radius: 24px;
           overflow: hidden;
-          aspect-ratio: 4 / 3.5;
-          background: #FFFFFF;
+          aspect-ratio: 1;
+          background: #F3EFEA;
           border: 1px solid rgba(231, 174, 175, 0.52);
           box-shadow: 0 26px 64px -22px rgba(26, 23, 21, 0.16);
           transition: border-color 0.35s ease, box-shadow 0.4s ease;
@@ -343,7 +316,6 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
         @media (min-width: 768px) {
           .zw-pm-stage {
             border-radius: 28px;
-            aspect-ratio: 1 / 0.92;
           }
         }
         .zw-pm-stage:hover {
@@ -351,62 +323,6 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
           box-shadow: 0 30px 72px -18px rgba(26, 23, 21, 0.22),
                       0 10px 28px -10px rgba(212, 69, 21, 0.16);
         }
-        .zw-pm-stage::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -130%;
-          width: 60%;
-          height: 100%;
-          background: linear-gradient(
-            105deg,
-            transparent 0%,
-            rgba(255, 255, 255, 0.28) 50%,
-            transparent 100%
-          );
-          transform: skewX(-18deg);
-          transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-          pointer-events: none;
-          z-index: 3;
-        }
-        .zw-pm-stage:hover::after {
-          left: 150%;
-        }
-        .zw-pm-stage-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .zw-pm-stage:hover .zw-pm-stage-img {
-          transform: scale(1.04);
-        }
-
-        .zw-pm-assurance {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 10px;
-        }
-        @media (min-width: 540px) {
-          .zw-pm-assurance {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-          }
-        }
-        .zw-pm-assurance-item {
-          background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.45);
-          border-radius: 18px;
-          padding: 14px 10px;
-          text-align: center;
-          transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .zw-pm-assurance-item:hover {
-          border-color: rgba(212, 69, 21, 0.42);
-          transform: translateY(-2px);
-          box-shadow: 0 10px 24px -12px rgba(26, 23, 21, 0.12);
-        }
-
         .zw-pm-right-col {
           display: flex;
           flex-direction: column;
@@ -691,10 +607,14 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
         ref={scrollContainerRef}
         data-lenis-prevent="true"
         className="zw-pm-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-title"
+        onKeyDown={keepDialogFocus}
       >
         <header className="zw-pm-header">
           <div className="zw-pm-header-inner">
-            <div style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
+            <div className="zw-pm-brand-row">
               <button
                 type="button"
                 onClick={onGoHome || onClose}
@@ -749,8 +669,9 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                     </button>
                   </>
                 )}
-                <ChevronRight size={12} style={{ color: "#B8AEA6", flexShrink: 0 }} />
+                <ChevronRight size={12} className="zw-pm-crumb-tail" style={{ color: "#B8AEA6", flexShrink: 0 }} />
                 <span
+                  className="zw-pm-crumb-current"
                   aria-current="page"
                   style={{
                     color: "#1A1715",
@@ -777,7 +698,7 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                 <span className="hidden sm:inline">{copied ? "Copied" : "Share"}</span>
               </button>
 
-              <button type="button" onClick={onClose} className="zw-pm-pill-btn">
+              <button type="button" onClick={onClose} className="zw-pm-pill-btn" aria-label="Back to catalogue">
                 <ArrowLeft size={14} />
                 <span className="hidden md:inline">Back to Catalogue</span>
                 <span className="inline md:hidden">Back</span>
@@ -798,155 +719,8 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
         <main className="zw-pm-main">
           <div className="zw-pm-left-col">
             <div className="zw-pm-stage">
-              <img
-                src={product.image}
-                alt={`${product.name} — ${categoryLabel}`}
-                onError={handleImageError}
-                className="zw-pm-stage-img"
-              />
+              <ProductImage product={product} priority />
 
-              <div
-                style={{
-                  position: "absolute",
-                  top: 14,
-                  left: 14,
-                  right: 14,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 8,
-                  zIndex: 4,
-                  pointerEvents: "none",
-                }}
-              >
-                {product.badge ? (
-                  <span
-                    style={{
-                      padding: "5px 12px",
-                      borderRadius: 100,
-                      background: "#1A1715",
-                      color: "#FAF8F5",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 10,
-                      fontWeight: 600,
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {product.badge}
-                  </span>
-                ) : (
-                  <span />
-                )}
-
-                <span
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: 100,
-                    background: "rgba(250, 248, 245, 0.92)",
-                    backdropFilter: "blur(8px)",
-                    border: "1px solid rgba(231, 174, 175, 0.45)",
-                    color: "#1A1715",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 10,
-                    fontWeight: 600,
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  Handcrafted in India
-                </span>
-              </div>
-
-              {avgRating && (
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 14,
-                    left: 14,
-                    zIndex: 4,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 7,
-                    padding: "6px 13px",
-                    borderRadius: 100,
-                    background: "rgba(255, 255, 255, 0.94)",
-                    backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(231, 174, 175, 0.5)",
-                    boxShadow: "0 6px 18px rgba(26, 23, 21, 0.12)",
-                  }}
-                >
-                  <StarRow rating={Number(avgRating)} size={13} />
-                  <span
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 11.5,
-                      fontWeight: 700,
-                      color: "#1A1715",
-                    }}
-                  >
-                    {avgRating}
-                  </span>
-                  {hasWrittenReviews ? (
-                    <span
-                      style={{
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 10.5,
-                        color: "#736B65",
-                      }}
-                    >
-                      ({reviews.length} Verified)
-                    </span>
-                  ) : product.reviewCount ? (
-                    <span
-                      style={{
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 10.5,
-                        color: "#736B65",
-                      }}
-                    >
-                      ({product.reviewCount} on Amazon)
-                    </span>
-                  ) : null}
-                </div>
-              )}
-            </div>
-
-            <div className="zw-pm-assurance">
-              {[
-                { Icon: ShieldCheck, title: "Drum-Dyed", sub: "Quality Materials" },
-                { Icon: Award, title: "Artisan Craft", sub: "Kanpur & Aligarh" },
-                { Icon: Truck, title: "PAN-India", sub: "Insured Dispatch" },
-                { Icon: RotateCcw, title: "Retail & B2B", sub: "Wholesale Ready" },
-              ].map(({ Icon, title, sub }) => (
-                <div key={title} className="zw-pm-assurance-item">
-                  <Icon
-                    size={17}
-                    strokeWidth={1.8}
-                    style={{ color: "#D44515", margin: "0 auto 5px" }}
-                  />
-                  <p
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 11.5,
-                      fontWeight: 700,
-                      color: "#1A1715",
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {title}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 10,
-                      color: "#736B65",
-                      marginTop: 2,
-                    }}
-                  >
-                    {sub}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
 
@@ -978,25 +752,9 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                   {product.asin ? ` · ASIN: ${product.asin}` : ""}
                 </span>
 
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                    padding: "4px 10px",
-                    borderRadius: 100,
-                    background: "rgba(46, 125, 50, 0.1)",
-                    color: "#2E7D32",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                  }}
-                >
-                  <CheckCircle size={12} /> In Stock
-                </span>
               </div>
 
-              <h1
+              <h1 id="product-title" tabIndex={-1}
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: "clamp(26px, 3.2vw, 38px)",
@@ -1010,48 +768,8 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                 {product.name}
               </h1>
 
-              {product.description && (
-                <p
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 13.5,
-                    lineHeight: 1.65,
-                    color: "#5C544E",
-                    marginBottom: 10,
-                  }}
-                >
-                  {product.description}
-                </p>
-              )}
-
-              {avgRating && (
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <StarRow rating={Number(avgRating)} size={14} />
-                  <span
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      color: "#1A1715",
-                    }}
-                  >
-                    {avgRating}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 12,
-                      color: "#736B65",
-                    }}
-                  >
-                    {hasWrittenReviews
-                      ? `(${reviews.length} Verified Customer Reviews)`
-                      : product.reviewCount
-                        ? `(${product.reviewCount} Amazon ratings)`
-                        : "(No reviews yet)"}
-                  </span>
-                </div>
-              )}
+              <p className="zw-detail-caption">{product.caption}</p>
+              <ProductRating productId={product.id} />
             </div>
 
             <div className="zw-pm-price-box">
@@ -1297,8 +1015,13 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
               </p>
             </div>
 
-            <div className="zw-pm-info-card">
-              <h3
+            <section className="zw-pm-info-card" aria-labelledby="product-overview">
+              <h2 id="product-overview" className="zw-product-section-heading">Product overview</h2>
+              <p className="zw-product-overview">{product.description}</p>
+            </section>
+
+            <section className="zw-pm-info-card" aria-labelledby="product-specs">
+              <h2 id="product-specs"
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -1313,8 +1036,8 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                 }}
               >
                 <Layers size={14} style={{ color: "#D44515" }} />
-                <span>Details &amp; Specifications</span>
-              </h3>
+                <span>Key features &amp; specifications</span>
+              </h2>
 
               <ul
                 style={{
@@ -1330,7 +1053,7 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                   color: "#524A44",
                 }}
               >
-                {product.specs?.map((spec, i) => (
+                {product.highlights.map((spec, i) => (
                   <li
                     key={i}
                     style={{ display: "flex", alignItems: "flex-start", gap: 10 }}
@@ -1382,278 +1105,10 @@ export default function ProductModal({ product, onClose, onGoHome, onGoToCategor
                     </span>
                   </li>
                 )}
-                {product.genericName && (
-                  <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: "50%",
-                        background: "#D44515",
-                        marginTop: 7,
-                        flexShrink: 0,
-                      }}
-                    />
-                    <span>
-                      <strong>Generic Classification:</strong> {product.genericName}
-                    </span>
-                  </li>
-                )}
-                <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                  <span
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: "50%",
-                      background: "#D44515",
-                      marginTop: 7,
-                      flexShrink: 0,
-                    }}
-                  />
-                  <span>
-                    <strong>Care Guide:</strong> Wipe clean after use and store in a dry, ventilated tack room.
-                  </span>
-                </li>
               </ul>
-            </div>
-
-            <section className="zw-pm-info-card" aria-labelledby="product-reviews">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  flexWrap: "wrap",
-                  gap: 12,
-                  paddingBottom: 14,
-                  marginBottom: 16,
-                  borderBottom: "1px solid rgba(231, 174, 175, 0.38)",
-                }}
-              >
-                <div>
-                  <h3
-                    id="product-reviews"
-                    style={{
-                      fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: 23,
-                      fontWeight: 500,
-                      color: "#1A1715",
-                      lineHeight: 1.15,
-                    }}
-                  >
-                    Customer Reviews
-                  </h3>
-                </div>
-
-                {hasWrittenReviews && avgRating && (
-                  <div style={{ textAlign: "right" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <StarRow rating={Number(avgRating)} size={13} />
-                      <span
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontSize: 14,
-                          fontWeight: 700,
-                          color: "#1A1715",
-                        }}
-                      >
-                        {avgRating}
-                      </span>
-                    </div>
-                    <span
-                      style={{
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        fontSize: 10,
-                        fontWeight: 600,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        color: "#D44515",
-                      }}
-                    >
-                      {reviews.length} {reviews.length === 1 ? "Review" : "Reviews"}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {hasWrittenReviews ? (
-                <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                  {reviews.map((rev, idx) => {
-                    const reviewerName = rev.name || rev.reviewer?.name || "Verified Customer";
-                    const reviewerLocation = rev.location || rev.reviewer?.location || "";
-                    const reviewText = rev.text || rev.comment || "";
-                    const reviewRating = Number(rev.rating) || 5;
-                    const avatarText =
-                      rev.reviewer?.avatar ||
-                      reviewerName
-                        .split(/\s+/)
-                        .filter(Boolean)
-                        .map((part) => part[0])
-                        .join("")
-                        .toUpperCase()
-                        .slice(0, 2);
-
-                    return (
-                      <div
-                        key={rev.id || idx}
-                        style={{
-                          padding: "14px 16px",
-                          borderRadius: 16,
-                          background: "#FAF8F5",
-                          border: "1px solid rgba(231, 174, 175, 0.35)",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: 8,
-                            marginBottom: 8,
-                            flexWrap: "wrap",
-                          }}
-                        >
-                          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                            <div
-                              style={{
-                                width: 30,
-                                height: 30,
-                                borderRadius: "50%",
-                                background: "#1A1715",
-                                color: "#FAF8F5",
-                                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                fontSize: 10.5,
-                                fontWeight: 700,
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                flexShrink: 0,
-                              }}
-                            >
-                              {avatarText}
-                            </div>
-                            <div>
-                              <span
-                                style={{
-                                  display: "block",
-                                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                                  fontSize: 12.5,
-                                  fontWeight: 700,
-                                  color: "#1A1715",
-                                }}
-                              >
-                                {reviewerName}
-                              </span>
-                              <div style={{ marginTop: 2 }}>
-                                <StarRow rating={reviewRating} size={11} />
-                              </div>
-                            </div>
-                          </div>
-
-                          <span
-                            style={{
-                              fontFamily: "'Plus Jakarta Sans', sans-serif",
-                              fontSize: 11,
-                              color: "#8C827A",
-                            }}
-                          >
-                            {rev.date}
-                          </span>
-                        </div>
-
-                        <p
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 12.5,
-                            lineHeight: 1.6,
-                            color: "#524A44",
-                            marginBottom: reviewerLocation || rev.verified === true ? 10 : 0,
-                          }}
-                        >
-                          &ldquo;{reviewText}&rdquo;
-                        </p>
-
-                        {(reviewerLocation || rev.verified === true) && (
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "space-between",
-                              flexWrap: "wrap",
-                              gap: 6,
-                              fontFamily: "'Plus Jakarta Sans', sans-serif",
-                              fontSize: 11,
-                              color: "#736B65",
-                            }}
-                          >
-                            <span>{reviewerLocation}</span>
-                            {rev.verified === true && (
-                              <span
-                                style={{
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                  gap: 4,
-                                  color: "#2E7D32",
-                                  fontWeight: 600,
-                                }}
-                              >
-                                <CheckCircle size={11} /> Verified Buyer
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <Suspense fallback={<p role="status">Loading review examples...</p>}>
-                  <DemoReviews productId={product.id}>
-                    <div
-                      style={{
-                        padding: "18px 16px",
-                        borderRadius: 16,
-                        background: "#FAF8F5",
-                        border: "1px solid rgba(231, 174, 175, 0.35)",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 8,
-                      }}
-                    >
-                      <p
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontSize: 13.5,
-                          fontWeight: 600,
-                          color: "#1A1715",
-                        }}
-                      >
-                        No reviews yet
-                      </p>
-                      <p
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontSize: 12.5,
-                          color: "#6B625C",
-                          lineHeight: 1.55,
-                        }}
-                      >
-                        Verified written customer reviews for this specific item have not been published on the site yet. You can view buyer ratings on{" "}
-                        <a
-                          href={product.amazonUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ color: "#D44515", fontWeight: 600, textDecoration: "underline" }}
-                        >
-                          Amazon India
-                        </a>
-                        .
-                      </p>
-                    </div>
-                  </DemoReviews>
-                </Suspense>
-              )}
             </section>
+
+            <ProductReviews product={product} />
           </div>
         </main>
 

@@ -1,61 +1,30 @@
-// ZoOwill Equestrian — Product-Specific Verified Reviews
-// Keyed strictly by numeric product ID so reviews belong solely to their target product.
+// Authorized written feedback keyed by product ID. Each record can include
+// id, name, title, text, rating (1–5), date (ISO), and verified (boolean).
+// photos is an optional array of { src, alt } for approved customer photos.
+export const PRODUCT_REVIEWS = {};
 
-/**
- * Schema for each per-product review entry:
- * {
- *   id: "rev-75-1",                // optional unique string identifier
- *   name: "Arjun Rathore",         // reviewer full name
- *   rating: 5,                     // integer 1..5
- *   date: "14 Nov 2026",           // formatted review date
- *   text: "Balanced deep seat...", // review comment text
- *   location: "Jaipur, Rajasthan", // optional buyer city/state
- *   verified: true,                // renders "Verified Buyer" badge only when strictly true
- * }
- *
- * Example (keep commented until real verified reviews are provided by the client):
- *
- * export const PRODUCT_REVIEWS = {
- *   75: [
- *     {
- *       id: "rev-75-1",
- *       name: "Arjun Rathore",
- *       rating: 5,
- *       date: "14 Nov 2026",
- *       text: "Solid deep leather seat with clean stitching and steady balance during polo practice.",
- *       location: "Jaipur, Rajasthan",
- *       verified: true,
- *     },
- *   ],
- * };
- */
-export const PRODUCT_REVIEWS = {
-  // Real verified customer reviews can be added here keyed by numeric product ID (e.g. `75: [...]`).
-};
+// Confirmed counts and averages from external storefronts, keyed by product ID.
+// Each entry includes { averageRating, count, source } with a customer-facing source name.
+// Legacy catalogue ratings stay in products.js for client reconciliation.
+export const PRODUCT_RATING_AGGREGATES = {};
 
-/**
- * Returns verified written reviews strictly for the given numeric product ID, or [].
- */
 export function getReviews(productId) {
-  const numericId = Number(productId);
-  if (!Number.isFinite(numericId)) return [];
-  const entries = PRODUCT_REVIEWS[numericId];
-  return Array.isArray(entries) ? [...entries] : [];
+  return PRODUCT_REVIEWS[productId] || [];
 }
 
-/**
- * Computes written review summary for a specific product ID.
- */
 export function getReviewSummary(productId) {
-  const reviews = getReviews(productId);
-  if (reviews.length === 0) {
-    return { count: 0, averageRating: null, verifiedCount: 0 };
-  }
-  const sum = reviews.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
-  const verifiedCount = reviews.filter((r) => r.verified === true).length;
+  const ratings = getReviews(productId)
+    .map((review) => Number(review.rating))
+    .filter((rating) => Number.isInteger(rating) && rating >= 1 && rating <= 5);
   return {
-    count: reviews.length,
-    averageRating: (sum / reviews.length).toFixed(1),
-    verifiedCount,
+    count: ratings.length,
+    averageRating: ratings.length
+      ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
+      : null,
+    source: "customer reviews",
   };
+}
+
+export function getProductRating(productId) {
+  return PRODUCT_RATING_AGGREGATES[productId] || getReviewSummary(productId);
 }

@@ -100,8 +100,10 @@ export const products = [
     sizes: ["20 x 9 x 6 cm"],
     colors: ["Green"],
     image: zoowilgroominganimalbrushImg,
+    caption: "Soft bristles and an adjustable hand strap for everyday coat brushing.",
     description:
-      "Compact oval grooming brush with soft bristles and an adjustable hand strap for comfortable everyday brushing across horses, cattle, and pets.",
+      "Keep this oval brush near the top of the grooming kit for routine coat care. The soft bristles sweep away surface dust, and the adjustable hand strap lets you change how closely it sits in your palm. At 20 × 9 × 6 cm and 200 g, it is a compact option for grooming horses or cattle.",
+    highlights: ["Soft bristles", "Adjustable hand strap", "20 × 9 × 6 cm, 200 g"],
     specs: [
       "Oval shape (20 x 9 x 6 cm) with gentle soft bristles",
       "Adjustable black hand strap for a firm, comfortable grip",
@@ -130,8 +132,10 @@ export const products = [
     sizes: ["32", "36"],
     colors: ["Black"],
     image: zoowilblackridingbreechesImg,
+    caption: "Black slim-fit breeches with a zip pocket and adjustable ankle tabs.",
     description:
-      "Slim-fit unisex riding breeches in classic black with a zippered front pocket, hook-and-loop ankle closures for a neat boot fit, and sturdy belt loops.",
+      "These unisex breeches have a slim, stretch fit for everyday riding and arena schooling. A front zip pocket holds small essentials, and the hook-and-loop ankle tabs let you adjust the cuffs before pulling on riding boots. The button waistband and reinforced belt loops give you the option of adding a belt.",
+    highlights: ["Stretch slim fit", "Front zip pocket", "Hook-and-loop ankle tabs", "Reinforced belt loops"],
     specs: [
       "Stretchable slim-fit design for daily riding and arena practice",
       "Front zippered pocket to keep small essentials secure",
@@ -160,8 +164,10 @@ export const products = [
     sizes: ["Small", "Medium", "Large"],
     colors: ["Black", "Brown"],
     image: zoowilblackhorsehoofbootsImg,
+    caption: "A single adjustable hoof boot for stable use, parades and light work.",
     description:
-      "Durable protective hoof footwear with adjustable straps for parade, stable, and light working use (not intended for riding or racing).",
+      "This Medium hoof boot is sold individually. Its sole provides a layer between the hoof and firm ground, and the front and ankle straps can be adjusted independently. It is listed for stable use, parades and light work. Use suitable equipment for riding and racing, which are outside this boot’s intended use.",
+    highlights: ["Medium listing, sold individually", "Separate front and ankle straps", "For stable, parade and light work only"],
     specs: [
       "Heavy-duty sole for hoof protection on hard ground",
       "Adjustable front and ankle straps for a secure fit",
@@ -186,8 +192,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: zoowilhorseandcowmetalbrushImg,
+    caption: "An iron-ring Kharara comb for working dried mud out of the coat.",
     description:
-      "Traditional iron kharara grooming comb with a sturdy grip handle to remove dried mud, sweat, and loose winter coat.",
+      "This traditional Iron Kharara is a handle-mounted grooming comb for horses and cattle. The iron rings work through dried mud and loose shedding hair, making it a useful first tool before finishing with a softer brush. The shaped handle gives you a place to grip as you work across the coat.",
+    highlights: ["Iron curry rings", "Fixed shaped handle", "For dried mud and shedding"],
     specs: [
       "Heavy-duty iron rings for deep coat cleaning and massage",
       "Ergonomic handle for comfortable, fatigue-free brushing",
@@ -212,6 +220,10 @@ export const products = [
     sizes: ["Pony", "Cob", "Full Size"],
     colors: ["Red"],
     image: zoowilrednylonfoalhalterImg,
+    caption: "A red pony-size foal halter with adjustable webbing and a throat snap.",
+    description:
+      "This red nylon halter is sized for foals and small ponies. The triple-ply webbing is paired with metal buckles and multiple adjustment holes, so you can check the fit as the foal grows. A snap at the throat makes the halter easier to put on and take off during routine handling.",
+    highlights: ["Red triple-ply nylon webbing", "Multi-hole metal buckles", "Throat snap"],
     specs: [
       "Triple-ply reinforced nylon webbing for gentle durability",
       "Rust-resistant metal buckles with multi-hole adjustment",
@@ -236,6 +248,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Red", "Yellow"],
     image: zoowilHorseGroomingWoodenBrushRedBristlesImg,
+    caption: "Red bristles, a polished wood back and a woven hand strap.",
+    description:
+      "This wooden brush is intended for regular coat grooming on horses and cattle. Its dense red bristles lift loose hair, dust and dried sweat. A woven strap holds the polished hardwood back against the hand. At 23 × 11 cm, the brush gives you a broad working surface for the body of the coat.",
+    highlights: ["Polished hardwood back", "Dense red bristles and woven strap", "23 × 11 cm"],
     specs: [
       "Dense, durable bristles on a polished hardwood base",
       "Sturdy woven hand strap for a secure grip",
@@ -260,6 +276,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: horseGroomingBrushShowcaseImg,
+    caption: "A contoured, textured grooming brush with a sealed back for wet or dry use.",
+    description:
+      "Designed for routine horse grooming, this brush pairs dense bristles with a contoured back you can grip directly. The textured surface is useful with wet hands, and the sealed, no-hole block leaves fewer places for water and dirt to collect. Use it to clear loose coat and surface debris during a brush-down.",
+    highlights: ["Textured contoured grip", "Sealed bristle block", "For wet or dry grooming"],
     specs: [
       "Textured non-slip back for wet or dry grooming",
       "Sealed no-hole block prevents water and dirt buildup",
@@ -285,6 +305,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["White", "Red"],
     image: redHorseHayNetShowcaseImg,
+    caption: "A red-and-white braided nylon hay net measuring 60 × 68 cm.",
+    description:
+      "Hang this mesh hay bag at a suitable feeding point in a stall, trailer or paddock. The red-and-white net is made with braided nylon cord and has a reinforced top ring for hanging. Its 60 × 68 cm dimensions give you a useful point of comparison when choosing a forage bag for your setup.",
+    highlights: ["Braided nylon mesh", "Reinforced top ring", "60 × 68 cm"],
     specs: [
       "Heavy-duty braided nylon cord with reinforced top ring",
       "Slow-feed mesh design reduces hay waste and supports digestion",
@@ -310,6 +334,10 @@ export const products = [
     sizes: ['7"'],
     colors: ["Black", "Brown"],
     image: horseHoofPickBrushShowcaseImg,
+    caption: "A seven-inch hoof tool with a steel pick, nylon brush and horse-head grip.",
+    description:
+      "This two-ended hoof tool combines a steel hook for clearing packed dirt with stiff nylon bristles for sweeping away finer debris. The horse-head handle gives it a distinctive shape in the tack box. At seven inches long, it is compact enough to keep with everyday grooming supplies or in a travel kit.",
+    highlights: ["Steel pick and stiff nylon brush", "Horse-head handle", "7-inch overall length"],
     specs: [
       "Strong steel pick hook removes packed mud and stones safely",
       "Stiff nylon bristles sweep away fine debris from the hoof sole",
@@ -334,6 +362,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["White"],
     image: whiteFlatHorseLeadRopeShowcaseImg,
+    caption: "Ten metres of white flat webbing with a metal swivel snap for groundwork.",
+    description:
+      "This 10-metre line is made from flat white webbing for lunging and groundwork. The metal swivel snap lets the line rotate at the attachment point, and the clasp end and hand loop have reinforced stitching. Its length and flat profile distinguish it from the shorter braided ropes in the collection.",
+    highlights: ["10 m flat white webbing", "Metal swivel snap", "Reinforced clasp and hand loop"],
     specs: [
       "10-meter heavy-duty flat webbing strap for lunging and groundwork",
       "Heavy metal swivel snap hook prevents rope twisting",
@@ -358,6 +390,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black"],
     image: blackRubberCurryCombShowcaseImg,
+    caption: "A flexible black rubber curry comb with a built-in palm strap.",
+    description:
+      "Use this flexible oval curry comb to loosen dry dirt and shedding hair before a finishing brush. The rubber teeth and palm strap let the comb follow the curve of the body as you groom. Its one-piece style can be rinsed after use, which is handy when grooming leaves mud caught between the teeth.",
+    highlights: ["Flexible rubber teeth", "Integrated palm strap", "Rinse-clean design"],
     specs: [
       "Flexible rubber teeth gently loosen dried dirt and dead hair",
       "Stimulates natural coat oils while massaging muscles",
@@ -382,6 +418,10 @@ export const products = [
     sizes: ["32", "34", "36"],
     colors: ["Brown"],
     image: brownLeatherBeltShowcaseImg,
+    caption: "Textured brown-and-tan leather with a polished buckle in three waist sizes.",
+    description:
+      "This unisex leather belt pairs a brown-and-tan finish with a polished metal buckle and a keeper loop. The textured strap works with riding breeches and casual trousers. Compare the available 32, 34 and 36 waist options with a belt you already wear to choose the right length.",
+    highlights: ["Textured brown-and-tan leather", "Metal buckle and keeper loop", "32, 34 and 36 waist options"],
     specs: [
       "Textured leather strap designed for breeches and casual trousers",
       "Polished metal buckle with secure keeper loop",
@@ -406,6 +446,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Orange"],
     image: orangeHorseLegWrapsShowcaseImg,
+    caption: "A pair of orange cotton-fleece polo bandages with wide hook-and-loop tabs.",
+    description:
+      "These orange wraps are sold as a matching pair for riders who use polo bandages in their regular tack routine. Each measures 11 × 300 cm and is made with a cotton-fleece blend. Wide hook-and-loop tabs fasten the wraps after wrapping. Check the required coverage and wrapping technique before use.",
+    highlights: ["Cotton-fleece blend", "Wide hook-and-loop tabs", "11 × 300 cm per wrap, pair"],
     specs: [
       "Soft breathable cotton-fleece blend supports tendons during work",
       "Wide hook-and-loop closure keeps wraps secure without slipping",
@@ -430,6 +474,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
     image: burgundyHorseSaddlePadShowcaseImg,
+    caption: "A full-size quilted saddle pad with a breathable underside and contoured profile.",
+    description:
+      "This 70 × 55 cm full-size pad is shaped for English and all-purpose saddles. It has a quilted core, a breathable underside and an anti-slip contour. Use the stated measurements to compare coverage against the shape of your own saddle and the pad you normally ride in.",
+    highlights: ["Quilted core with breathable underside", "Contoured profile", "70 × 55 cm, Full Size"],
     specs: [
       "Shock-absorbing quilted core protects the horse's back",
       "Breathable moisture-wicking underside keeps skin cool",
@@ -455,6 +503,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red"],
     image: redHorseBellBootsShowcaseImg,
+    caption: "Red cotton overreach bell boots with padded rims and hook-and-loop fastening.",
+    description:
+      "This pair of red bell boots is designed to cover the heel and coronet area for overreach protection. Each boot uses a padded rim and hook-and-loop fasteners that can be opened for fitting and removal. The bright finish makes the pair easy to distinguish from black rubber bell boots in the tack room.",
+    highlights: ["Cotton bell construction", "Padded rims and hook-and-loop fasteners", "Red, supplied as a pair"],
     specs: [
       "Protects hooves and coronet bands from overreach injuries",
       "Strong double hook-and-loop straps stay secure during turnout",
@@ -479,6 +531,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Blue", "Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "An eight-metre handwoven cotton-nylon lead with a metal trigger snap.",
+    description:
+      "This long lead is braided from cotton and nylon, with a metal trigger snap at the attachment end. Its eight-metre length gives you extra line for suitable groundwork as well as routine livestock handling. The woven grip is a useful option if you prefer a braided line to flat webbing.",
+    highlights: ["8 m cotton-nylon braid", "Metal trigger snap", "For leading and groundwork"],
     specs: [
       "8-meter braided cotton-nylon blend for strength and flexibility",
       "Heavy-duty metal trigger snap hook for quick attachment",
@@ -504,6 +560,10 @@ export const products = [
     sizes: ["Pony", "Cob", "Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black Pony/X-Small riding vest with foam panels and side adjustment.",
+    description:
+      "This black body protector is listed in Pony/X-Small. It has foam panels, a front zip and adjustable side straps for fitting around the torso. Confirm the correct fit and any applicable riding or competition requirements before choosing equipment for a young rider.",
+    highlights: ["Foam panel construction", "Front zip and adjustable side straps", "Black, Pony/X-Small"],
     specs: [
       "High-density shock-absorbing foam panels for torso protection",
       "Front zipper with adjustable side straps for a tailored fit",
@@ -529,6 +589,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Four forged-steel Naal horseshoes and 32 tapered nails for farrier fitting.",
+    description:
+      "This Naal set contains four forged-steel horseshoes for the front and hind hooves, plus 32 tapered nails. The shoes have pre-punched nail holes. The complete set is useful when sourcing front and hind shoes together. Confirm the sizes and fitting requirements with the farrier who will fit them.",
+    highlights: ["Four forged-steel Naal shoes", "Front and hind set with pre-punched holes", "32 tapered nails included"],
     specs: [
       "Complete set of 4 forged steel shoes for front and hind hooves",
       "Includes 32 precision-tapered horseshoe nails (tilee)",
@@ -554,6 +618,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A matched pair of overreach bell boots with plush fleece collars.",
+    description:
+      "These bell boots have a shaped outer shell, a plush fleece collar and dual hook-and-loop fasteners. They are sold as a pair for riders who prefer fleece trim around the top of the boot. When comparing this listing with rubber bell boots, pay particular attention to the height and position of the collar on the horse.",
+    highlights: ["Outer shell with plush fleece collars", "Dual hook-and-loop fasteners", "Supplied as a matched pair"],
     specs: [
       "Plush fleece collar prevents rubbing on sensitive pasterns",
       "Tough outer shell shields hooves from overreach strikes",
@@ -578,6 +646,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A pair of 145 cm nylon-lined leather stirrup straps with numbered adjustments.",
+    description:
+      "Made for English stirrup setups, these leathers combine a leather outer with a nylon-lined core. The 145 × 3.8 cm straps come as a pair and use stainless-steel buckles and numbered adjustment holes. The numbers make it straightforward to match the length on both sides or return to a previous setting.",
+    highlights: ["Nylon-lined leather", "Stainless-steel buckles with numbered holes", "145 × 3.8 cm, pair"],
     specs: [
       "Nylon-lined leather core resists stretching under heavy rider weight",
       "Rust-proof stainless steel buckles with numbered adjustment holes",
@@ -602,6 +674,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["White", "Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "White fleece bandages with hook-and-loop tabs, supplied as a pair.",
+    description:
+      "Each bandage in this white fleece pair measures 11 × 300 cm and has a hook-and-loop fastening tab. Use them where fleece leg wraps suit your training or stable routine. The white finish is a practical choice when you want a matched set and can clean the wraps between uses.",
+    highlights: ["White fleece", "Hook-and-loop tabs", "11 × 300 cm per wrap, pair"],
     specs: [
       "Soft anti-pill fleece provides even leg support and warmth",
       "Secure hook-and-loop fastening tab for quick wrapping",
@@ -626,6 +702,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size black leather bridle with crystal browband, padding and matching reins.",
+    description:
+      "This full-size black leather bridle pairs a crystal browband with padding at the poll and noseband. Stainless-steel buckles and bit hooks complete the fittings, and matching reins are supplied. It is a coordinated option for riders who want a dressed browband without having to source a separate set of reins.",
+    highlights: ["Black leather with poll and noseband padding", "Crystal browband and stainless-steel fittings", "Matching reins included, Full Size"],
     specs: [
       "Supple black drum-dyed leather with soft poll and noseband padding",
       "Sparkling crystal rhinestone browband for show-ring elegance",
@@ -650,6 +730,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A silicone grooming glove with an adjustable wrist strap for bath days.",
+    description:
+      "This grooming glove has flexible silicone nodules and an adjustable wrist strap. It can be used to work shampoo through the coat and collect loose hair during bathing. The glove format makes it easier to follow contours by hand and is listed for horses, dogs and cattle.",
+    highlights: ["Flexible silicone nodules", "Adjustable wrist strap", "For coat grooming and shampooing"],
     specs: [
       "Flexible silicone nodules massage muscles and lift loose hair",
       "Ideal for shampooing, bathing, and sensitive face/leg grooming",
@@ -674,6 +758,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A single-jointed iron snaffle with free-moving loose rings for schooling.",
+    description:
+      "This iron snaffle uses a single-jointed mouthpiece and free-moving loose rings. It is intended for schooling and everyday riding where a loose-ring design suits the horse. Match the width and fit to the horse’s existing tack and ask a qualified fitter or trainer if you are comparing bit styles.",
+    highlights: ["Single-jointed mouthpiece", "Free-moving loose rings", "Iron construction"],
     specs: [
       "Single-jointed mouthpiece encourages gentle salivation and acceptance",
       "Free-moving loose rings prevent the horse from leaning on the bit",
@@ -698,6 +786,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Red"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black-and-red metal Kharara with serrated rings and a shaped handle.",
+    description:
+      "Reach for this handled Kharara when a horse or other livestock has dried mud or loose seasonal coat to work through. The metal comb uses serrated curry rings and a shaped grip. Its black-and-red finish makes it easy to tell apart from the plain iron Kharara in a shared grooming kit.",
+    highlights: ["Serrated metal curry rings", "Shaped fixed handle", "Black-and-red finish"],
     specs: [
       "Serrated metal curry rings remove heavy mud and shedding hair",
       "Sturdy ergonomic handle ensures a comfortable grip",
@@ -723,6 +815,10 @@ export const products = [
     sizes: ["Small", "Medium", "Large"],
     colors: ["Black", "Brown"],
     image: zoowilblackhorsehoofbootsImg,
+    caption: "A single Small hoof boot with adjustable straps and a textured sole.",
+    description:
+      "This Small hoof boot is supplied as one piece for stable use, parades and light walking. It has adjustable closures and a textured sole. Confirm the hoof dimensions carefully if purchasing it as a replacement or matching it with another boot. The listed uses exclude riding and racing.",
+    highlights: ["Adjustable straps and textured sole", "Small listing, supplied individually", "For stable, parade and light walking only"],
     specs: [
       "Protective hoof boot for parade, stable, and light walking",
       "Adjustable straps ensure a snug, secure closure",
@@ -748,6 +844,10 @@ export const products = [
     sizes: ['35"'],
     colors: ["Red", "Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 35-inch red-and-blue slow-feed hay net with a drawstring top.",
+    description:
+      "Made from knotted cord, this red-and-blue hay net is 35 inches long and closes at the top with a drawstring. It is listed for forage in stalls or transport and can be hung from a suitable fixing. Compare the net length with your feeding space before choosing where to hang it.",
+    highlights: ["35-inch knotted cord mesh", "Drawstring top", "Red and blue"],
     specs: [
       "35-inch high-capacity knotted cord hay bag",
       "Slow-feed openings prevent gulping and reduce forage waste",
@@ -772,6 +872,10 @@ export const products = [
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black leather breastplate with adjustable straps, steel fittings and matching reins.",
+    description:
+      "This black leather breastplate has adjustable shoulder and girth straps with stainless-steel hardware. It is intended for use where a breastplate is part of the saddle setup, such as jumping or hill work. Matching reins are included, which makes this a coordinated choice when putting together a black tack set.",
+    highlights: ["Black leather with stainless-steel fittings", "Adjustable shoulder and girth straps", "Matching reins included"],
     specs: [
       "Prevents the saddle from slipping back during jumping or hill work",
       "Crafted from supple drum-dyed black leather",
@@ -797,6 +901,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Two forged-steel front Naal horseshoes with pre-punched holes and 16 nails.",
+    description:
+      "This pack supplies a pair of forged-steel Naal shoes intended for the front hooves. Both shoes have pre-punched nail holes, and the pack includes 16 horseshoe nails. It suits a front-pair replacement when the farrier has confirmed the shape and size needed for the horse.",
+    highlights: ["Two forged-steel front Naal shoes", "Pre-punched nail holes", "16 nails included"],
     specs: [
       "1 pair (2 shoes) of forged steel horseshoes for front hooves",
       "Includes 16 steel horseshoe nails (tilee)",
@@ -822,6 +930,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Flexible black rubber bell boots with a fleece top and hook-and-loop straps.",
+    description:
+      "These bell boots pair a flexible rubber body with a fleece-trimmed upper edge. The hook-and-loop straps let you open each boot fully for fitting. Sold as a black pair, they are an option for riders who want heel coverage and prefer a soft trim where the boot meets the pastern.",
+    highlights: ["Flexible rubber bell", "Fleece upper trim with hook-and-loop straps", "Black, sold as a pair"],
     specs: [
       "Shock-absorbing flexible rubber shell protects heels and hooves",
       "Soft fleece top trim prevents chafing around the pastern",
@@ -847,6 +959,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A blue fringe Sehra with a browband attachment and adjustable fit.",
+    description:
+      "This blue Sehra is a fly fringe that hangs from a bridle or halter browband. The strands provide coverage in front of the eyes during outdoor use. It is listed for Pony, Cob and Full-size fittings. Check the attachment and fringe length on the horse before use.",
+    highlights: ["Blue fringe Sehra", "Attaches at the browband", "Pony, Cob and Full fit options"],
     specs: [
       "Flowing fringe strands shield the horse's eyes from flies and dust",
       "Attaches easily to any standard bridle or halter browband",
@@ -871,6 +987,10 @@ export const products = [
     sizes: ['3"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black rubber mouthpiece paired with polished stainless-steel rings.",
+    description:
+      "This horse bit combines a flexible black rubber mouthpiece with stainless-steel cheek rings. It is an option for schooling when a rubber mouthpiece is appropriate for the horse and the bridle setup. Compare its mouthpiece proportions with the horse’s current bit to decide whether the design is suitable.",
+    highlights: ["Flexible black rubber mouthpiece", "Stainless-steel cheek rings", "For suitable schooling and light training setups"],
     specs: [
       "Gentle flexible rubber mouthpiece ideal for young or sensitive horses",
       "Polished rust-free stainless steel cheek rings",
@@ -895,6 +1015,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 127 mm stainless-steel Chifney with a three-ring layout for in-hand use.",
+    description:
+      "This three-ring Chifney is intended for in-hand handling with a suitable headpiece and lead. The stainless-steel mouthpiece is listed at 127 mm across and 6.5 mm thick. Check the fit and attachment with an experienced handler familiar with Chifneys before putting the equipment into service.",
+    highlights: ["Stainless-steel three-ring design", "127 mm width, 6.5 mm thickness", "For in-hand handling"],
     specs: [
       "Precision-cast stainless steel (127 mm width, 6.5 mm thickness)",
       "Provides extra in-hand control when leading spirited horses",
@@ -919,6 +1043,10 @@ export const products = [
     sizes: ['75"'],
     colors: ["Black", "Turquoise", "Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A lightweight 75-inch black-and-turquoise rain sheet for wet turnout.",
+    description:
+      "This 75-inch Jhool is a lightweight turnout rain sheet with a waterproof outer, designed for wet weather when a heavier winter blanket is unnecessary. Adjustable chest buckles, cross surcingles and leg straps form the closure system. Compare its shoulder fit and length with the rug the horse already wears.",
+    highlights: ["Lightweight waterproof outer", "Chest buckles, cross surcingles and leg straps", "75-inch black-and-turquoise cut"],
     specs: [
       "Waterproof, breathable outer shell protects against rain and wind",
       "Lightweight 75-inch cut allows comfortable shoulder movement",
@@ -943,6 +1071,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A long-handled wooden horsehair brush for fine dust and final coat grooming.",
+    description:
+      "This dusting and grooming brush uses dense, soft horsehair bristles and a long wooden handle. The extra reach suits finishing work across the coat and is also useful when sweeping fine dust from a bench or tack room surface. Keep it handy for lighter brushing after a coarser grooming tool.",
+    highlights: ["Dense horsehair bristles", "Long wooden grip", "For finishing the coat and sweeping fine dust"],
     specs: [
       "Soft, dense bristles sweep fine dust without scratching surfaces",
       "Long smooth wooden handle offers extended reach",
@@ -967,6 +1099,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size blue bareback set with stirrups, girth and breast collar.",
+    description:
+      "This full-size set brings the bareback pad, stirrups, girth and breast collar together in one listing. The blue pad has a fleece underside and a grab handle at the top. Compare the pad’s fit and each of the included attachments with your horse and riding setup before use.",
+    highlights: ["Pad, stirrups, girth and breast collar included", "Fleece underside", "Top grab handle and Full Size fit"],
     specs: [
       "Complete 4-in-1 set includes pad, stirrups, girth, and breast collar",
       "Soft fleece underside cushions the horse's spine",
@@ -991,6 +1127,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A plain iron Kharara for lifting caked mud and seasonal shedding hair.",
+    description:
+      "This plain Iron Kharara uses smooth-edged rings and a fixed grip handle. It is a traditional stable tool for loosening caked mud and seasonal shedding on horses and livestock. Use it before the softer brushing stage when there is heavier debris on the body of the coat.",
+    highlights: ["Plain iron construction", "Smooth-edged rings", "Fixed handle for coat grooming"],
     specs: [
       "Smooth-edged iron rings loosen caked mud and shedding hair",
       "Sturdy grip handle for comfortable daily grooming",
@@ -1015,6 +1155,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Traditional Aligarh iron Rakkab with replaceable black rubber treads, sold as a pair.",
+    description:
+      "These traditional Aligarh iron stirrups, or Rakkab, are sold as a matched pair. Each has a top eye for the stirrup leather and a textured black rubber tread that can be replaced. The cast-iron construction gives them a different weight and feel from aluminium or polymer stirrups.",
+    highlights: ["Traditional Aligarh iron Rakkab", "Replaceable rubber treads", "Top eyes for stirrup leathers, supplied as a pair"],
     specs: [
       "Traditional Aligarh heavy iron casting for balanced foot support",
       "Replaceable textured black rubber treads prevent boot slippage",
@@ -1039,6 +1183,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Black 145 cm nylon stirrup straps with steel buckles and reinforced holes.",
+    description:
+      "These woven nylon stirrup straps are supplied as a pair. Each measures 145 cm long by 2.5 cm wide and is fitted with a stainless-steel buckle and reinforced adjustment holes. Use those measurements to compare the straps with your saddle and irons before replacing an existing pair.",
+    highlights: ["Black woven nylon", "Stainless-steel buckles and reinforced eyelets", "145 × 2.5 cm, pair"],
     specs: [
       "High-tensile woven nylon resists stretching and moisture",
       "Stainless steel buckles with reinforced eyelet holes",
@@ -1063,6 +1211,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size black nylon halter with rose-gold glitter trim and soft lining.",
+    description:
+      "Rose-gold glitter trim adds a distinct finish to this full-size black nylon halter. The crownpiece and noseband adjust separately using metal buckles, and the nose and poll areas are lined. It is suited to everyday handling when you want a halter with a decorative finish.",
+    highlights: ["Black nylon with rose-gold glitter trim", "Adjustable crownpiece and noseband", "Lined at nose and poll, Full Size"],
     specs: [
       "Heavy-duty black nylon webbing accented with rose-gold shimmer trim",
       "Adjustable crownpiece and noseband with sturdy metal buckles",
@@ -1087,6 +1239,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A stretch blinker hood with moulded half-cup eye covers and touch-tape closures.",
+    description:
+      "This horse blinker hood has moulded half-cup blinkers set into a breathable stretch hood. It is intended for situations where blinkers are part of the horse’s tack setup, including track work and carriage driving. Touch-tape closures help with fitting. Confirm eye clearance and compatibility with the rest of the tack before use.",
+    highlights: ["Moulded half-cup blinkers", "Breathable stretch hood", "Touch-tape fastenings"],
     specs: [
       "Moulded half-cup blinkers help keep the horse focused forward",
       "Breathable stretch hood with secure touch-tape closures",
@@ -1112,6 +1268,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Black rubber overreach boots with double closures and a fleece-trimmed neck.",
+    description:
+      "This black pair combines a rubber bell with fleece at the neck and double hook-and-loop fastening. The bell shape gives coverage around the heel area while the fleece changes how the upper edge sits against the pastern. Check the fit of both boots before using them as part of an overreach setup.",
+    highlights: ["Black rubber shell and fleece neck trim", "Double hook-and-loop fastening", "Supplied as a pair"],
     specs: [
       "Tough rubber bell construction shields heels from hind-hoof strikes",
       "Soft fleece neck trim eliminates pastern rubbing",
@@ -1136,6 +1296,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "An adjustable brown nylon half halter with metal buckles and a tie ring.",
+    description:
+      "This lightweight brown half halter uses nylon webbing, metal buckles and a tie ring for routine handling. It is listed for Pony, Cob and Full-size fits. The washable webbing makes it a practical option when a halter is regularly exposed to dust, damp or paddock mud.",
+    highlights: ["Lightweight brown nylon", "Metal buckles and tie ring", "Pony, Cob and Full fit options"],
     specs: [
       "Lightweight adjustable nylon webbing for quick daily handling",
       "Rust-resistant metal buckles and tie ring",
@@ -1160,6 +1324,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A polished stainless-steel snaffle with fixed D-ring cheeks for schooling.",
+    description:
+      "This snaffle has fixed D-ring cheeks and a polished stainless-steel finish. The fixed cheek is the main feature to compare when choosing between this bit and a loose-ring design. It is listed for flatwork, jumping and schooling. Confirm mouthpiece fit and suitability with a qualified adviser before use.",
+    highlights: ["Polished stainless steel", "Fixed D-ring cheeks", "Listed for schooling, flatwork and jumping"],
     specs: [
       "Fixed D-ring cheeks provide clear lateral steering cues",
       "High-grade polished stainless steel resists rust and wear",
@@ -1184,6 +1352,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A curved sweat scraper with a reverse comb edge and a contoured grip.",
+    description:
+      "This dual-use groomer has a smooth curved edge for clearing excess water and sweat, with grooming teeth on the reverse. Its contoured handle provides a defined grip when working with wet hands. It can take the place of two separate tools in a wash kit for horses or cattle.",
+    highlights: ["Curved wiping edge", "Reversible toothed grooming edge", "Contoured wet-use grip"],
     specs: [
       "Smooth curved blade removes excess water and sweat in one stroke",
       "Reverse toothed edge works as a grooming and shedding comb",
@@ -1209,6 +1381,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A Large black body protector with segmented padding, front zip and side lacing.",
+    description:
+      "This Large black riding vest uses segmented padding and fastens with a front zip. Adjustable side lacing lets the rider adjust the fit around the torso. Its cut is intended to allow room above the saddle. Confirm sizing and any required certification for your riding discipline before choosing a body protector.",
+    highlights: ["Segmented padding", "Front zip and adjustable side lacing", "Black, Large"],
     specs: [
       "Segmented shock-absorbing padding protects chest, ribs, and spine",
       "Heavy-duty front zip with adjustable side lacing",
@@ -1233,6 +1409,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "An iron training bit with a flexible linked-chain mouthpiece and iron rings.",
+    description:
+      "This iron bit has a linked-chain mouthpiece and iron rings. It is listed as a specialist training bit for experienced riders and trainers. Its chain construction differs from the solid and single-jointed bits in the catalogue. Ask an experienced bit fitter or trainer to assess its suitability and fit.",
+    highlights: ["Linked-chain mouthpiece", "Iron ring construction", "Specialist training design"],
     specs: [
       "Flexible linked-chain mouthpiece conforms evenly across the tongue",
       "Sturdy iron rings for reliable rein communication",
@@ -1257,6 +1437,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A patterned nylon halter with multicolour horse-motif trim and adjustable fittings.",
+    description:
+      "Woven multicolour horse-motif trim distinguishes this nylon halter from the plain webbing options. Metal buckles and reinforced eyelets sit at the adjustment points, with an adjustable crown and noseband. The listing covers Pony, Cob and Full sizes for customers who want a decorative halter for routine handling.",
+    highlights: ["Woven horse-motif trim", "Adjustable crown and noseband", "Metal buckles and reinforced eyelets"],
     specs: [
       "Heavy-duty nylon webbing with decorative woven horse-motif trim",
       "Solid metal buckles and reinforced eyelets",
@@ -1281,6 +1465,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A multicolour 75-inch winter Jhool with fleece lining and 200–500 g fill.",
+    description:
+      "This 75-inch winter turnout rug combines a waterproof outer, fleece lining and thermal fill. Adjustable front straps, cross surcingles and a tail cord provide the fastening points. The catalogue lists a 200–500 g fill range. Confirm the fill weight for the selected rug when comparing it with other winter turnout options.",
+    highlights: ["75-inch waterproof outer and fleece lining", "Listed 200–500 g fill range", "Front straps, cross surcingles and tail cord"],
     specs: [
       "Waterproof outer shell with 200–500 g thermal fill for cold nights",
       "Soft fleece lining keeps the coat smooth and warm",
@@ -1306,6 +1494,10 @@ export const products = [
     sizes: ["32", "34", "36"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Polished stainless-steel riding spurs with rounded necks and woven nylon straps.",
+    description:
+      "This pair of stainless-steel spurs features rounded necks and comes with woven nylon spur straps and metal buckles. It is an option for riders who use spurs as part of their leg aids. Check the fit against the heel of your boot and the requirements of your riding discipline.",
+    highlights: ["Polished stainless steel and rounded necks", "Woven nylon straps with metal buckles", "Supplied as a pair"],
     specs: [
       "Polished rust-resistant stainless steel construction",
       "Includes durable woven nylon spur straps with metal buckles",
@@ -1330,6 +1522,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A triple-ply nylon horse halter with woven Aztec trim and a heavy tie ring.",
+    description:
+      "This Aztec-pattern halter uses three layers of nylon webbing, with reinforced stitching around the areas that take regular handling. Adjustable metal buckles and a tie ring complete the hardware. It is listed for Pony, Cob and Full sizes, making the fit worth checking separately from the choice of pattern.",
+    highlights: ["Triple-ply nylon with woven Aztec trim", "Adjustable metal buckles", "Heavy tie ring and reinforced stitching"],
     specs: [
       "Triple-ply heavy nylon construction with woven Aztec ribbon",
       "Reinforced stitching at all stress points",
@@ -1354,6 +1550,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A red horse-pattern halter with a throat snap and two adjustment points.",
+    description:
+      "This everyday halter combines red nylon webbing with a woven horse-pattern overlay. It has an adjustable noseband and poll strap, plus metal buckles and a throat snap. The separate adjustments are useful when comparing how the halter sits across the nose and behind the ears.",
+    highlights: ["Red nylon with horse-pattern overlay", "Adjustable poll strap and noseband", "Metal buckles and throat snap"],
     specs: [
       "Vibrant red nylon webbing with woven horse-pattern overlay",
       "Corrosion-resistant metal buckles and throat snap",
@@ -1378,6 +1578,10 @@ export const products = [
     sizes: ['5"'],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A stainless-steel loose-ring snaffle with a 6.5-inch jointed mouthpiece.",
+    description:
+      "This stainless-steel snaffle pairs a jointed 6.5-inch mouthpiece with loose cheek rings listed at 3.5 inches. The measurements give you clear reference points if you are replacing an existing loose-ring bit. Its smooth, washable surfaces can be rinsed after a ride as part of normal tack care.",
+    highlights: ["6.5-inch jointed mouthpiece", "3.5-inch loose cheek rings", "Stainless-steel construction"],
     specs: [
       "Solid rust-free stainless steel with 3.5-inch loose cheek rings",
       "Smooth jointed mouthpiece promotes relaxed chewing and acceptance",
@@ -1402,6 +1606,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A matched pair of lightweight cast-aluminium stirrups with broad foot treads.",
+    description:
+      "These cast-aluminium stirrups are supplied as a matched pair. The lightweight construction gives them a different feel from a traditional iron Rakkab, while the wide textured treads provide a distinct platform under the boot. Compare the tread width and top attachment with your riding footwear and existing leathers.",
+    highlights: ["Cast aluminium", "Wide textured foot treads", "Supplied as a matched pair"],
     specs: [
       "Lightweight cast aluminium reduces ankle and knee fatigue",
       "Wide non-slip foot tread for stable boot placement",
@@ -1426,6 +1634,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A forged iron dual-ring snaffle with a smooth plain mouthpiece.",
+    description:
+      "This iron snaffle has a smooth plain mouthpiece and a dual-ring arrangement. The ring layout gives you different attachment options according to the intended tack setup. Listed for schooling and routine riding, it is an option to discuss with a fitter when replacing a dual-ring bit or comparing mouthpiece styles.",
+    highlights: ["Forged iron construction", "Dual-ring cheeks", "Plain mouthpiece"],
     specs: [
       "Traditional dual-ring iron design for versatile rein attachment",
       "Smooth plain mouthpiece for consistent contact",
@@ -1450,6 +1662,10 @@ export const products = [
     sizes: ['4"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A four-inch black nylon girth with fleece lining and stainless-steel roller buckles.",
+    description:
+      "This black girth combines a four-inch nylon web base with a fleece lining and stainless-steel roller buckles. The fleece sits against the horse while the buckles connect to the saddle billets. The listing describes it as washable and quick-drying, which is useful when a girth sees regular use.",
+    highlights: ["Four-inch black nylon web base", "Fleece lining", "Stainless-steel roller buckles"],
     specs: [
       "Plush anti-chafe fleece lining prevents girth galls on sensitive skin",
       "Strong 4-inch nylon web spine distributes pressure evenly",
@@ -1474,6 +1690,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A flexible sweat wiper with comb teeth for the post-ride grooming kit.",
+    description:
+      "This combined sweat wiper and comb has a flexible edge for clearing moisture and integrated teeth for working through loose coat. A shaped grip helps you hold it during wet grooming. It suits the part of the routine after exercise or washing when you need both a wiping edge and a comb.",
+    highlights: ["Flexible wiping edge", "Integrated comb teeth", "Contoured grip"],
     specs: [
       "Flexible wiping edge clears sweat and bath water quickly",
       "Integrated comb teeth detangle and remove loose coat",
@@ -1498,6 +1718,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A race elastic girth and surcingle with leather ends and stainless-steel buckles.",
+    description:
+      "This race girth and surcingle listing uses stretch elastic with reinforced leather ends and stainless-steel buckles. Its lightweight profile is intended for track work, training and exercise saddles. Check the attachment and selected length against the exercise tack you use before choosing it.",
+    highlights: ["Stretch elastic construction", "Reinforced leather ends", "Stainless-steel buckles"],
     specs: [
       "Heavy-duty stretch elastic allows full chest expansion during galloping",
       "Reinforced leather billet ends with stainless steel buckles",
@@ -1523,6 +1747,10 @@ export const products = [
     sizes: ["32", "34", "36"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A matte black Medium riding helmet with vents and an adjustable chin harness.",
+    description:
+      "The Medium helmet has a matte black shell with airflow vents, a padded liner and a quick-release buckle on the adjustable chin harness. Check the fit in person where possible and confirm the current safety standard and any competition rules before selecting a riding helmet.",
+    highlights: ["Medium matte-black shell and vents", "Padded liner", "Adjustable chin harness with quick-release buckle"],
     specs: [
       "Impact-resistant matte black outer shell with airflow vents",
       "Padded moisture-wicking inner liner for cool comfort",
@@ -1547,6 +1775,10 @@ export const products = [
     sizes: ['75"'],
     colors: ["Black", "Turquoise"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A turquoise-and-black 75-inch waterproof turnout rug with full neck coverage.",
+    description:
+      "This 75-inch turnout rug extends coverage up the neck and has a soft lining beneath the waterproof outer. Two chest straps, cross surcingles and a tail flap form the main fastening and coverage details. The turquoise-and-black colourway helps distinguish it from the black insulated rug with a neck cover.",
+    highlights: ["75-inch waterproof turnout cut with neck cover", "Twin front straps and cross surcingles", "Soft lining and tail flap"],
     specs: [
       "Full-neck waterproof turnout rug shields from rain, wind, and chill",
       "Soft inner lining keeps the horse's coat clean and warm",
@@ -1571,6 +1803,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["White"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "White diamond-quilted cotton with billet straps and girth loops in Full Size.",
+    description:
+      "This white cotton saddle pad has a diamond-quilted outer and a breathable lining. The full-size cut measures 55 × 70 cm and is listed for dressage and shows. Billet straps and girth loops make it straightforward to check how the pad attaches to your saddle during fitting.",
+    highlights: ["Diamond-quilted white cotton", "Breathable lining", "Billet straps and girth loops, 55 × 70 cm"],
     specs: [
       "Crisp white diamond-quilted cotton shell ideal for dressage and shows",
       "Shock-absorbing padding with breathable sweat-wicking lining",
@@ -1595,6 +1831,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black 75-inch winter rug with attached neck cover and 150–200 g insulation.",
+    description:
+      "This black winter Jhool has an attached neck cover, fleece-lined interior and a waterproof outer. It is listed at 75 inches with 150–200 g insulation. Cross surcingles sit under the body. The listed fill makes this rug easier to compare with the heavier winter options in the collection.",
+    highlights: ["75-inch waterproof black outer", "150–200 g thermal insulation", "Attached neck cover and cross surcingles"],
     specs: [
       "Waterproof outer shell with 150–200 g thermal insulation",
       "Attached neck cover provides complete head-to-tail warmth",
@@ -1619,6 +1859,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Grey", "Purple", "Pink"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A quilted full-size Gaddi with cotton-blend lining in grey, purple and pink.",
+    description:
+      "This 70 × 55 cm Gaddi is a cushioned saddle pad for full-size English and all-purpose setups. It uses a breathable cotton-blend lining and reinforced girth straps. Choose from the listed grey, purple and pink options and compare coverage with the saddle you intend to use.",
+    highlights: ["70 × 55 cm quilted construction", "Cotton-blend lining", "Reinforced girth straps"],
     specs: [
       "Cushioned 70 x 55 cm saddle pad gaddi for even weight distribution",
       "Breathable cotton-blend lining reduces heat buildup",
@@ -1643,6 +1887,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A large dual-ring iron snaffle with a twisted mouthpiece for specialist schooling.",
+    description:
+      "This forged iron bit has large dual rings and a twisted mouthpiece. It is listed for experienced riders, and the mouthpiece profile is a significant fitting consideration. Have a qualified fitter or trainer assess the design and attachment options for the horse before choosing this bit.",
+    highlights: ["Forged iron construction", "Large dual rings", "Twisted mouthpiece"],
     specs: [
       "Twisted iron mouthpiece provides sharper cues for strong horses",
       "Large dual rings prevent bit pull-through and offer rein options",
@@ -1668,6 +1916,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A ventilated grazing muzzle with padded noseband and adjustable crown strap.",
+    description:
+      "This turnout grazing muzzle has airflow openings, a padded noseband, an adjustable crown strap and a bottom ring. It is intended to limit access to grass during turnout. Fit, clearance and supervised use matter with this style of equipment. Discuss the horse’s feeding requirements with a qualified adviser.",
+    highlights: ["Ventilated muzzle body", "Padded noseband with adjustable crown strap", "Bottom ring"],
     specs: [
       "Large airflow openings allow easy breathing and drinking",
       "Controls grass intake to help prevent overeating and laminitis",
@@ -1692,6 +1944,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["White"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A single white ceremonial Kalngi with upright styling for bridle attachment.",
+    description:
+      "This white Kalngi is a decorative plume for ceremonial tack, including wedding and parade presentations. The ornament attaches to the bridle crown or forehead strap and is sold as one piece. Check how its attachment fits the bridle and how the upright plume sits against the rest of the turnout.",
+    highlights: ["Upright white plume", "Bridle crown or forehead strap attachment", "One ceremonial ornament"],
     specs: [
       "Traditional decorative plume ornament for wedding and parade horses",
       "Attaches securely to the bridle crown or forehead strap",
@@ -1716,6 +1972,10 @@ export const products = [
     sizes: ['75"'],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 75-inch waterproof winter Jhool with fleece lining and 200–500 g thermal fill.",
+    description:
+      "This 75-inch winter Jhool has a waterproof outer, fleece lining and adjustable front and belly fastenings. The product record gives a 200–500 g thermal fill range. Ask for the selected variant’s exact fill weight when deciding how it fits into your horse’s winter rug rotation.",
+    highlights: ["75-inch waterproof shell and fleece lining", "Listed 200–500 g thermal fill", "Adjustable front closures and surcingles"],
     specs: [
       "Waterproof outer shell with warm fleece lining",
       "200–500 g thermal fill insulates against cold winter winds",
@@ -1740,6 +2000,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A red-and-navy nylon Seeneband with fleece padding and adjustable straps.",
+    description:
+      "This chest collar pairs red-and-navy nylon webbing with fleece padding at the horse-facing surfaces. Adjustable straps, metal buckles and D-rings form the fittings. It is a breastplate-style option for riding setups where a chest collar is used to help hold the saddle in position, including work on hills.",
+    highlights: ["Red and navy nylon with fleece padding", "Adjustable straps", "Metal buckles and D-rings"],
     specs: [
       "Soft fleece padding protects the chest and shoulders from rubbing",
       "Heavy-duty red and navy nylon webbing with adjustable straps",
@@ -1765,6 +2029,10 @@ export const products = [
     sizes: ['9"'],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A nine-inch farrier knife with a curved steel blade and contoured wooden handle.",
+    description:
+      "This hoof knife has a curved stainless-steel blade mounted in a contoured wooden handle. At nine inches overall, it is sized for farrier work on the sole and frog. The curved blade profile is the key detail to compare with your existing tools. Hoof trimming requires appropriate training and technique.",
+    highlights: ["Curved stainless-steel blade", "Contoured wood handle", "9-inch overall length"],
     specs: [
       "Sharp curved stainless steel blade for accurate sole and frog trimming",
       "Contoured hardwood handle gives firm leverage and control",
@@ -1789,6 +2057,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Blue Aztec trim on triple-ply nylon with adjustable crown and nose fit.",
+    description:
+      "This blue Aztec halter uses triple-ply nylon and box stitching at the stress points. The crown and noseband have separate adjustments with metal hardware. It is listed in Pony, Cob and Full sizes, with the blue woven trim providing a visible point of difference from the other Aztec styles.",
+    highlights: ["Triple-ply nylon and blue Aztec trim", "Adjustable crown and noseband", "Box-stitched stress points"],
     specs: [
       "Triple-ply heavy nylon construction with woven blue Aztec trim",
       "Adjustable crown and noseband with sturdy metal hardware",
@@ -1813,6 +2085,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A pair of lightweight polymer stirrups supplied with nylon stirrup straps.",
+    description:
+      "This pairing includes lightweight polymer stirrups and nylon straps for customers who want both pieces together. The stirrups have textured footpads and are listed for everyday riding such as schooling and trail work. Confirm strap compatibility with the saddle and check boot clearance against the footpad before fitting the set.",
+    highlights: ["Lightweight polymer stirrups", "Textured footpads", "Matching nylon straps included"],
     specs: [
       "Complete ready-to-mount pair of high-strength polymer stirrups and straps",
       "Textured non-slip footpad ensures steady boot grip",
@@ -1838,6 +2114,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A red crocheted cotton Sehra with stretch ears and braided trim.",
+    description:
+      "This classic red ear bonnet uses crocheted cotton mesh and soft stretch ear covers. It is designed to lie beneath a bridle headpiece for outdoor riding and has a braided trim around the edge. Check the bonnet and ear length on the horse even though the listing describes a flexible all-size fit.",
+    highlights: ["Red crocheted cotton mesh", "Soft stretch ear covers", "Braided trim"],
     specs: [
       "Hand-crocheted breathable cotton mesh keeps flies out of ears",
       "Soft stretch-fabric ears fit comfortably without pressure",
@@ -1862,6 +2142,10 @@ export const products = [
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A contoured black bareback pad with a mesh top and reinforced girth straps.",
+    description:
+      "This 75 × 53 cm bareback pad has an open-weave mesh top, a foam core and girth straps. The contoured black profile is offered for riders looking for a pad-only setup with girth attachments. Check how the pad and straps sit on your horse before choosing them for bareback work.",
+    highlights: ["Open-weave mesh top over a foam core", "Reinforced girth straps", "75 × 53 cm contoured cut"],
     specs: [
       "Breathable open-weave top with shock-absorbing foam core",
       "Includes reinforced girth straps for secure bareback riding",
@@ -1886,6 +2170,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A red-and-black heavy nylon halter with iron fittings and optional fleece padding.",
+    description:
+      "Thick red-and-black nylon webbing is fitted with iron buckles and rings on this stable halter. The listing includes versions with or without fleece at the nose and poll, in Pony, Cob and Full sizes. Confirm both the size and the padding option when choosing a halter for everyday handling.",
+    highlights: ["Red-and-black nylon webbing", "Iron buckles and rings", "Padded and unpadded listings"],
     specs: [
       "Thick woven nylon webbing with strong iron buckles and rings",
       "Available with or without soft fleece nose/poll padding",
@@ -1910,6 +2198,10 @@ export const products = [
     sizes: ['15"', '17"', '18"'],
     colors: ["Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A brown leather polo saddle with a deep seat and supportive knee rolls.",
+    description:
+      "The ZoOwill polo saddle pairs a deep seat and supportive knee rolls with a reinforced tree for polo tack setups. The brown drum-dyed leather is complemented by stainless-steel stirrup bars and sturdy girth billets. Check the seat and tree fit with a saddle fitter when considering it for your horse.",
+    highlights: ["Brown drum-dyed leather", "Deep seat, knee rolls and reinforced tree", "Stainless-steel stirrup bars and girth billets"],
     specs: [
       "Handcrafted from thick drum-dyed full-grain brown leather",
       "Reinforced tree built to withstand fast turns and polo chukkers",
@@ -1935,6 +2227,10 @@ export const products = [
     sizes: ["Small"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A Small black riding body protector with side lacing and front zip.",
+    description:
+      "This Small body protector is finished in black with multi-panel padding, adjustable side lacing and a front zip. The lacing allows the torso fit to be adjusted when trying it on. Confirm the fit, the applicable safety standard and any requirements for your riding activity before selecting the vest.",
+    highlights: ["Multi-panel padding", "Adjustable side lacing", "Black, Small with front zip"],
     specs: [
       "Multi-panel impact-absorbing padding for equestrian and training safety",
       "Adjustable side lacing allows a close, custom torso fit",
@@ -1960,6 +2256,10 @@ export const products = [
     sizes: ["32", "34", "36"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "Lightweight composite fibre riding spurs with smooth tips and adjustable straps.",
+    description:
+      "This pair of composite fibre spurs comes with adjustable spur straps. The contoured tips give them a different profile from the rounded steel pair in the catalogue. Compare the fit against the heel of your boot and choose the spur style with your instructor and discipline in mind.",
+    highlights: ["Composite fibre bodies and contoured tips", "Matching adjustable straps", "Supplied as a pair"],
     specs: [
       "Ultra-lightweight composite fiber body reduces boot heel fatigue",
       "Includes matching adjustable spur straps",
@@ -1984,6 +2284,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A dusty blue full-size quilted saddle pad with reinforced girth loops.",
+    description:
+      "This dusty blue saddle pad has a cushioned quilted construction, breathable underside and contoured shape. Reinforced girth loops sit at the attachment points. The full-size fit and muted blue colour distinguish this pad within the catalogue. Check the contour and coverage against the shape of your saddle before use.",
+    highlights: ["Dusty blue quilted construction", "Contoured profile and breathable underside", "Reinforced girth loops"],
     specs: [
       "Cushioned quilted construction absorbs saddle pressure",
       "Breathable underside wicks sweat away during long rides",
@@ -2008,6 +2312,10 @@ export const products = [
     sizes: ['15"'],
     colors: ["Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 15-inch brown Kashmiri Kathi with decorative brass accents and fleece lining.",
+    description:
+      "This traditional brown leather Kashmiri Kathi has a 15-inch seat, decorative brass accents and a front grab handle. The underside panels are fleece lined, and the saddle uses iron fittings. The small seat and ornamental finish make it distinct from the larger plain Kathi listings. Have seat and horse fit assessed before ordering.",
+    highlights: ["Brown leather with decorative brass accents", "Front handle and iron fittings", "15-inch seat, fleece-lined panels"],
     specs: [
       "Traditional Kashmiri Kathi handcrafted in rich brown leather",
       "Ornate brass-printed accents, front grab handle, and iron fittings",
@@ -2032,6 +2340,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["White"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A white Full Size race girth with elastic webbing and steel buckles.",
+    description:
+      "This lightweight race girth uses white elastic webbing with reinforced leather ends and stainless-steel buckles. It is listed in Full Size for racing and exercise tack. Compare the buckle placement and girth length with your setup before choosing this white version for regular use.",
+    highlights: ["White elastic webbing", "Reinforced leather ends", "Stainless-steel buckles, Full Size"],
     specs: [
       "High-elasticity white webbing flexes naturally as the horse breathes",
       "Reinforced leather ends with rust-free stainless steel buckles",
@@ -2056,6 +2368,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black nylon halter with decorative woven trim and multiple adjustment holes.",
+    description:
+      "This black nylon halter uses woven decorative trim, metal buckles and a lead-rope ring. Multiple holes at the crown and chin points allow the fit to be checked and adjusted. Pony, Cob and Full-size listings make it an option for everyday handling across different horse sizes.",
+    highlights: ["Black woven trim and nylon webbing", "Multi-hole crown and chin adjustment", "Metal buckles and lead ring"],
     specs: [
       "Durable black nylon webbing with decorative woven trim",
       "Sturdy metal buckles and lead-rope ring",
@@ -2080,6 +2396,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 25.5 cm six-ring steel shedding scraper with reversible grooming edges.",
+    description:
+      "This 25.5 cm grooming tool has six concentric stainless-steel rings and an ABS grip. Choose between the smooth and fine-serrated working edges as you move through a shedding session. The ring layout gives it a broad working area for loose seasonal coat on the horse’s body.",
+    highlights: ["Six concentric stainless-steel rings", "Smooth and fine-serrated edges", "25.5 cm with an ABS handle"],
     specs: [
       "6 concentric stainless steel rings clear heavy shedding coat fast",
       "Reversible smooth and fine-serrated edges",
@@ -2104,6 +2424,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A contoured 132 cm black leather girth with double elastic and a centre D-ring.",
+    description:
+      "This black leather belly girth is 132 cm long, with double elastic ends and stainless-steel roller buckles. The contoured body leaves room at the elbow, and a central D-ring accepts compatible attachments. Compare the listed length and the position of the hardware with your saddle before ordering.",
+    highlights: ["132 cm contoured black leather body", "Double elastic ends and centre D-ring", "Stainless-steel roller buckles"],
     specs: [
       "Supple black leather body contoured for elbow freedom",
       "Heavy-duty double elastic ends equalize billet tension",
@@ -2128,6 +2452,10 @@ export const products = [
     sizes: ['17"'],
     colors: ["Black", "Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black leather 17-inch Kashmiri Kathi with blue accent straps and iron fittings.",
+    description:
+      "This Kashmiri Kathi pairs a padded 17-inch seat with black leather and contrasting blue accent straps. Iron fittings and cushioned underside panels complete the traditional build. The blue straps give it a different finish from the plain handle-support model. Check how the saddle fits both horse and rider before use.",
+    highlights: ["Black leather with blue accent straps", "Padded 17-inch seat", "Iron fittings and cushioned panels"],
     specs: [
       "Handcrafted black leather Kashmiri Kathi with padded 17-inch seat",
       "Strong iron fittings and contrasting blue leather accent straps",
@@ -2152,6 +2480,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black nylon halter with red trim, metal buckles and a reinforced tie ring.",
+    description:
+      "This adjustable halter has black nylon webbing finished with bold red trim. It uses metal buckles and a reinforced tie ring, with adjustment at the noseband and crownpiece. The available Pony, Cob and Full sizes make fit the first choice to check for day-to-day stable handling.",
+    highlights: ["Black nylon with red trim", "Reinforced tie ring and metal buckles", "Adjustable crown and noseband"],
     specs: [
       "Heavy black nylon webbing accented with bold red decorative trim",
       "Solid metal buckles and reinforced tie ring",
@@ -2176,6 +2508,10 @@ export const products = [
     sizes: ['17"'],
     colors: ["Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A brown 17-inch Kashmiri Kathi with brass studs, star conchos and fleece-lined panels.",
+    description:
+      "Decorative brass studs and star conchos distinguish this 17-inch brown leather Kathi. The traditional seat includes a high cantle and pommel grip, with fleece-lined panels underneath. It is an option when the ornamental finish matters alongside seat size. Compare its profile with your horse’s back and your riding requirements.",
+    highlights: ["Decorative brass studs and star conchos", "17-inch seat with high cantle", "Fleece-lined underside and pommel grip"],
     specs: [
       "Full-leather Kashmiri Kathi finished with decorative brass studs and star conchos",
       "Fleece-lined underside panels prevent back soreness",
@@ -2200,6 +2536,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Red", "Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "An adjustable nylon head collar with metal buckles in blue, red or black.",
+    description:
+      "This woven nylon head collar has metal buckles with adjustment at the noseband and crown strap. The catalogue lists Blue, Red and Black as options and covers Pony, Cob and Full fits. Choose the colour after checking the measurements against a halter that sits well on your horse.",
+    highlights: ["Woven nylon and metal buckles", "Adjustable noseband and crown", "Blue, Red and Black available"],
     specs: [
       "Strong woven nylon head collar with rust-resistant metal buckles",
       "Adjustable noseband and crown strap for a secure fit",
@@ -2224,6 +2564,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black", "Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size black Biothane bridle with matching reins and wipe-clean surfaces.",
+    description:
+      "This Full Size bridle uses black Biothane synthetic material and comes with matching reins and metal buckles. The wipe-clean finish suits a routine that includes wet or dusty trail and schooling tack. Compare the fit and bridle configuration with your horse’s current setup when choosing this synthetic option.",
+    highlights: ["Black Biothane construction", "Matching reins and metal hardware", "Full Size"],
     specs: [
       "Waterproof, sweat-proof Biothane material wipes clean in seconds",
       "Flexible and lightweight — will not crack or stiffen in monsoon weather",
@@ -2248,6 +2592,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["White", "Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A blue-and-white slicker brush with retracting pins and one-button hair release.",
+    description:
+      "This 19 × 10.6 cm grooming brush uses fine bent wire pins for loose undercoat on dogs, cats and other small animals. The push button retracts the pins for removing collected hair. A shaped handle completes the design. Choose a suitable coat area and brushing pressure when using a slicker.",
+    highlights: ["Retracting wire pins and push button", "Shaped grip", "19 × 10.6 cm"],
     specs: [
       "One-click push button retracts pins to release collected hair instantly",
       "Fine bent wire bristles remove loose undercoat without scratching",
@@ -2272,6 +2620,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black five-finger rubber bathing glove with textured tips and adjustable wrist fastening.",
+    description:
+      "The five-finger shape of this black rubber glove lets you follow the contours of the coat while washing. Textured tips help distribute shampoo and collect loose hair, and the wrist fastener can be adjusted when the glove is wet. The listing is intended for horses, cattle, dogs and cats.",
+    highlights: ["Flexible five-finger glove", "Textured black rubber tips", "Adjustable wrist fastening"],
     specs: [
       "Soft rubber massage tips lift loose coat and lather shampoo evenly",
       "Flexible five-finger fit reaches around legs, face, and contours",
@@ -2297,6 +2649,10 @@ export const products = [
     sizes: ["Cob", "Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A Cob-size single-horse leather driving harness with bridle, reins and breeching.",
+    description:
+      "This Cob harness set is intended for single-horse carriage driving. The leather harness includes a bridle, reins, saddle pad and breeching, with padding at the breast collar and saddle. The double-stitched leather and metal hardware are recorded in the listing. Check the individual pieces and vehicle compatibility with an experienced harness fitter.",
+    highlights: ["Cob-size single-horse harness", "Double-stitched leather and padded breast collar", "Bridle, reins, saddle pad and breeching included"],
     specs: [
       "Complete single-horse driving harness including bridle, reins, saddle pad, and breeching",
       "Double-stitched heavy vegetable-tanned leather for maximum load strength",
@@ -2321,6 +2677,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Pink"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 1.5-metre braided rope leash with a padded wrist loop and swivel clip.",
+    description:
+      "This 1.5-metre leash uses braided nylon with a padded wrist loop and a rotating metal snap clip. The checkered Pink and Red options make it easy to identify in a shared kit. Its compact length suits a walking leash and distinguishes it from the longer horse groundwork lines.",
+    highlights: ["1.5 m braided nylon rope", "Padded wrist loop", "Rotating metal snap clip"],
     specs: [
       "1.5-meter braided nylon rope with soft padded wrist loop",
       "360-degree metal swivel snap clip prevents tangling",
@@ -2345,6 +2705,10 @@ export const products = [
     sizes: ["Cob", "Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A Cob-size pair driving harness with stainless-steel fittings and matched reins.",
+    description:
+      "This leather harness is configured for two-horse carriage teams. The Cob set includes matched bridles, pair reins, breast collars and breechings, with stainless-steel buckles, terrets and chain fittings. Review the full set and the fit of both horses with a harness fitter when planning a pair turnout.",
+    highlights: ["Cob-size two-horse driving set", "Stainless-steel buckles, terrets and chain fittings", "Matched bridles, reins, breast collars and breechings"],
     specs: [
       "Complete pair driving harness set for two-horse carriages and ceremonial teams",
       "Handcrafted from thick, supple drum-dyed leather with reinforced stress points",
@@ -2369,6 +2733,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Grey", "Purple", "Pink"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 70 × 55 cm full-size Gaddi with quilting and girth loops.",
+    description:
+      "This full-size quilted Gaddi uses a breathable cotton lining and girth loops to sit beneath the saddle during schooling. It measures 70 × 55 cm and is listed in Purple, Grey and Pink. Compare the available colours and the pad’s footprint with your everyday schooling tack.",
+    highlights: ["70 × 55 cm cushioned quilting", "Breathable cotton lining", "Girth loops, Full Size"],
     specs: [
       "Shock-absorbing quilted saddle pad gaddi (70 x 55 cm)",
       "Breathable cotton lining keeps the horse's back dry",
@@ -2393,6 +2761,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size striped triple-ply nylon halter with metal buckles and a throat snap.",
+    description:
+      "This adult horse halter uses a dual-colour striped nylon webbing with three layers. Metal buckles, an adjustable crown and noseband, and a throatlatch snap make up the hardware. Choose this Full Size listing if you want a striped finish and can confirm the dimensions against your horse’s fit.",
+    highlights: ["Dual-colour triple-ply nylon", "Metal buckles and throatlatch snap", "Adjustable crown and noseband, Full Size"],
     specs: [
       "Triple-ply striped nylon webbing for superior tensile strength",
       "Heavy metal buckles and throatlatch snap",
@@ -2417,6 +2789,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A full-size quilted winter saddle pad with thick cushioning and a breathable underside.",
+    description:
+      "This 70 × 55 cm winter saddle pad uses thick quilted cushioning with a breathable, anti-slip underside. The listing covers English and Western saddle setups. Check both pad thickness and length against the saddle fit, especially if you are switching from a thinner saddle cloth for colder weather.",
+    highlights: ["Thick quilted construction", "Breathable contoured underside", "70 × 55 cm, Full Size"],
     specs: [
       "Thick thermal cushioning provides extra back warmth and shock absorption",
       "Anti-slip breathable underside prevents saddle shift",
@@ -2441,6 +2817,10 @@ export const products = [
     sizes: ['18"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black leather 18-inch dressage saddle with wool-flocked panels and knee blocks.",
+    description:
+      "This black leather dressage saddle has a deep 18-inch seat, supportive knee blocks and wool-flocked panels with a wide spine channel. The listed fittings include stainless-steel stirrup bars and girth billets. Have a saddle fitter assess the panels, tree and rider fit when choosing it for dressage work.",
+    highlights: ["18-inch black leather dressage seat", "Wool-flocked panels and supportive knee blocks", "Stainless-steel stirrup bars and girth billets"],
     specs: [
       "Deep, balanced 18-inch dressage seat promotes an upright rider posture",
       "Supple black leather flaps with supportive knee blocks",
@@ -2465,6 +2845,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A brown-and-cream woven Western blanket with leather wear guards, measuring 24 inches.",
+    description:
+      "This striped Western saddle blanket combines a brown-and-cream woven textile with leather wear guards at the cinch contact areas. It measures 24 inches long and is listed for Western and trail riding. Compare the blanket’s length and wear-guard position with the tack you intend to use.",
+    highlights: ["Brown-and-cream woven stripes", "Leather wear guards", "24-inch length"],
     specs: [
       "Handwoven heavy textile blanket in classic brown and cream stripes",
       "Reinforced genuine leather wear leathers protect against cinch friction",
@@ -2489,6 +2873,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Red", "Yellow"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A red-and-yellow triple-ply nylon halter with metal buckles and a heavy lead ring.",
+    description:
+      "High-visibility red and yellow webbing is the distinguishing feature of this three-ply nylon halter. Reinforced stitching, adjustable metal buckles and a lead ring serve routine handling. The halter is listed for Pony, Cob and Full sizes. Confirm the measurements before selecting a fit for your horse.",
+    highlights: ["Red and yellow triple-ply nylon", "Adjustable metal buckles", "Reinforced stitching and lead ring"],
     specs: [
       "High-visibility red and yellow 3-ply nylon webbing",
       "Adjustable metal buckles and heavy lead ring",
@@ -2513,6 +2901,10 @@ export const products = [
     sizes: ['5"'],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A stainless-steel Springkandare curb bit with a 6.5-inch mouthpiece and matching chain.",
+    description:
+      "This Springkandare has a polished stainless-steel finish, a 6.5-inch mouthpiece and 7.5-inch cheek shanks. A matching curb chain and hooks are included. It is intended for advanced schooling or dressage setups where a curb bit is appropriate. Confirm fit and suitability with an experienced fitter or trainer.",
+    highlights: ["6.5-inch mouthpiece and 7.5-inch shanks", "Polished stainless steel", "Matching chain and hooks included"],
     specs: [
       "Polished stainless steel curb bit with 7.5-inch cheek shanks",
       "Includes matching stainless steel curb chain and hooks",
@@ -2537,6 +2929,10 @@ export const products = [
     sizes: ["Small"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A Small striped nylon collar with a matching 1.5-metre walking leash.",
+    description:
+      "This Small collar-and-leash set pairs striped nylon webbing with a metal collar buckle and a swivel snap on the 1.5-metre leash. The matched design is intended for everyday walks, and the webbing can be washed as needed. Check neck measurements before selecting the Small collar.",
+    highlights: ["Striped nylon collar and matching leash", "Metal buckle and swivel snap", "Small collar, 1.5 m leash"],
     specs: [
       "Matching striped nylon collar and 1.5-meter leash set",
       "Sturdy metal buckle and swivel snap hook",
@@ -2561,6 +2957,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A fleece-padded Seeneband with adjustable neck and girth attachments.",
+    description:
+      "This padded chest collar, or Seeneband, is a breastplate-style fitting for saddles that use a chest attachment. Fleece covers the horse-facing area, and the neck and girth straps adjust independently. The listing includes Pony, Cob and Full sizes. Compare the attachment points with your saddle and girth.",
+    highlights: ["Fleece-padded chest contact", "Adjustable neck and girth straps", "Pony, Cob and Full fit options"],
     specs: [
       "Soft fleece padding protects the chest from friction",
       "Adjustable neck and girth attachment straps",
@@ -2585,6 +2985,10 @@ export const products = [
     sizes: ["Full Size"],
     colors: ["Multi"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A multicolour 75-inch turnout rain sheet with shoulder gussets and adjustable closures.",
+    description:
+      "This lightweight 75-inch Jhool uses a waterproof outer for rainy turnout. The sheet has adjustable front buckles, belly surcingles and shoulder gussets. Its foldable construction makes it useful in a rug rotation when you want a dedicated rain sheet. Confirm colour and fit before choosing the multicolour version.",
+    highlights: ["75-inch waterproof outer", "Front buckles and belly surcingles", "Shoulder gussets and lightweight construction"],
     specs: [
       "Waterproof outer shell keeps horses dry during rain showers",
       "Adjustable front chest buckles and belly surcingles",
@@ -2609,6 +3013,10 @@ export const products = [
     sizes: ['15"', '17"', '18"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A black English leather jumping saddle with forward-cut flaps and padded knee rolls.",
+    description:
+      "This all-purpose English saddle uses black leather, forward-cut jumping flaps and padded knee rolls. Cushioned panels, stainless-steel stirrup bars and reinforced girth straps complete the listed construction. The flap shape makes it an option to discuss with a fitter for jumping and general riding. Confirm the seat and tree fit before purchase.",
+    highlights: ["Black leather and forward-cut jumping flaps", "Padded knee rolls and cushioned panels", "Stainless-steel stirrup bars and reinforced girth straps"],
     specs: [
       "Forward-cut English jumping flaps with padded knee rolls",
       "Handcrafted from supple drum-dyed black leather",
@@ -2633,6 +3041,10 @@ export const products = [
     sizes: ['17"'],
     colors: ["Black"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A plain black 17-inch Kashmiri Kathi with integrated front handle and fleece panels.",
+    description:
+      "This traditional Kathi has a padded 17-inch seat in plain black leather. It includes an integrated front handle, iron fittings and fleece-lined underside panels. The handle is the distinguishing feature in this listing. Have the saddle’s underside and seat fit checked before choosing it for your riding setup.",
+    highlights: ["Plain black leather, padded 17-inch seat", "Integrated front handle and iron fittings", "Fleece-lined underside panels"],
     specs: [
       "Classic plain black full-leather Kashmiri Kathi with iron fittings",
       "Integrated front handle support for rider security on rough terrain",
@@ -2657,6 +3069,10 @@ export const products = [
     sizes: ['75"'],
     colors: ["Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A blue 75-inch winter rug with full neck cover and 200–250 g fill.",
+    description:
+      "The blue winter turnout rug combines a waterproof outer with a full neck cover and a listed 200–250 g thermal fill. At 75 inches, it uses chest straps, cross surcingles and a tail flap. Its fill range is useful when comparing it with the lighter black neck-cover rug.",
+    highlights: ["Blue 75-inch waterproof rug", "200–250 g fill and full neck cover", "Chest straps, cross surcingles and tail flap"],
     specs: [
       "200–250 g warm thermal fill with waterproof outer shell",
       "Full-coverage neck hood shields from cold winds and rain",
@@ -2681,6 +3097,10 @@ export const products = [
     sizes: ["Standard"],
     colors: ["Black", "Brown"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A 350 W ST020 animal clipper with adjustable blade tension and a hard case.",
+    description:
+      "The ST020 is a 350 W electric clipper listed for horses and other animals. It has adjustable blade tension and a ventilated body, with a hard case, cleaning brush and lubricating oil included. Check the supplied blade, electrical requirements and operating instructions before planning a full coat clip.",
+    highlights: ["350 W ST020 motor", "Adjustable blade tension and ventilated body", "Hard case, brush and oil included"],
     specs: [
       "High-torque 350W motor clips thick coats smoothly without snagging",
       "Precision-ground alloy stainless steel blades with adjustable tension",
@@ -2706,6 +3126,10 @@ export const products = [
     sizes: ["Full", "Cob", "Pony"],
     colors: ["Blue"],
     image: NEUTRAL_PLACEHOLDER_IMG,
+    caption: "A blue crocheted Sehra ear bonnet with flexible stretch-knit ear covers.",
+    description:
+      "This blue ear bonnet combines a crocheted cotton net with stretch-knit ear covers. It is designed to sit beneath a bridle for outdoor rides or shows. The listing describes a flexible fit for Pony, Cob and Full sizes. Check the ear length and lay of the bonnet on each horse before use.",
+    highlights: ["Blue crocheted cotton net", "Stretch-knit ear covers", "Flexible Pony, Cob and Full fit"],
     specs: [
       "Breathable hand-crocheted cotton net protects ears from flies and dust",
       "Soft stretch-knit ear covers fit comfortably under any bridle",

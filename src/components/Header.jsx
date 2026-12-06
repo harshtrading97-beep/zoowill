@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import { Search, Menu, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
-import { WHATSAPP_ENQUIRY_URL, navigateToCatalogueFilter } from "../data/navigation";
-import { smoothScrollTo } from "../utils/smoothScroll";
+import { WHATSAPP_ENQUIRY_URL } from "../data/navigation";
 import Navbar from "./Navbar";
 import SearchOverlay from "./SearchOverlay";
 
-export default function Header({ onMobileMenuOpen, onViewProduct }) {
+export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDisabled }) {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -17,14 +16,14 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (!isDisabled && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [isDisabled]);
 
   return (
     <>
@@ -438,16 +437,12 @@ export default function Header({ onMobileMenuOpen, onViewProduct }) {
 
           {/* Center: ZoOwill Brand Logo — resets active filters & scrolls to top */}
           <a
-            href="#"
+            href="/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
-              navigateToCatalogueFilter(
-                { categoryId: "all", subId: null, itemLabel: null, productIds: null },
-                { scroll: false, updateUrl: true }
-              );
-              smoothScrollTo(0);
+              onGoHome();
             }}
-            className="zw-brand-logo-link"
             aria-label="ZoOwill Equestrian Home"
           >
             <img

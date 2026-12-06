@@ -1,6 +1,6 @@
 // Reusable Main Navbar component with single-owner mega menu state, safe diagonal hover-intent,
 // deterministic 1-click chevron toggle, direct category label navigation & keyboard accessibility.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
   NAV_CATEGORIES,
@@ -39,8 +39,18 @@ export default function Navbar() {
   const recentPointerMovesRef = useRef([]);
 
   const wrapperRef = useRef(null);
+  const keyboardFocusRef = useRef(null);
   const linkRefs = useRef({});
   const chevronRefs = useRef({});
+
+  useLayoutEffect(() => {
+    if (!activeMegaId || keyboardFocusRef.current !== activeMegaId) return;
+    keyboardFocusRef.current = null;
+    const frame = requestAnimationFrame(() => {
+      wrapperRef.current?.querySelector(`#zw-mega-${activeMegaId} a`)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeMegaId]);
 
   useEffect(() => {
     activeMegaRef.current = activeMegaId;
@@ -274,13 +284,12 @@ export default function Navbar() {
   };
 
   const openAndFocusFirstMenuItem = (catId) => {
+    if (activeMegaRef.current === catId) {
+      wrapperRef.current?.querySelector(`#zw-mega-${catId} a`)?.focus();
+      return;
+    }
+    keyboardFocusRef.current = catId;
     openMegaImmediate(catId, "keyboard");
-    requestAnimationFrame(() => {
-      const firstLink = document.querySelector(
-        `#zw-mega-${catId} a, #zw-mega-${catId} button`
-      );
-      firstLink?.focus();
-    });
   };
 
   return (

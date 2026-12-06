@@ -8,7 +8,10 @@ import {
   productBelongsToSubcategory,
   getProductsByCategory,
   getProductsBySubcategory,
+  getProductById,
 } from "./products";
+
+import { getProductRating } from "./reviews";
 
 import saddlesKathisImg from "../assets/saddles_&-kathis.webp";
 import harnessesImg from "../assets/harnesses.webp";
@@ -22,7 +25,9 @@ import redHorseBellBootsImg from "../assets/red-horse-bell-boots-showcase.webp";
 import redHorseHayNetImg from "../assets/red-horse-hay-net-showcase.webp";
 
 export const DEFAULT_DOCUMENT_TITLE =
-  "ZoOwill Equestrian — Crafted for the Horse. Made for the Journey.";
+  "ZoOwill Equestrian | Saddlery, Tack & Stable Essentials";
+export const DEFAULT_DESCRIPTION =
+  "Explore ZoOwill Equestrian’s Indian saddlery, Kashmiri Kathis, riding tack, horsewear, grooming tools and stable essentials.";
 
 export const WHATSAPP_ENQUIRY_URL =
   "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.";
@@ -45,6 +50,43 @@ const HARNESS_MENU_ITEMS = getProductsByCategory("harnesses").map((p) => ({
   openProductId: p.id,
   shortDesc: p.description,
   productIds: [p.id],
+}));
+
+const RIDER_GROUPS = [
+  {
+    id: "riding-breeches-belts",
+    heading: "Riding Breeches & Belts",
+    shortDesc: "Slim-fit riding breeches and textured leather belts.",
+    products: [[2, "Unisex Riding Breeches"], [12, "Textured Leather Riding Belt"]],
+  },
+  {
+    id: "body-protectors-safety-vests",
+    heading: "Body Protectors & Safety Vests",
+    shortDesc: "Padded riding vests in Pony/X-Small, Small and Large.",
+    products: [[17, "Pony / X-Small Vest"], [76, "Small Side-Laced Vest"], [46, "Large Padded Vest"]],
+  },
+  {
+    id: "riding-helmets",
+    heading: "Riding Helmets",
+    shortDesc: "A matte black riding helmet with vents and an adjustable chin harness.",
+    products: [[59, "Ventilated Riding Helmet"]],
+  },
+  {
+    id: "spurs-riding-accessories",
+    heading: "Spurs & Riding Accessories",
+    shortDesc: "Stainless-steel and composite spurs supplied with straps.",
+    products: [[50, "Stainless-Steel Spurs"], [77, "Composite Fibre Spurs"]],
+  },
+].map(({ products: entries, ...group }) => ({
+  ...group,
+  productIds: entries.map(([id]) => id),
+  items: entries.map(([id, label]) => ({
+    id: `rider-product-${id}`,
+    label,
+    openProductId: id,
+    shortDesc: getProductById(id).caption,
+    productIds: [id],
+  })),
 }));
 
 const RAW_NAV_CATEGORIES = [
@@ -495,12 +537,12 @@ const RAW_NAV_CATEGORIES = [
     id: "protective-gear",
     num: "07",
     label: "Protective Gear",
-    shortDesc: "Rider helmets, safety vests, hoof & bell boots designed for impact protection.",
+    shortDesc: "Riding helmets, padded vests, adjustable hoof boots and overreach bell boots.",
     columns: [
       {
         id: "protective-gear-directory",
         heading: "Protective Equipment",
-        shortDesc: "Impact-resistant riding helmets, body protector vests, hoof boots, and bell boots.",
+        shortDesc: "Riding helmets, body protector vests, hoof boots and bell boots.",
         splitItemsColumns: 2,
         items: [
           {
@@ -716,10 +758,7 @@ const RAW_NAV_CATEGORIES = [
     num: "10",
     label: "Rider & Apparel",
     shortDesc: "Rider breeches, leather belts, safety vests, helmets, and riding spurs.",
-    isPendingConfirmation: true,
-    pendingMessage:
-      "The detailed product & subcategory directory for Rider & Apparel is awaiting final confirmation. Explore existing rider essentials in our catalogue or message us for sizing & trade orders.",
-    columns: [],
+    columns: RIDER_GROUPS,
     featured: {
       title: "Rider & Apparel",
       sub: "Browse Available Rider Essentials",
@@ -734,7 +773,7 @@ export const NAV_CATEGORIES = RAW_NAV_CATEGORIES.map((cat) => ({
   matchProduct: (p) => productBelongsToCategory(p, cat.id),
   columns: (cat.columns || []).map((col) => ({
     ...col,
-    productIds: deriveSubcategoryIds(cat.id, col.id),
+    productIds: col.productIds ?? deriveSubcategoryIds(cat.id, col.id),
     items: (col.items || []).map((item) => {
       if (Array.isArray(item.productIds)) return item;
       const derived = deriveSubcategoryIds(cat.id, item.id);
@@ -912,7 +951,7 @@ export function resolveSubFilterById(subId, categoryId) {
           heading: col.heading,
           itemLabel: col.heading,
           shortDesc: col.shortDesc || cat.shortDesc,
-          productIds: deriveSubcategoryIds(cat.id, col.id),
+          productIds: col.productIds ?? deriveSubcategoryIds(cat.id, col.id),
           requiresConfirmation: false,
         };
       }
@@ -942,7 +981,7 @@ export function resolveSubFilterById(subId, categoryId) {
  */
 export function getCategorySubcategoryChips(categoryId, productsList = products) {
   const cat = getNavCategoryById(categoryId);
-  if (!cat || cat.isPendingConfirmation || !cat.columns?.length) {
+  if (!cat || !cat.columns?.length) {
     return [];
   }
 
@@ -973,7 +1012,7 @@ export function getCategorySubcategoryChips(categoryId, productsList = products)
     shortDesc: col.shortDesc,
     requiresConfirmation: false,
     count: productsList.filter(
-      (p) => productBelongsToCategory(p, cat.id) && productBelongsToSubcategory(p, col.id)
+      (p) => productBelongsToCategory(p, cat.id) && col.productIds.includes(p.id)
     ).length,
   }));
 }
@@ -1023,7 +1062,7 @@ export function getProductPrimarySubcategory(product, preferredCategoryId = null
   if (!cat) return null;
 
   for (const col of cat.columns || []) {
-    if (productBelongsToSubcategory(product, col.id)) {
+    if (col.productIds.includes(product.id)) {
       return { id: col.id, label: col.heading, categoryId: cat.id };
     }
     for (const item of col.items || []) {
@@ -1069,7 +1108,7 @@ export function getRelatedProducts(product, productsList = products, limit = 4) 
 
   candidates.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
-    return (b.product.rating || 0) - (a.product.rating || 0);
+    return (getProductRating(b.product.id).averageRating || 0) - (getProductRating(a.product.id).averageRating || 0);
   });
 
   return candidates.slice(0, limit).map((c) => c.product);
@@ -1214,11 +1253,10 @@ export function filterProductsByNavSelection(productsList, activeFilter) {
     if (EXTRA_SUBFILTERS[activeFilter.subId]) {
       return productsList.filter(EXTRA_SUBFILTERS[activeFilter.subId].matchProduct);
     }
-    return productsList.filter(
-      (p) =>
-        productBelongsToSubcategory(p, activeFilter.subId) &&
-        (activeFilter.categoryId === "all" ||
-          productBelongsToCategory(p, activeFilter.categoryId))
+    const productIds = activeFilter.productIds ?? resolveSubFilterById(activeFilter.subId, activeFilter.categoryId)?.productIds;
+    return productsList.filter((product) =>
+      productBelongsToCategory(product, activeFilter.categoryId) &&
+      (productIds ? productIds.includes(product.id) : productBelongsToSubcategory(product, activeFilter.subId))
     );
   }
 
@@ -1239,10 +1277,10 @@ export function getPageTitleForRoute({ product = null, activeFilter = null } = {
   if (product) {
     return `${product.name} — ZoOwill Equestrian`;
   }
-  if (activeFilter && activeFilter.categoryId && activeFilter.categoryId !== "all") {
-    if (activeFilter.isInvalidCategory || activeFilter.isInvalidSubcategory) {
-      return "Collection Not Found — ZoOwill Equestrian";
-    }
+  if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
+    return "Collection Not Found — ZoOwill Equestrian";
+  }
+  if (activeFilter?.categoryId && activeFilter.categoryId !== "all") {
     if (activeFilter.subId && activeFilter.itemLabel) {
       return `${activeFilter.itemLabel} — ZoOwill Equestrian`;
     }
@@ -1252,19 +1290,35 @@ export function getPageTitleForRoute({ product = null, activeFilter = null } = {
   return DEFAULT_DOCUMENT_TITLE;
 }
 
+export function getPageMetadata({ product = null, activeFilter = null } = {}) {
+  const title = getPageTitleForRoute({ product, activeFilter });
+  if (product) return { title, description: product.caption };
+  if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
+    return { title, description: "Browse current collections in the ZoOwill Equestrian catalogue.", noindex: true };
+  }
+
+  const category = getNavCategoryById(activeFilter?.categoryId);
+  return {
+    title,
+    description: activeFilter?.shortDesc || category?.shortDesc || DEFAULT_DESCRIPTION,
+  };
+}
+
 /**
  * Opens a specific product full-screen detail view (#product=<id>).
  */
-export function openProductHash(productId) {
-  if (!productId) return;
-  window.location.hash = `product=${productId}`;
+export function openProductHash(productId, categoryId = null) {
+  const hash = `#product=${productId}`;
+  if (!productId || window.location.hash === hash) return;
+  window.history.pushState({ productCategory: categoryId }, "", hash);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
 /**
  * Shared client-side navigation trigger for Main Categories, Subcategory Headings, Category Links, Hero CTAs & Logo Reset.
  */
 export function navigateToCatalogueFilter(payload, options = {}) {
-  const { scroll = true, updateUrl = true } = options;
+  const { scroll = true, updateUrl = true, reset = false } = options;
 
   const detail =
     typeof payload === "string"
@@ -1277,26 +1331,12 @@ export function navigateToCatalogueFilter(payload, options = {}) {
   const targetHash = buildCatalogueHash(detail);
 
   if (updateUrl) {
-    if (scroll) {
-      // Use history.pushState instead of window.location.hash = to avoid native browser hash-jump fighting Lenis
-      if (window.location.hash !== targetHash) {
-        window.history.pushState(null, "", window.location.pathname + targetHash);
-      }
-    } else {
-      window.history.replaceState(null, "", window.location.pathname + "#");
+    const { pathname, hash } = window.location;
+    const fromMissingPage = pathname !== "/" && pathname !== "/index.html";
+    if (fromMissingPage || hash !== targetHash) {
+      window.history.pushState(null, "", (fromMissingPage ? "/" : pathname) + targetHash);
+      if (fromMissingPage) window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
-  }
-
-  try {
-    sessionStorage.setItem("zw_filter", JSON.stringify(detail));
-    sessionStorage.setItem("zw_cat", detail.categoryId);
-    if (scroll) {
-      sessionStorage.setItem("zw_pending_scroll", "1");
-    } else {
-      sessionStorage.removeItem("zw_pending_scroll");
-    }
-  } catch {
-    /* noop */
   }
 
   window.dispatchEvent(
@@ -1304,7 +1344,7 @@ export function navigateToCatalogueFilter(payload, options = {}) {
       detail: {
         ...detail,
         _shouldScroll: Boolean(scroll),
-        _scrollNonce: Date.now(),
+        _reset: reset,
       },
     })
   );
@@ -1363,7 +1403,7 @@ export function runCatalogueValidation() {
     .map((p) => ({ id: p.id, name: p.name }));
 
   const productsWithoutSubcategory = products
-    .filter((p) => !Array.isArray(p.subcategories) || p.subcategories.length === 0)
+    .filter((p) => !getProductPrimarySubcategory(p))
     .map((p) => ({ id: p.id, category: p.category, name: p.name }));
 
   return {

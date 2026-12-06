@@ -1,6 +1,8 @@
+import { ProductRating } from "./ProductReviews";
+import ProductImage from "./ProductImage";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
-import { products, handleImageError, formatPrice } from "../data/products";
+import { products, formatPrice } from "../data/products";
 import {
   NAV_CATEGORIES,
   getCategoryLabel,
@@ -8,6 +10,7 @@ import {
   navigateToCatalogueFilter,
 } from "../data/navigation";
 import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
+import { keepDialogFocus } from "../utils/dialogFocus";
 
 function jumpToCategory(catId, closeSearch) {
   closeSearch();
@@ -310,6 +313,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search ZoOwill Catalogue"
+        onKeyDown={keepDialogFocus}
         data-lenis-prevent="true"
         onClick={handleClose}
         className="zw-search-backdrop"
@@ -560,21 +564,13 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                             border: "1px solid rgba(231, 174, 175, 0.28)",
                           }}
                         >
-                          <img
-                            src={p.image}
-                            alt={`${p.name} — ${categoryLabel}`}
-                            onError={handleImageError}
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "cover",
-                              display: "block",
-                            }}
-                          />
+                          <ProductImage product={p} />
                         </div>
 
                         <div style={{ minWidth: 0, flex: 1 }}>
                           <p className="zw-search-result-title">{p.name}</p>
+                          <p className="zw-product-caption">{p.caption}</p>
+                          <ProductRating productId={p.id} />
                           <p
                             style={{
                               fontFamily: "'Plus Jakarta Sans', sans-serif",

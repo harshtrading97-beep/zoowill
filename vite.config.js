@@ -7,4 +7,16 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'motion', test: /[\\/]node_modules[\\/](gsap|lenis)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
 })

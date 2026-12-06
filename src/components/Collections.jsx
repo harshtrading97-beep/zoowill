@@ -38,6 +38,7 @@ export default function Collections() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".coll-heading",
@@ -431,6 +432,8 @@ export default function Collections() {
                 <img
                   src={coll.image}
                   alt={coll.title}
+                  loading="lazy"
+                  decoding="async"
                   onError={handleImageError}
                   className="zw-coll-bg-img"
                   style={{

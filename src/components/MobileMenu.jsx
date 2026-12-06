@@ -1,22 +1,23 @@
 // Mobile & Tablet Accordion Navigation Drawer driven by centralized NAV_CATEGORIES.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, ChevronDown, ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
 import { products } from "../data/products";
 import {
   NAV_CATEGORIES,
   WHATSAPP_ENQUIRY_URL,
   buildCatalogueHash,
-  buildCategoryWhatsAppUrl,
   getCategoryProductCount,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../data/navigation";
 import { acquireScrollLock, releaseScrollLock } from "../utils/smoothScroll";
+import { keepDialogFocus } from "../utils/dialogFocus";
 import CategoryLink from "./CategoryLink";
 import "./Navigation.css";
 
 export default function MobileMenu({ isOpen, onClose }) {
   const [expandedId, setExpandedId] = useState(null);
+  const closeRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -25,9 +26,15 @@ export default function MobileMenu({ isOpen, onClose }) {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     acquireScrollLock("mobile-menu");
+    closeRef.current?.focus({ preventScroll: true });
 
     const handleKey = (e) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape") {
+        onClose?.();
+        requestAnimationFrame(() =>
+          document.querySelector('[aria-label="Open navigation menu"]')?.focus({ preventScroll: true })
+        );
+      }
     };
     window.addEventListener("keydown", handleKey);
 
@@ -54,7 +61,7 @@ export default function MobileMenu({ isOpen, onClose }) {
     onClose?.();
     setTimeout(() => {
       if (item.openProductId) {
-        openProductHash(item.openProductId);
+        openProductHash(item.openProductId, categoryId);
         return;
       }
       navigateToCatalogueFilter({
@@ -82,7 +89,8 @@ export default function MobileMenu({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Mobile Navigation"
-        aria-hidden={!isOpen}
+        onKeyDown={keepDialogFocus}
+        inert={!isOpen}
         className={`zw-mob-drawer ${isOpen ? "is-open" : "is-closed"}`}
         data-lenis-prevent="true"
       >
@@ -110,6 +118,7 @@ export default function MobileMenu({ isOpen, onClose }) {
           />
 
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
@@ -197,42 +206,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                       <ArrowRight size={13} strokeWidth={2} />
                     </a>
 
-                    {cat.isPendingConfirmation ? (
-                      <div style={{ padding: "4px 6px 2px" }}>
-                        <p
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 12.5,
-                            color: "#5C544E",
-                            lineHeight: 1.55,
-                            marginBottom: 10,
-                          }}
-                        >
-                          {cat.pendingMessage}
-                        </p>
-                        <a
-                          href={buildCategoryWhatsAppUrl(cat.label)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={onClose}
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 6,
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontSize: 11.5,
-                            fontWeight: 600,
-                            color: "#D44515",
-                            textDecoration: "none",
-                          }}
-                        >
-                          <MessageCircle size={13} strokeWidth={1.9} />
-                          <span>Enquire on WhatsApp</span>
-                        </a>
-                      </div>
-                    ) : (
-                      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                        {cat.columns.map((col) => {
+                    {cat.columns.map((col) => {
                           return (
                             <div key={col.id}>
                               <a
@@ -283,8 +257,6 @@ export default function MobileMenu({ isOpen, onClose }) {
                             </div>
                           );
                         })}
-                      </div>
-                    )}
                   </div>
                 )}
               </div>

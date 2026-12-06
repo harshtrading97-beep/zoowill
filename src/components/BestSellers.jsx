@@ -1,8 +1,10 @@
+import { ProductRating } from "./ProductReviews";
+import ProductImage from "./ProductImage";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, MoveLeft, MoveRight, Star } from "lucide-react";
-import { bestSellers, formatPrice, handleImageError } from "../data/products";
+import { ArrowUpRight, MoveLeft, MoveRight } from "lucide-react";
+import { bestSellers, formatPrice } from "../data/products";
 import { getCategoryLabel, navigateToCatalogueFilter } from "../data/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,6 +47,7 @@ export default function BestSellers({ onView }) {
   }, [updateScrollState]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".bs-heading",
@@ -482,60 +485,9 @@ export default function BestSellers({ onView }) {
 
         .zw-bs-img-wrap {
           position: relative;
-          aspect-ratio: 4 / 3;
+          aspect-ratio: 1;
           background: #F3EFEA;
           overflow: hidden;
-        }
-
-        .zw-bs-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                      filter 0.45s ease;
-        }
-
-        .zw-bs-img-scrim {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(180deg, rgba(26, 23, 21, 0) 62%, rgba(26, 23, 21, 0.18) 100%);
-          pointer-events: none;
-        }
-
-        .zw-bs-rank {
-          position: absolute;
-          top: 11px;
-          left: 11px;
-          padding: 4px 10px;
-          border-radius: 100px;
-          background: rgba(26, 23, 21, 0.9);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
-          color: #FAF8F5;
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-        }
-
-        .zw-bs-rating {
-          position: absolute;
-          top: 11px;
-          right: 11px;
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          padding: 4px 9px;
-          border-radius: 100px;
-          background: rgba(255, 255, 255, 0.94);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 11px;
-          font-weight: 600;
-          color: #1A1715;
-          box-shadow: 0 2px 8px rgba(26, 23, 21, 0.08);
         }
 
         .zw-bs-body {
@@ -722,10 +674,9 @@ export default function BestSellers({ onView }) {
       <section id="bestsellers" ref={sectionRef} className="zw-bs-sec">
         <div className="bs-heading zw-bs-header">
           <div className="zw-bs-heading-copy">
-            <span className="zw-bs-kicker">Customer Favourites</span>
-            <h2 className="zw-bs-main-title">Frequently Explored</h2>
+            <h2 className="zw-bs-main-title">Featured products</h2>
             <p className="zw-bs-subtitle">
-              Standout pieces from the ZoOwill catalogue — from handcrafted Kashmiri Kathis and leather harnesses to everyday riding essentials.
+              Explore a selection of Kashmiri Kathis, leather harnesses and everyday riding essentials.
             </p>
           </div>
 
@@ -772,7 +723,7 @@ export default function BestSellers({ onView }) {
           onScroll={updateScrollState}
           className="zw-bs-track"
         >
-          {bestSellers.map((product, i) => (
+          {bestSellers.map((product) => (
             <article
               key={product.id}
               className="bs-card zw-bs-card"
@@ -780,25 +731,7 @@ export default function BestSellers({ onView }) {
             >
               <div>
                 <div className="zw-bs-img-wrap">
-                  <img
-                    src={product.image}
-                    alt={`${product.name} — ${getCategoryLabel(product.category)}`}
-                    loading="lazy"
-                    onError={handleImageError}
-                    className="zw-bs-img"
-                  />
-                  <div className="zw-bs-img-scrim" />
-
-                  <span className="zw-bs-rank">
-                    #{String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  {product.rating && (
-                    <div className="zw-bs-rating">
-                      <Star size={11} fill="#D44515" color="#D44515" />
-                      <span>{product.rating.toFixed(1)}</span>
-                    </div>
-                  )}
+                  <ProductImage product={product} />
                 </div>
 
                 <div className="zw-bs-body">
@@ -810,12 +743,14 @@ export default function BestSellers({ onView }) {
                   </div>
 
                   <h3 className="zw-bs-title">{product.name}</h3>
+                  <p className="zw-product-caption">{product.caption}</p>
+                  <ProductRating productId={product.id} />
                 </div>
               </div>
 
               <div className="zw-bs-footer">
                 <div>
-                  <p className="zw-bs-price">{formatPrice(product.priceINR)}</p>
+                  <p className="zw-bs-price">{formatPrice(product.priceINR, product.priceMax)}</p>
                   {product.mrp && product.mrp > product.priceINR && (
                     <p className="zw-bs-mrp">{formatPrice(product.mrp)}</p>
                   )}
