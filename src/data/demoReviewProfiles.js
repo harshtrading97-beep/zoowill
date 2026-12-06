@@ -65,13 +65,18 @@ const profiles = portraitSheets.flatMap(({ src, names }) =>
   })),
 );
 
-export function getDemoReviewProfiles(productId, count) {
-  const productIndex = productId - 1;
-  const start = productIndex * count;
-  // Vary the spacing on each pass so products show different groups.
-  const step = 1 + Math.floor(productIndex / profiles.length) * count;
+// Keep the first five assignments in place and select a sixth without overlap with adjacent products.
+const profileOffsetsByPass = [
+  [0, 1, 2, 3, 4, 12],
+  [0, 6, 12, 18, 24, 30],
+];
 
-  return Array.from({ length: count }, (_, index) =>
-    profiles[(start + index * step) % profiles.length],
+export function getDemoReviewProfiles(productId) {
+  const productIndex = productId - 1;
+  const start = productIndex * 5;
+  const pass = Math.floor(productIndex / profiles.length) % profileOffsetsByPass.length;
+
+  return profileOffsetsByPass[pass].map((offset) =>
+    profiles[(start + offset) % profiles.length],
   );
 }
