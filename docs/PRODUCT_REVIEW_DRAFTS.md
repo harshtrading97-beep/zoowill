@@ -1,6 +1,6 @@
 # DEMO review drafts
 
-Five fictional examples per product. The Customer reviews section identifies the demo profiles and illustrative star ratings. The profiles use invented Indian names and generated portraits.
+Five fictional examples per product. The Customer reviews section identifies the demo profiles and illustrative star ratings. The catalogue rotates through 54 invented Indian names and generated portraits, stored in six compressed WebP sheets.
 
 Approved customer feedback belongs in `src/data/reviews.js`. Publishing customer feedback for a product replaces its fictional examples and uses the customer's submitted rating.
 
