@@ -245,6 +245,14 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastCatalogueHashRef = useRef("#featured");
   const catalogueScrollRestoreRef = useRef({ inCatalogue: false, scrollY: 0 });
+  const productTriggerRef = useRef(null);
+
+  const restoreCatalogueFocus = useCallback(() => {
+    const trigger = productTriggerRef.current;
+    if (trigger?.isConnected && !trigger.closest("[inert]") && trigger.getClientRects().length) {
+      trigger.focus({ preventScroll: true });
+    }
+  }, []);
 
   // Single root Lenis smooth scroll + GSAP ScrollTrigger ticker sync
   useEffect(() => {
@@ -302,7 +310,14 @@ export default function App() {
         }
       }
       if (!nextProd.isProductRoute) {
+        const restore = catalogueScrollRestoreRef.current;
         catalogueScrollRestoreRef.current = { inCatalogue: false, scrollY: 0 };
+        if (restore.inCatalogue) {
+          requestAnimationFrame(() => {
+            smoothScrollTo(restore.scrollY, { immediate: true });
+            restoreCatalogueFocus();
+          });
+        }
       }
       setProductRoute(nextProd);
       setNotFoundPath(isUnknownPathname());
@@ -316,7 +331,7 @@ export default function App() {
       window.removeEventListener("hashchange", onRouteChange);
       window.removeEventListener("popstate", onRouteChange);
     };
-  }, []);
+  }, [restoreCatalogueFocus]);
 
   useEffect(() => {
     if (notFoundPath || (productRoute.isProductRoute && !productRoute.product)) {
@@ -349,6 +364,7 @@ export default function App() {
       openProductHash(product.id, existingRoute.contextCategory);
       return;
     }
+    productTriggerRef.current = document.activeElement;
     const featuredEl = document.getElementById("featured");
     const rect = featuredEl?.getBoundingClientRect();
     if (
@@ -384,8 +400,9 @@ export default function App() {
       } else {
         smoothScrollTo("#zw-catalogue-top");
       }
+      restoreCatalogueFocus();
     });
-  }, []);
+  }, [restoreCatalogueFocus]);
 
   // Breadcrumb Home & Logo return cleanly to top of home view
   const goHome = useCallback(() => {

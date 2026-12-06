@@ -1,13 +1,15 @@
 import { ProductRating } from "../reviews/ProductReviews";
+import { searchCatalogue } from "../../data/catalogueSearch";
 import ProductImage from "./ProductImage";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
-import { products, formatPrice } from "../../data/products";
+import { formatPrice } from "../../data/products";
 import {
   NAV_CATEGORIES,
   getCategoryLabel,
   getProductPrimarySubcategory,
   navigateToCatalogueFilter,
+  openProductHash,
 } from "../../data/navigation";
 import { acquireScrollLock, releaseScrollLock } from "../../utils/smoothScroll";
 import { keepDialogFocus } from "../../utils/dialogFocus";
@@ -65,31 +67,9 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
     return () => window.removeEventListener("keydown", handleKey);
   }, [handleKey]);
 
-  /* Live search across Name, Category (including new 10 categories), Description, SKU, ASIN & Colors */
   const { results, totalMatches } = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (q.length < 2) return { results: [], totalMatches: 0 };
-
-    const matchingCategoryIds = NAV_CATEGORIES.filter((cat) =>
-      cat.label.toLowerCase().includes(q)
-    );
-
-    const matches = products.filter((p) => {
-      const inName = p.name?.toLowerCase().includes(q);
-      const inDesc = p.description?.toLowerCase().includes(q);
-      const primarySub = getProductPrimarySubcategory(p);
-      const inCat =
-        p.category?.toLowerCase().includes(q) ||
-        getCategoryLabel(p.category).toLowerCase().includes(q) ||
-        (primarySub?.label && primarySub.label.toLowerCase().includes(q)) ||
-        p.subcategories?.some((s) => s.toLowerCase().includes(q)) ||
-        matchingCategoryIds.some((cat) => cat.matchProduct?.(p));
-      const inSku = p.sku?.toLowerCase().includes(q);
-      const inAsin = p.asin?.toLowerCase().includes(q);
-      const inColor = p.colors?.some((c) => c.toLowerCase().includes(q));
-      return inName || inDesc || inCat || inSku || inAsin || inColor;
-    });
-
+    if (query.trim().length < 2) return { results: [], totalMatches: 0 };
+    const matches = searchCatalogue(query);
     return {
       results: matches.slice(0, 8),
       totalMatches: matches.length,
@@ -101,7 +81,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
     if (onViewProduct) {
       onViewProduct(product);
     } else {
-      window.location.hash = `product=${product.id}`;
+      openProductHash(product.id);
     }
   };
 

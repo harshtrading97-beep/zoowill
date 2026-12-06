@@ -9,6 +9,11 @@ import {
   ArrowUp,
   MapPin,
   Phone,
+  CircleHelp,
+  Plus,
+  Ruler,
+  ShoppingBag,
+  Truck,
 } from "lucide-react";
 import {
   buildCatalogueHash,
@@ -24,7 +29,7 @@ const FOOTER_COLS = [
     heading: "Saddlery",
     cat: "saddles",
     links: [
-      { label: "English Saddles", cat: "saddles", subId: "footer-english-saddles" },
+      { label: "English & Polo Saddles", cat: "saddles", subId: "footer-english-saddles" },
       { label: "Dressage Saddles", cat: "saddles", subId: "footer-dressage-saddles" },
       { label: "Jumping Saddles", cat: "saddles", subId: "footer-jumping-saddles" },
       { label: "Polo Saddles", cat: "saddles", subId: "footer-polo-saddles" },
@@ -48,17 +53,16 @@ const FOOTER_COLS = [
     links: [
       { label: "Riding Breeches", cat: "rider", subId: "footer-riding-breeches" },
       { label: "Body Protectors & Spurs", cat: "rider", subId: "footer-body-protectors-spurs" },
-      { label: "Aligarh Stirrups & Girths", cat: "stirrups", subId: "footer-stirrups-girths" },
+      { label: "Stirrups & Girths", cat: "stirrups", subId: "footer-stirrups-girths" },
       { label: "Bridles & Browbands", cat: "bridles", subId: "footer-bridles-browbands" },
-      { label: "Stainless Steel Bits", cat: "bridles", subId: "stainless-steel-iron-bits" },
+      { label: "Stainless Steel & Iron Bits", cat: "bridles", subId: "stainless-steel-iron-bits" },
+      { label: "Pet Supplies", cat: "pets" },
     ],
   },
   {
     heading: "Company",
     links: [
       { label: "About ZoOwill", href: "#about" },
-      { label: "Complete Catalogue", href: "#featured", cat: "all" },
-      { label: "Featured Products", href: "#bestsellers" },
       {
         label: "Wholesale Enquiries",
         href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
@@ -75,6 +79,24 @@ const FOOTER_COLS = [
 
 const WHATSAPP_BULK_URL =
   "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
+
+const ORDER_HELP = [
+  {
+    Icon: ShoppingBag,
+    question: "How do I order or check stock?",
+    answer: "Open a product and check its Amazon India listing for retail availability. For a direct or bulk order, use the product’s WhatsApp link and share the quantity you need.",
+  },
+  {
+    Icon: Ruler,
+    question: "How do I check the fit?",
+    answer: "Compare your measurements with the product specifications and fit guide. Ask ZoOwill for any dimensions you need before placing an order.",
+  },
+  {
+    Icon: Truck,
+    question: "Who handles delivery and returns?",
+    answer: "Check the terms on Amazon for Amazon orders. For a direct order, confirm delivery and return terms with ZoOwill before paying.",
+  },
+];
 
 export default function Footer({ onGoHome }) {
   const footerRef = useRef(null);
@@ -628,6 +650,25 @@ export default function Footer({ onGoHome }) {
               </a>
             </div>
           </div>
+
+          <section className="zw-order-help" aria-labelledby="zw-order-help-heading">
+            <div className="zw-order-help-heading">
+              <CircleHelp size={27} strokeWidth={1.4} aria-hidden="true" />
+              <h2 id="zw-order-help-heading">Ordering help</h2>
+            </div>
+            <div className="zw-order-help-items">
+              {ORDER_HELP.map(({ Icon, question, answer }) => (
+                <details key={question} name="ordering-help">
+                  <summary>
+                    <span className="zw-order-help-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+                    <span>{question}</span>
+                    <span className="zw-order-help-toggle"><Plus size={17} strokeWidth={1.7} aria-hidden="true" /></span>
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
 
           {/* ── Main Footer Navigation & Brand Info ── */}
           <div className="zw-footer-main">

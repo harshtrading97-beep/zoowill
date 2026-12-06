@@ -591,7 +591,8 @@
 }
 
 .zw-mob-acc-title-link:hover,
-.zw-mob-acc-title-link.is-expanded {
+.zw-mob-acc-title-link.is-expanded,
+.zw-mob-acc-title-link.is-current {
   color: #D44515;
 }
 
@@ -605,8 +606,8 @@
 }
 
 .zw-mob-acc-toggle {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: transparent;
   border: 1px solid transparent;

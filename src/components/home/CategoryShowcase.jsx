@@ -88,27 +88,31 @@ export default function CategoryShowcase() {
         }
 
         .zw-cat-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
+          --zw-cat-columns: 2;
+          --zw-cat-gap: 12px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: var(--zw-cat-gap);
           max-width: 1280px;
           margin: 0 auto;
           width: 100%;
         }
         @media (min-width: 680px) {
           .zw-cat-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
+            --zw-cat-columns: 3;
+            --zw-cat-gap: 18px;
           }
         }
         @media (min-width: 1040px) {
           .zw-cat-grid {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 18px;
+            --zw-cat-columns: 4;
           }
         }
 
         .zw-cat-card {
+          flex: 0 0 calc((100% - (var(--zw-cat-columns) - 1) * var(--zw-cat-gap)) / var(--zw-cat-columns));
+          min-width: 0;
           position: relative;
           display: flex;
           flex-direction: column;

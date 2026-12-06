@@ -5,11 +5,10 @@ export const PRODUCT_REVIEWS = {};
 
 // Confirmed counts and averages from external storefronts, keyed by product ID.
 // Each entry includes { averageRating, count, source } with a customer-facing source name.
-// Legacy catalogue ratings stay in products.js for client reconciliation.
 export const PRODUCT_RATING_AGGREGATES = {};
 
 export function getReviews(productId) {
-  return PRODUCT_REVIEWS[productId] || [];
+  return (PRODUCT_REVIEWS[productId] || []).filter((review) => review.verified === true);
 }
 
 export function getReviewSummary(productId) {

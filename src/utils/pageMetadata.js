@@ -5,7 +5,7 @@ export function getMetadataTags({ title, description, path = "/", product, noind
   const url = new URL(path, SITE_URL).href;
   const hasPhoto = product?.image?.startsWith("/");
   const image = new URL(hasPhoto ? product.image : "/logo.jpeg", SITE_URL).href;
-  const imageAlt = hasPhoto ? product.name : `${brand} logo`;
+  const imageAlt = hasPhoto ? product.imageAlt || product.name : `${brand} logo`;
 
   return {
     canonical: url,

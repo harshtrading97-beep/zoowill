@@ -13,15 +13,16 @@ import {
   Check,
   MessageCircle,
   Home,
+  Sparkles,
 } from "lucide-react";
-import { getProductRating } from "../../data/reviews";
+import { searchCatalogue } from "../../data/catalogueSearch";
 import { products } from "../../data/products";
 import {
   CATALOGUE_TABS,
+  NEW_ARRIVALS_ID,
   buildCatalogueHash,
   buildCategoryWhatsAppUrl,
   filterProductsByNavSelection,
-  getCategoryLabel,
   getCategoryProductCount,
   getCategorySubcategoryChips,
   getNavCategoryById,
@@ -43,7 +44,6 @@ const SORT_OPTIONS = [
   { value: "featured",   label: "Featured" },
   { value: "price-asc",  label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
-  { value: "rating",     label: "Top Rated" },
   { value: "discount",   label: "Highest Savings" },
 ];
 
@@ -376,35 +376,21 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
   );
 
   const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-
-    let list = baseList.filter((p) => {
+    const eligible = baseList.filter((p) => {
       if (priceFilter === "under500" && p.priceINR >= 500) {
         return false;
       }
       if (priceFilter === "bestDeal" && parseDiscountPercent(p.discount) < 55) {
         return false;
       }
-      if (q) {
-        const inName     = p.name?.toLowerCase().includes(q);
-        const inDesc     = p.description?.toLowerCase().includes(q);
-        const inSku      = p.sku?.toLowerCase().includes(q);
-        const inAsin     = p.asin?.toLowerCase().includes(q);
-        const inCat      = p.category?.toLowerCase().includes(q);
-        const inCatLabel = getCategoryLabel(p.category).toLowerCase().includes(q);
-        const inSubs     = p.subcategories?.some((s) => s.toLowerCase().includes(q));
-        const inColors   = p.colors?.some((c) => c.toLowerCase().includes(q));
-        return inName || inDesc || inSku || inAsin || inCat || inCatLabel || inSubs || inColors;
-      }
       return true;
     });
 
+    let list = searchCatalogue(searchQuery, eligible);
     if (sort === "price-asc") {
       list = [...list].sort((a, b) => a.priceINR - b.priceINR);
     } else if (sort === "price-desc") {
       list = [...list].sort((a, b) => b.priceINR - a.priceINR);
-    } else if (sort === "rating") {
-      list = [...list].sort((a, b) => (getProductRating(b.id).averageRating || 0) - (getProductRating(a.id).averageRating || 0));
     } else if (sort === "discount") {
       list = [...list].sort(
         (a, b) => parseDiscountPercent(b.discount) - parseDiscountPercent(a.discount)
@@ -1132,14 +1118,17 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
             <div ref={tabsWrapRef} className="zw-cat-tabs-scroll">
               {CATALOGUE_TABS.map((cat) => {
                 const isActive = !activeFilter.isInvalidCategory && activeCategory === cat.id;
+                const isNewArrivals = cat.id === NEW_ARRIVALS_ID;
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     data-active={isActive}
+                    aria-pressed={isActive}
                     onClick={() => handleCategoryChange(cat.id)}
-                    className={`zw-pill-btn ${isActive ? "active" : ""}`}
+                    className={`zw-pill-btn ${isNewArrivals ? "zw-arrivals-tab" : ""} ${isActive ? "active" : ""}`}
                   >
+                    {isNewArrivals && <Sparkles size={15} strokeWidth={1.8} aria-hidden="true" />}
                     <span>{cat.label}</span>
                     <span className="zw-pill-count">
                       {categoryCounts[cat.id] || 0}

@@ -109,6 +109,7 @@ export { default as st020HorseClipperKitImg } from "../assets/products/107-st020
 export { default as blueCrochetHorseFlyVeilImg } from "../assets/products/108-blue-crochet-fly-veil-ear-bonnet-sehra.webp";
 
 // Category artwork
+export { default as petSuppliesImg } from "../assets/categories/pet-supplies.webp";
 export { default as saddlesKathisImg } from "../assets/categories/saddles-kathis.webp";
 export { default as harnessesImg } from "../assets/categories/harnesses.webp";
 export { default as bridlesBitsImg } from "../assets/categories/bridles-bits.webp";

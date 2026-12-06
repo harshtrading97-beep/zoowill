@@ -24,32 +24,9 @@ import { keepDialogFocus } from "../../utils/dialogFocus";
 import { getProductPath } from "../../utils/productRoutes";
 import ProductCard from "./ProductCard";
 import ProductImage from "./ProductImage";
-
-const COLOR_MAP = {
-  Black: "#1A1715",
-  Brown: "#7B4D2A",
-  Tan: "#C4956A",
-  White: "#F5F5F0",
-  Blue: "#3B6998",
-  Red: "#B93226",
-  Beige: "#D8C3A5",
-  Silver: "#A4A4AB",
-  Gold: "#C8A84B",
-  Bronze: "#8B6914",
-  Green: "#3D7A4F",
-  Natural: "#D2BA9F",
-  Multi: "#E7AEAF",
-  Orange: "#D45A15",
-  Yellow: "#D9A72E",
-  Turquoise: "#2A8C96",
-  Grey: "#7E7A76",
-  Purple: "#6E4B8A",
-  Pink: "#D47A92",
-};
+import ProductSpecifications from "./ProductSpecifications";
 
 export default function ProductModal({ product, contextCategory, onClose, onGoHome, onGoToCategory, onViewProduct }) {
-  const [selectedColor, setSelectedColor] = useState(product?.colors?.[0] || "");
-  const [selectedSize, setSelectedSize]   = useState(product?.sizes?.[0] || "");
   const [copied, setCopied]               = useState(false);
   const scrollContainerRef                = useRef(null);
   const shareTimer = useRef(null);
@@ -111,16 +88,13 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
 
   const waMsg = encodeURIComponent(
     `Hello ZoOwill Equestrian,\n\nI would like to enquire about *${product.name}*:\n` +
-      `• Price: ${formatPrice(product.priceINR, product.priceMax)}\n` +
-      `${selectedColor ? `• Colour: ${selectedColor}\n` : ""}` +
-      `${selectedSize ? `• Size: ${selectedSize}\n` : ""}` +
       `• SKU: ${product.sku}\n` +
       `${product.asin ? `• ASIN: ${product.asin}\n` : ""}` +
       `${product.amazonUrl ? `• Link: ${product.amazonUrl}\n` : ""}\n` +
-      `Please share availability, dispatch timeline, and wholesale details.`
+      `Please confirm availability, current pricing and delivery options for this listing.`
   );
 
-  const whatsappUrl = `https://wa.me/916394549702?text=${waMsg}`;
+  const whatsappUrl = `https://wa.me/${CATALOGUE_META.whatsappNumber}?text=${waMsg}`;
 
   return (
     <>
@@ -343,55 +317,6 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
             padding: 22px 24px;
             border-radius: 22px;
           }
-        }
-
-        .zw-pm-swatch-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 8px 14px;
-          border-radius: 100px;
-          background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.6);
-          color: #1A1715;
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 12px;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.22s ease;
-        }
-        .zw-pm-swatch-btn:hover {
-          border-color: #1A1715;
-        }
-        .zw-pm-swatch-btn.is-selected {
-          background: #1A1715;
-          border-color: #1A1715;
-          color: #FAF8F5;
-          box-shadow: 0 6px 16px -4px rgba(26, 23, 21, 0.3);
-        }
-
-        .zw-pm-size-btn {
-          min-width: 48px;
-          padding: 8px 16px;
-          border-radius: 100px;
-          background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.6);
-          color: #1A1715;
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 12px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.22s ease;
-        }
-        .zw-pm-size-btn:hover {
-          border-color: #D44515;
-          color: #D44515;
-        }
-        .zw-pm-size-btn.is-selected {
-          background: #D44515;
-          border-color: #D44515;
-          color: #FFFFFF;
-          box-shadow: 0 6px 16px -4px rgba(212, 69, 21, 0.4);
         }
 
         .zw-pm-amazon-cta {
@@ -835,7 +760,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   marginBottom: 12,
                 }}
               >
-                Prices listed in Indian Rupees (INR). Final taxes and delivery details are confirmed on Amazon or via direct enquiry.
+                Catalogue prices are indicative. Check the current price and availability with your purchase channel.
               </p>
 
               <div
@@ -854,103 +779,10 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               >
                 <span>Retail &amp; bulk stable enquiries welcome</span>
                 <span style={{ fontWeight: 700, color: "#1A1715" }}>
-                  PAN-India Dispatch
+                  Availability on enquiry
                 </span>
               </div>
             </div>
-
-            {product.colors?.length > 0 && (
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 10,
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 12,
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: "#1A1715" }}>
-                    Colour:{" "}
-                    <span style={{ color: "#D44515", fontWeight: 700 }}>
-                      {selectedColor}
-                    </span>
-                  </span>
-                  <span style={{ fontSize: 11, color: "#8C827A" }}>
-                    {product.colors.length}{" "}
-                    {product.colors.length === 1 ? "Option" : "Options"}
-                  </span>
-                </div>
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {product.colors.map((colorName) => {
-                    const isSelected = selectedColor === colorName;
-                    return (
-                      <button
-                        key={colorName}
-                        type="button"
-                        onClick={() => setSelectedColor(colorName)}
-                        className={`zw-pm-swatch-btn ${isSelected ? "is-selected" : ""}`}
-                      >
-                        <span
-                          style={{
-                            width: 13,
-                            height: 13,
-                            borderRadius: "50%",
-                            backgroundColor: COLOR_MAP[colorName] || "#C8B6A6",
-                            border: "1px solid rgba(0,0,0,0.2)",
-                            flexShrink: 0,
-                          }}
-                        />
-                        <span>{colorName}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {product.sizes?.length > 0 && (
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 10,
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 12,
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: "#1A1715" }}>
-                    Size / Fit:{" "}
-                    <span style={{ color: "#D44515", fontWeight: 700 }}>
-                      {selectedSize}
-                    </span>
-                  </span>
-                  <span style={{ fontSize: 11, color: "#8C827A" }}>
-                    Select Variant
-                  </span>
-                </div>
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                  {product.sizes.map((sz) => {
-                    const isSelected = selectedSize === sz;
-                    return (
-                      <button
-                        key={sz}
-                        type="button"
-                        onClick={() => setSelectedSize(sz)}
-                        className={`zw-pm-size-btn ${isSelected ? "is-selected" : ""}`}
-                      >
-                        {sz}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
 
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               <a
@@ -969,7 +801,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   }}
                 >
                   <ShoppingBag size={16} strokeWidth={2} />
-                  <span>Buy Now on Amazon</span>
+                  <span>Check price & availability on Amazon</span>
                 </span>
                 <span className="zw-pm-amazon-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.2} />
@@ -996,7 +828,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     strokeWidth={2}
                     style={{ color: "#D44515" }}
                   />
-                  <span>Enquire about this Product</span>
+                  <span>Ask about this product on WhatsApp</span>
                 </span>
                 <span className="zw-pm-wa-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.1} />
@@ -1013,7 +845,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   padding: "2px 6px 0",
                 }}
               >
-                Need bulk pricing or custom sizing? Send an enquiry with your selected size and colour.
+                Confirm current prices, delivery and returns with Amazon or ZoOwill, depending on where you order.
               </p>
             </div>
 
@@ -1041,6 +873,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 <span>Key features &amp; specifications</span>
               </h2>
 
+              <ProductSpecifications product={product} />
               <ul
                 style={{
                   listStyle: "none",
@@ -1109,6 +942,13 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 )}
               </ul>
             </section>
+
+            {product.fitNote && (
+              <section className="zw-pm-info-card" aria-labelledby="product-fit">
+                <h2 id="product-fit" className="zw-product-section-heading">Fit and measurements</h2>
+                <p className="zw-product-overview">{product.fitNote}</p>
+              </section>
+            )}
 
             {product.sizeGuide && (
               <section aria-label="Size guide">
@@ -1296,7 +1136,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Enquire on WhatsApp"
+              aria-label="Ask about this product on WhatsApp"
               style={{
                 width: 42,
                 height: 42,
@@ -1337,7 +1177,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               }}
             >
               <ShoppingBag size={14} strokeWidth={2} />
-              <span>Buy on Amazon</span>
+              <span>Check Amazon</span>
             </a>
           </div>
         </div>

@@ -11,6 +11,7 @@ export default function CategoryLink({
     <a
       href={href}
       onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         onSelect?.();
       }}

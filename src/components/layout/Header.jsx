@@ -119,8 +119,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           align-items: center;
           justify-content: center;
           gap: 9px;
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           padding: 0;
           border-radius: 50%;
           background: #FFFFFF;
@@ -299,8 +299,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
 
         /* Mobile Direct WhatsApp Enquire Icon Button */
         .zw-mobile-enquire-btn {
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           border-radius: 50%;
           background: #1A1715;
           border: 1px solid rgba(231, 174, 175, 0.4);
@@ -323,8 +323,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
         }
 
         .zw-mobile-menu-btn {
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           border-radius: 50%;
           background: #FFFFFF;
           border: 1px solid rgba(231, 174, 175, 0.55);

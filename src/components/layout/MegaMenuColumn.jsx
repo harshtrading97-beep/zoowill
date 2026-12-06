@@ -1,6 +1,7 @@
 // Reusable Mega Menu Column rendering a subcategory heading + balanced list of CategoryLinks.
 import { ArrowRight } from "lucide-react";
 import { buildCatalogueHash } from "../../data/navigation";
+import { getProductPath } from "../../utils/productRoutes";
 import CategoryLink from "./CategoryLink";
 
 export default function MegaMenuColumn({
@@ -29,7 +30,7 @@ export default function MegaMenuColumn({
       <ul className={`zw-mega-list ${isSplit ? "is-two-col" : ""}`}>
         {column.items.map((item) => {
           const href = item.openProductId
-            ? `#product=${item.openProductId}`
+            ? getProductPath(item.openProductId)
             : buildCatalogueHash({ categoryId, subId: item.id });
 
           return (

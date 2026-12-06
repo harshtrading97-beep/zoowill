@@ -9,11 +9,10 @@ import { hero1Img as hero1, hero2Img as hero2, hero3Img as hero3, hero4Img as he
 const SLIDES = [
   {
     num: "01",
-    eyebrow: "Indian Saddlemaking & Equestrian Craft",
-    headline: ["Crafted with Purpose.", "Made for Every Ride."],
-    sub: "Indian saddlery, leather harnesses and stable essentials for everyday riding and horse care.",
-    cta1: { label: "Explore the Collection", href: "#featured", filterCategory: "all" },
-    cta2: { label: "Featured Products", href: "#bestsellers" },
+    headline: ["Saddlery, riding tack", "and stable essentials."],
+    sub: "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
+    cta1: { label: "Browse catalogue", href: "#featured", filterCategory: "all" },
+    cta2: { label: "Ask about bulk orders", href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20bulk%20order%20enquiry.", isWhatsApp: true },
     image: hero1,
   },
   {
@@ -29,7 +28,7 @@ const SLIDES = [
     num: "03",
     eyebrow: "Essentials for Every Stable",
     headline: ["Thoughtful Care.", "From Head to Hoof."],
-    sub: "Practical essentials for daily horse care, including waterproof turnout rugs, padded halters, grooming tools, and protective gear.",
+    sub: "Find turnout rugs, halters, grooming tools and protective gear for everyday horse care.",
     cta1: { label: "Explore Horse Care", href: buildCatalogueHash({ categoryId: "grooming" }), filterCategory: "grooming" },
     cta2: { label: "View Catalogue", href: "#featured", filterCategory: "all" },
     image: hero3,
@@ -58,6 +57,7 @@ export default function HeroSlider() {
   const [userPause, setUserPause] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [inView, setInView] = useState(true);
   const [previous, setPrevious] = useState(0);
+  const [heroReady, setHeroReady] = useState(false);
   const frameRef = useRef(null);
   const paused = pointerPause || focusPause || userPause || !inView;
   const [progKey, setProgKey] = useState(0);
@@ -563,11 +563,12 @@ export default function HeroSlider() {
                 transition: "opacity 1.1s cubic-bezier(0.76, 0, 0.24, 1)",
               }}
             >
-              {(i === current || i === previous || i === (current + 1) % SLIDES.length) && <img
+              {(i === current || i === previous || (heroReady && !userPause && i === (current + 1) % SLIDES.length)) && <img
                 src={s.image}
                 alt=""
                 decoding="async"
                 fetchPriority={i === current ? "high" : "low"}
+                onLoad={() => setHeroReady(true)}
                 onError={handleImageError}
                 style={{
                   width: "100%",
@@ -612,7 +613,7 @@ export default function HeroSlider() {
 
           {/* Center-Bottom Editorial Copy & Actions */}
           <div ref={contentRef} className="zw-hero-body">
-            <div className="hero-eyebrow" style={{ marginBottom: 6 }}>
+            {slide.eyebrow && <div className="hero-eyebrow" style={{ marginBottom: 6 }}>
               <span
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
@@ -625,7 +626,7 @@ export default function HeroSlider() {
               >
                 {slide.eyebrow}
               </span>
-            </div>
+            </div>}
 
             <h1
               style={{

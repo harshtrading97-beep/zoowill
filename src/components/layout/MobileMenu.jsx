@@ -7,17 +7,21 @@ import {
   WHATSAPP_ENQUIRY_URL,
   buildCatalogueHash,
   getCategoryProductCount,
+  getVisibleNavigationColumns,
   navigateToCatalogueFilter,
   openProductHash,
+  parseCatalogueHash,
 } from "../../data/navigation";
 import { acquireScrollLock, releaseScrollLock } from "../../utils/smoothScroll";
 import { keepDialogFocus } from "../../utils/dialogFocus";
+import { getProductPath } from "../../utils/productRoutes";
 import CategoryLink from "./CategoryLink";
 import "./Navigation.css";
 
 export default function MobileMenu({ isOpen, onClose }) {
   const [expandedId, setExpandedId] = useState(null);
   const closeRef = useRef(null);
+  const activeCategory = parseCatalogueHash(window.location.hash)?.categoryId;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -155,7 +159,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
                     onClick={() => toggleAccordion(cat.id)}
-                    className={`zw-mob-acc-title-link ${isExpanded ? "is-expanded" : ""}`}
+                    className={`zw-mob-acc-title-link ${isExpanded ? "is-expanded" : ""} ${activeCategory === cat.id ? "is-current" : ""}`}
                     style={{
                       background: "none",
                       border: "none",
@@ -201,12 +205,13 @@ export default function MobileMenu({ isOpen, onClose }) {
                         });
                       }}
                       className="zw-mob-all-pill"
+                      aria-current={activeCategory === cat.id ? "location" : undefined}
                     >
                       <span>View All {cat.label} ({catCount})</span>
                       <ArrowRight size={13} strokeWidth={2} />
                     </a>
 
-                    {cat.columns.map((col) => {
+                    {getVisibleNavigationColumns(cat).map((col) => {
                           return (
                             <div key={col.id}>
                               <a
@@ -239,7 +244,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                               >
                                 {col.items.map((item) => {
                                   const itemHref = item.openProductId
-                                    ? `#product=${item.openProductId}`
+                                    ? getProductPath(item.openProductId)
                                     : buildCatalogueHash({ categoryId: cat.id, subId: item.id });
 
                                   return (

@@ -23,6 +23,7 @@ import {
   horseProtectionRugsImg,
   groomingStableImg,
   riderApparelImg,
+  petSuppliesImg,
   redHorseBellBootsShowcaseImg as redHorseBellBootsImg,
   redHorseHayNetShowcaseImg as redHorseHayNetImg,
 } from "./productImages";
@@ -65,8 +66,8 @@ const RIDER_GROUPS = [
   {
     id: "body-protectors-safety-vests",
     heading: "Body Protectors & Safety Vests",
-    shortDesc: "Padded riding vests in Pony/X-Small, Small and Large.",
-    products: [[17, "Pony / X-Small Vest"], [76, "Small Side-Laced Vest"], [46, "Large Padded Vest"]],
+    shortDesc: "Padded riding vests in XS, Small and Large.",
+    products: [[17, "XS Padded Vest"], [76, "Small Side-Laced Vest"], [46, "Large Padded Vest"]],
   },
   {
     id: "riding-helmets",
@@ -102,7 +103,7 @@ const RAW_NAV_CATEGORIES = [
       {
         id: "english-polo-saddles",
         heading: "English & Polo Saddles",
-        shortDesc: "Dressage, all-purpose jumping, heavy-duty polo saddles, and cushioned bareback sets.",
+        shortDesc: "Dressage, all-purpose jumping and polo saddles.",
         items: [
           {
             id: "leather-dressage-18",
@@ -122,6 +123,13 @@ const RAW_NAV_CATEGORIES = [
             openProductId: 75,
             shortDesc: "Heavy-duty brown leather polo saddle with an ergonomic deep seat.",
           },
+        ],
+      },
+      {
+        id: "bareback-saddles-pads",
+        heading: "Bareback Pads & Sets",
+        shortDesc: "Cushioned bareback pads and sets with attachment straps. Check pad dimensions and included tack.",
+        items: [
           {
             id: "bareback-pad-saddle-set",
             label: "Bareback Pad Saddle Set",
@@ -137,7 +145,7 @@ const RAW_NAV_CATEGORIES = [
         items: [
           {
             id: "printed-brass-fitting-kathi",
-            label: "Printed Brass Fitting Kathi",
+            label: "Brass-Fitted Kathi",
             openProductId: 79,
             shortDesc: "Handcrafted brown leather Kashmiri Kathis accented with solid brass fittings.",
           },
@@ -155,7 +163,7 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "fleece-lined-panels",
-            label: "Fleece Lined Panels",
+            label: "Lined & Flocked Panels",
             shortDesc: "Saddles and traditional Kashmiri Kathis built with fleece-lined or wool-flocked panels.",
           },
         ],
@@ -190,12 +198,12 @@ const RAW_NAV_CATEGORIES = [
     id: "bridles",
     num: "03",
     label: "Bridles & Bits",
-    shortDesc: "Leather and Biothane bridles, breastplates, collars & stainless steel bits.",
+    shortDesc: "Browse bridles, reins and bits. Check head measurements for bridles and mouthpiece width for bits.",
     columns: [
       {
         id: "bridles-martingales",
-        heading: "Bridles & Martingales",
-        shortDesc: "Leather and Biothane horse bridles, chest collars (Seeneband), and breastplates with reins.",
+        heading: "Bridles & Breastplates",
+        shortDesc: "Leather and coated-webbing bridles, chest collars (Seeneband), and breastplates with reins.",
         items: [
           {
             id: "leather-bridle-crystal",
@@ -205,9 +213,9 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "biothane-synthetic-bridle",
-            label: "Biothane Synthetic Bridle",
+            label: "Coated-Webbing Bridle",
             openProductId: 88,
-            shortDesc: "All-weather black Biothane synthetic bridle complete with reins.",
+            shortDesc: "Black coated-webbing bridle supplied with reins.",
           },
           {
             id: "leather-breastplate-reins",
@@ -236,9 +244,9 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "chifney-snaffle-bit",
-            label: "Chifney Snaffle Bit",
+            label: "Chifney Bit",
             openProductId: 33,
-            shortDesc: "Stainless steel Chifney anti-rearing snaffle bit with 127 mm mouthpiece.",
+            shortDesc: "Stainless steel Chifney bit with a listed 127 mm mouthpiece.",
           },
           {
             id: "springkandare-curb-chain",
@@ -263,11 +271,11 @@ const RAW_NAV_CATEGORIES = [
       {
         id: "reins-accessories",
         heading: "Reins & Accessories",
-        shortDesc: "Bridles supplied with reins, breastplates, D-ring/chain bits, and browband accessories.",
+        shortDesc: "Bridles and breastplates supplied with reins, plus padded chest collars.",
         items: [
           {
             id: "reins",
-            label: "Reins",
+            label: "Tack with Reins",
             shortDesc: "Bridles, breastplates, and driving sets supplied with matched riding or driving reins.",
           },
           {
@@ -303,7 +311,7 @@ const RAW_NAV_CATEGORIES = [
     columns: [
       {
         id: "nylon-padded-halters",
-        heading: "Nylon Padded Halters",
+        heading: "Nylon Halters",
         shortDesc: "Foal, glitter-trim, Aztec 3-ply, and adjustable metal-buckle nylon halters.",
         items: [
           {
@@ -326,15 +334,15 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "fleece-padded-halter",
-            label: "Fleece Padded Halter",
-            shortDesc: "Adjustable heavy-duty and triple-ply nylon halters with metal buckle hardware.",
+            label: "Adjustable Nylon Halters",
+            shortDesc: "Adjustable heavy-duty and triple-ply nylon halters with metal buckles.",
           },
         ],
       },
       {
         id: "rope-chain-leads",
         heading: "Rope & Chain Leads",
-        shortDesc: "8 m and 10 m handwoven cotton-nylon lunge ropes plus 1.5 m padded-handle leashes.",
+        shortDesc: "Horse lead ropes and lunge lines with metal snap hooks.",
         items: [
           {
             id: "10-meter-flat-lead-rope",
@@ -371,12 +379,12 @@ const RAW_NAV_CATEGORIES = [
     id: "stirrups",
     num: "05",
     label: "Stirrups & Girths",
-    shortDesc: "Aligarh iron rakabs, aluminium safety stirrups, girths, spurs & quilted saddle pads.",
+    shortDesc: "Aligarh iron rakabs, aluminium stirrups, girths, spurs & quilted saddle pads.",
     columns: [
       {
         id: "iron-rakabs-stirrups",
-        heading: "Iron Rakabs & Stirrups",
-        shortDesc: "Aligarh iron rakabs, aluminium and polymer safety stirrups, and 145 cm stirrup leathers.",
+        heading: "Stirrups & Stirrup Straps",
+        shortDesc: "Aligarh iron rakabs, aluminium and polymer stirrups, and 145 cm stirrup leathers.",
         items: [
           {
             id: "aligarh-iron-rakkab",
@@ -386,7 +394,7 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "aluminium-safety-stirrups",
-            label: "Aluminium Safety Stirrups",
+            label: "Aluminium Stirrups",
             openProductId: 54,
             shortDesc: "Lightweight aluminium and polymer stirrup sets built for everyday stability.",
           },
@@ -398,7 +406,7 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "nylon-stirrup-belts",
-            label: "Nylon Stirrup Belts",
+            label: "Nylon Stirrup Straps",
             shortDesc: "Nylon webbing stirrup straps and polymer stirrup-and-strap pairs.",
           },
         ],
@@ -488,7 +496,7 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "fly-masks",
-            label: "Fly Masks",
+            label: "Fly Masks & Veils",
             shortDesc: "Crochet ear bonnets, fringe fly veils (Sehra), and blinker hood masks.",
           },
           {
@@ -549,6 +557,16 @@ const RAW_NAV_CATEGORIES = [
         splitItemsColumns: 2,
         items: [
           {
+            id: "rider-protection",
+            label: "Rider Protection",
+            shortDesc: "Riding helmets and padded vests. Confirm the fit range and certification with the seller.",
+          },
+          {
+            id: "hoof-leg-protection",
+            label: "Horse Hoof & Leg Protection",
+            shortDesc: "Hoof boots and overreach bell boots. Compare each boot’s opening, height and fastening.",
+          },
+          {
             id: "gloves",
             label: "Gloves",
             requiresConfirmation: true,
@@ -575,6 +593,7 @@ const RAW_NAV_CATEGORIES = [
           {
             id: "other-protective-gear",
             label: "Other Protective Gear",
+            hideFromNavigation: true,
             shortDesc: "Padded rider body protector vests (XS–Large), adjustable hoof boots, and bell boots.",
           },
         ],
@@ -618,8 +637,8 @@ const RAW_NAV_CATEGORIES = [
       },
       {
         id: "feeding-watering",
-        heading: "Feeding & Watering",
-        shortDesc: "Slow-feed mesh and nylon hay net bags plus upcoming stable watering equipment.",
+        heading: "Feeding Equipment",
+        shortDesc: "Slow-feed mesh and nylon hay nets. Check mesh opening and capacity for your feeding setup.",
         items: [
           {
             id: "feeding-equipment",
@@ -636,12 +655,12 @@ const RAW_NAV_CATEGORIES = [
       },
       {
         id: "pest-control",
-        heading: "Pest Control",
+        heading: "Fly Protection",
         shortDesc: "Breathable crochet ear bonnets (Sehra) and browband fly fringe veils.",
         items: [
           {
             id: "fly-mosquito-control",
-            label: "Fly & Mosquito Control",
+            label: "Fly Masks & Veils",
             shortDesc: "Crochet ear bonnets and fringe fly veils protecting ears and eyes from flies.",
           },
         ],
@@ -697,8 +716,8 @@ const RAW_NAV_CATEGORIES = [
           },
           {
             id: "brushes-dematting-tools",
-            label: "Brushes & Dematting Tools",
-            shortDesc: "Wooden coat brushes, self-cleaning slickers, and long-handled dusting brushes.",
+            label: "Grooming Brushes",
+            shortDesc: "Wooden coat brushes and long-handled dusting brushes.",
           },
           {
             id: "clippers",
@@ -768,6 +787,17 @@ const RAW_NAV_CATEGORIES = [
       img: riderApparelImg,
     },
   },
+  {
+    id: "pets",
+    num: "11",
+    label: "Pet Supplies",
+    shortDesc: "Dog collars, walking leads and pet grooming tools. Compare collar fit and lead length before ordering.",
+    columns: [
+      { id: "dog-collars-leads", heading: "Dog Collars & Leads", shortDesc: "Braided walking leads and matching collar sets." },
+      { id: "pet-grooming", heading: "Pet Grooming", shortDesc: "Grooming tools for dogs and cats." },
+    ],
+    featured: { title: "Pet Supplies", sub: "Dog Walking & Grooming", img: petSuppliesImg },
+  },
 ];
 
 // Enrich NAV_CATEGORIES so every menu item automatically derives its `productIds` from products.js
@@ -787,6 +817,13 @@ export const NAV_CATEGORIES = RAW_NAV_CATEGORIES.map((cat) => ({
     }),
   })),
 }));
+
+export function getVisibleNavigationColumns(category) {
+  return category.columns.filter((column) => column.productIds.length).map((column) => ({
+    ...column,
+    items: column.items.filter((item) => item.productIds.length && !item.hideFromNavigation),
+  }));
+}
 
 // Canonical sub-filters used by Footer links & shareable URL hashes, all derived from products.js
 export const EXTRA_SUBFILTERS = {
@@ -821,7 +858,7 @@ export const EXTRA_SUBFILTERS = {
   "footer-turnout-rugs": {
     categoryId: "horsewear",
     itemLabel: "Turnout Rugs & Jhool",
-    shortDesc: 'Waterproof 75-inch horse turnout sheets and winter blankets (Jhool).',
+    shortDesc: '75-inch horse turnout sheets and winter blankets (Jhool).',
     matchProduct: (p) =>
       productBelongsToCategory(p, "horsewear") &&
       productBelongsToSubcategory(p, "blankets-sheets"),
@@ -862,7 +899,7 @@ export const EXTRA_SUBFILTERS = {
   "footer-bridles-browbands": {
     categoryId: "bridles",
     itemLabel: "Bridles & Browbands",
-    shortDesc: "Crystal browband leather bridles, Biothane bridles, and browband fly veils.",
+    shortDesc: "Crystal-browband leather bridles and coated-webbing bridles.",
     matchProduct: (p) =>
       productBelongsToCategory(p, "bridles") &&
       (productBelongsToSubcategory(p, "leather-bridle-crystal") ||
@@ -871,8 +908,21 @@ export const EXTRA_SUBFILTERS = {
   },
 };
 
+export const NEW_ARRIVALS_ID = "new-arrivals";
+const NEW_ARRIVALS_CATEGORY = {
+  id: NEW_ARRIVALS_ID,
+  label: "New Arrivals",
+  shortDesc: "Browse the latest 12 additions to the ZoOwill catalogue.",
+  columns: [],
+};
+
+function getNewArrivals(productsList) {
+  return [...productsList].sort((a, b) => b.id - a.id).slice(0, 12);
+}
+
 export const CATALOGUE_TABS = [
   { id: "all", label: "All Products" },
+  NEW_ARRIVALS_CATEGORY,
   ...NAV_CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
 ];
 
@@ -887,11 +937,12 @@ export function normalizeCategoryId(rawId) {
 export function isValidCategoryId(rawId) {
   if (!rawId || rawId === "all") return true;
   const id = normalizeCategoryId(rawId);
-  return NAV_CATEGORIES.some((c) => c.id === id);
+  return id === NEW_ARRIVALS_ID || NAV_CATEGORIES.some((c) => c.id === id);
 }
 
 export function getNavCategoryById(rawId) {
   const id = normalizeCategoryId(rawId);
+  if (id === NEW_ARRIVALS_ID) return NEW_ARRIVALS_CATEGORY;
   return NAV_CATEGORIES.find((c) => c.id === id) || null;
 }
 
@@ -904,6 +955,7 @@ export function getCategoryLabel(rawId) {
 export function getCategoryProductCount(productsList, rawId) {
   const id = normalizeCategoryId(rawId);
   if (id === "all") return productsList.length;
+  if (id === NEW_ARRIVALS_ID) return getNewArrivals(productsList).length;
   return productsList.filter((p) => productBelongsToCategory(p, id)).length;
 }
 
@@ -993,7 +1045,7 @@ export function getCategorySubcategoryChips(categoryId, productsList = products)
     const col = cat.columns[0];
     const hasGenericItems = col.items.some((it) => !it.openProductId);
     if (hasGenericItems) {
-      return col.items.map((item) => ({
+      return col.items.filter((item) => !item.hideFromNavigation).map((item) => ({
         id: item.id,
         label: item.label,
         columnId: col.id,
@@ -1003,7 +1055,7 @@ export function getCategorySubcategoryChips(categoryId, productsList = products)
         count: productsList.filter(
           (p) => productBelongsToCategory(p, cat.id) && productBelongsToSubcategory(p, item.id)
         ).length,
-      }));
+      })).filter(({ count }) => count > 0);
     }
   }
 
@@ -1017,7 +1069,7 @@ export function getCategorySubcategoryChips(categoryId, productsList = products)
     count: productsList.filter(
       (p) => productBelongsToCategory(p, cat.id) && col.productIds.includes(p.id)
     ).length,
-  }));
+  })).filter(({ count }) => count > 0);
 }
 
 /**
@@ -1039,7 +1091,7 @@ export function getSecondarySubcategoryPills(categoryId, activeSubId, productsLi
   const col = cat.columns.find((c) => c.id === colId);
   if (!col) return [];
 
-  const genericItems = col.items.filter((it) => !it.openProductId || it.id === activeSubId);
+  const genericItems = col.items.filter((it) => !it.hideFromNavigation && (!it.openProductId || it.id === activeSubId));
   if (genericItems.length === 0) return [];
 
   return genericItems.map((item) => ({
@@ -1052,7 +1104,7 @@ export function getSecondarySubcategoryPills(categoryId, activeSubId, productsLi
     count: productsList.filter(
       (p) => productBelongsToCategory(p, cat.id) && productBelongsToSubcategory(p, item.id)
     ).length,
-  }));
+  })).filter(({ count }) => count > 0);
 }
 
 /**
@@ -1250,6 +1302,9 @@ export function filterProductsByNavSelection(productsList, activeFilter) {
   }
   if (activeFilter.categoryId === "all" && !activeFilter.subId) {
     return productsList;
+  }
+  if (activeFilter.categoryId === NEW_ARRIVALS_ID && !activeFilter.subId) {
+    return getNewArrivals(productsList);
   }
 
   if (activeFilter.subId) {

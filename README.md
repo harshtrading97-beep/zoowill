@@ -38,7 +38,7 @@ Keep the photo inventory table and approval sheets under `preview/studio-images/
 
 ## Naya product kaise add karein
 
-1. Choose a new product ID. Save the product photo as `src/assets/products/<id>-<short-name>.webp`, using small letters and hyphens.
+1. Use the next product ID. New Arrivals shows the 12 highest product IDs, newest first. Save the product photo as `src/assets/products/<id>-<short-name>.webp`, using small letters and hyphens.
 2. Export the photo in `src/data/productImages.js`. For a product with ID `109`, the entry might look like this:
 
    ```js

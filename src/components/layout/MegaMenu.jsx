@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../../data/products";
 import {
   buildCatalogueHash,
+  getVisibleNavigationColumns,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../../data/navigation";
@@ -11,8 +12,9 @@ import MegaMenuColumn from "./MegaMenuColumn";
 export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
   if (!item) return null;
 
-  const colCount = item.columns?.length || 0;
-  const hasSplitCol = item.columns?.some((c) => c.splitItemsColumns === 2);
+  const columns = getVisibleNavigationColumns(item);
+  const colCount = columns.length;
+  const hasSplitCol = columns.some((c) => c.splitItemsColumns === 2);
   const isCompactWidth = colCount === 1;
 
   const gridClass = `zw-mega-grid zw-mega-grid--cols-${colCount} ${hasSplitCol ? "is-split" : ""}`;
@@ -72,7 +74,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
     >
       <div className="zw-mega-container">
         <div className={gridClass}>
-          {item.columns.map((col) => (
+          {columns.map((col) => (
             <MegaMenuColumn
               key={col.id}
               categoryId={item.id}
