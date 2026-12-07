@@ -40,7 +40,8 @@ export default function ProductCard({ product, onView }) {
           )}
         </div>
         <span className="zw-card-details">
-          Details <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+          <span className="zw-card-details-label">Details</span>
+          <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
         </span>
       </div>
     </a>
