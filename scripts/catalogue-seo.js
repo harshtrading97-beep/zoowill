@@ -35,10 +35,11 @@ function validateProducts(products) {
     }
   }
   for (const product of products) {
+    const hasAmazonLink = product.amazonUrl === `https://www.amazon.in/dp/${product.asin}` ||
+      /^https:\/\/link\.amazon\/[A-Za-z0-9]+$/.test(product.amazonUrl);
     if (!Number.isSafeInteger(product.id) || product.id < 1 || !product.name?.trim() ||
       !product.sku?.trim() || !product.imageAlt?.trim() ||
-      !/^[A-Z0-9]{10}$/.test(product.asin) ||
-      product.amazonUrl !== `https://www.amazon.in/dp/${product.asin}`) {
+      !/^[A-Z0-9]{10}$/.test(product.asin) || !hasAmazonLink) {
       throw new Error(`Incomplete or mismatched listing data for product ${product.id}`);
     }
   }

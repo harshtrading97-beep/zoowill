@@ -205,7 +205,7 @@ export const products = [
     manufacturer: "HARSH INTERNATIONAL",
     countryOfOrigin: "India",
     asin: "B0GVP8VVN2",
-    amazonUrl: "https://www.amazon.in/dp/B0GVP8VVN2",
+    amazonUrl: "https://link.amazon/B0b9KulQp",
   },
   {
     id: 2,
@@ -231,7 +231,7 @@ export const products = [
     manufacturer: "HARSH INTERNATIONAL",
     countryOfOrigin: "India",
     asin: "B0H8ZNZPBQ",
-    amazonUrl: "https://www.amazon.in/dp/B0H8ZNZPBQ",
+    amazonUrl: "https://link.amazon/B0371r5A0",
   },
   {
     id: 3,
@@ -275,7 +275,7 @@ export const products = [
     highlights: ["Iron curry rings", "Fixed shaped handle", "For dried mud and shedding"],
     sku: "ZW-GS-004",
     asin: "B0GPP1F5M4",
-    amazonUrl: "https://www.amazon.in/dp/B0GPP1F5M4",
+    amazonUrl: "https://link.amazon/B0bE2HBsd",
   },
   {
     id: 5,
@@ -299,7 +299,7 @@ export const products = [
     highlights: ["Red triple-ply nylon webbing", "Multi-hole metal buckles", "Throat snap"],
     sku: "ZW-HL-005",
     asin: "B0HM1PCBZL",
-    amazonUrl: "https://www.amazon.in/dp/B0HM1PCBZL",
+    amazonUrl: "https://link.amazon/B07WHK74q",
   },
   {
     id: 6,
@@ -322,7 +322,7 @@ export const products = [
     highlights: ["Polished hardwood back", "Dense red bristles and woven strap", "23 × 11 cm"],
     sku: "ZW-GS-006",
     asin: "B0GJQVX8Y1",
-    amazonUrl: "https://www.amazon.in/dp/B0GJQVX8Y1",
+    amazonUrl: "https://link.amazon/B07JwuFQx",
   },
   {
     id: 7,
@@ -341,7 +341,7 @@ export const products = [
     highlights: ["Textured contoured grip", "Sealed bristle block", "For wet or dry grooming"],
     sku: "ZW-GS-007",
     asin: "B0H8TZN3RD",
-    amazonUrl: "https://www.amazon.in/dp/B0H8TZN3RD",
+    amazonUrl: "https://link.amazon/B0bs4UzCN",
   },
   {
     id: 8,
@@ -365,7 +365,7 @@ export const products = [
     highlights: ["Braided nylon mesh", "Reinforced top ring", "60 × 68 cm"],
     sku: "ZW-GS-008",
     asin: "B0GYFJ594G",
-    amazonUrl: "https://www.amazon.in/dp/B0GYFJ594G",
+    amazonUrl: "https://link.amazon/B07fhGLHG",
   },
   {
     id: 9,
