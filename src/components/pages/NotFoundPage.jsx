@@ -1,8 +1,10 @@
-// Branded 404 Page in ZoOwill's aesthetic for unknown URL paths
+// Branded 404 Page in Zoowill's aesthetic for unknown URL paths
+import { useLanguage } from "../../locales/useLanguage";
 import { ArrowLeft, Compass, MessageCircle } from "lucide-react";
 import { WHATSAPP_ENQUIRY_URL } from "../../data/navigation";
 
 export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
+  const { t } = useLanguage();
   return (
     <section
       style={{
@@ -36,9 +38,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             color: "#D44515",
             marginBottom: 8,
           }}
-        >
-          404 · Route Not Found
-        </span>
+        >{t("notFoundPage.404RouteNotFound")}</span>
 
         <h1
           style={{
@@ -49,9 +49,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             lineHeight: 1.12,
             marginBottom: 14,
           }}
-        >
-          Page Not Found
-        </h1>
+        >{t("notFoundPage.pageNotFound")}</h1>
 
         <p
           style={{
@@ -61,9 +59,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             lineHeight: 1.65,
             marginBottom: 28,
           }}
-        >
-          The page you are looking for does not exist or may have moved. Return to the ZoOwill home page or browse our handcrafted equestrian catalogue.
-        </p>
+        >{t("notFoundPage.thePageYouAreLooking")}</p>
 
         <div
           style={{
@@ -80,7 +76,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             className="btn btn-terra"
           >
             <Compass size={15} strokeWidth={1.9} />
-            <span>Back to Catalogue</span>
+            <span>{t("notFoundPage.backToCatalogue")}</span>
           </button>
 
           <button
@@ -89,7 +85,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             className="btn btn-outline"
           >
             <ArrowLeft size={14} strokeWidth={1.9} />
-            <span>Back to Home</span>
+            <span>{t("notFoundPage.backToHome")}</span>
           </button>
         </div>
 
@@ -110,7 +106,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             }}
           >
             <MessageCircle size={13} strokeWidth={2} />
-            <span>Need help finding equipment? Enquire on WhatsApp</span>
+            <span>{t("notFoundPage.needHelpFindingEquipmentEnquire")}</span>
           </a>
         </div>
       </div>

@@ -1,9 +1,12 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { ProductRating } from "../reviews/ProductReviews";
 import { searchCatalogue } from "../../data/catalogueSearch";
 import ProductImage from "./ProductImage";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
-import { formatPrice } from "../../data/products";
+import CurrencySelector from "../layout/CurrencySelector";
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
 import {
   NAV_CATEGORIES,
   getCategoryLabel,
@@ -27,6 +30,8 @@ function jumpToCategory(catId, closeSearch) {
 }
 
 export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
+  const { t, dictionary, nav, productText, priceText } = useLanguage();
+  const { currency } = useCurrency();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
@@ -69,12 +74,12 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
 
   const { results, totalMatches } = useMemo(() => {
     if (query.trim().length < 2) return { results: [], totalMatches: 0 };
-    const matches = searchCatalogue(query);
+    const matches = searchCatalogue(query, undefined, dictionary);
     return {
       results: matches.slice(0, 8),
       totalMatches: matches.length,
     };
-  }, [query]);
+  }, [query, dictionary]);
 
   const openResultProduct = (product) => {
     handleClose();
@@ -292,7 +297,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search ZoOwill Catalogue"
+        aria-label={t("searchOverlay.searchZoowillCatalogue")}
         onKeyDown={keepDialogFocus}
         data-lenis-prevent="true"
         onClick={handleClose}
@@ -307,7 +312,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
             <button
               type="button"
               onClick={handleClose}
-              aria-label="Close search"
+              aria-label={t("searchOverlay.closeSearch")}
               className="zw-search-close-btn"
             >
               <X size={19} strokeWidth={1.8} />
@@ -323,9 +328,8 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 textTransform: "uppercase",
                 color: "rgba(255, 255, 255, 0.65)",
               }}
-            >
-              Press ESC to close
-            </span>
+            >{t("searchOverlay.pressEscToClose")}</span>
+            <CurrencySelector />
           </div>
 
           {/* Editorial Title */}
@@ -339,9 +343,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 color: "#F3B6A2",
                 marginBottom: 4,
               }}
-            >
-              ZoOwill Official Catalogue
-            </span>
+            >{t("searchOverlay.zoowillOfficialCatalogue")}</span>
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
@@ -351,9 +353,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 color: "#FFFFFF",
                 lineHeight: 1.15,
               }}
-            >
-              Find What You&apos;re Looking For
-            </h2>
+            >{t("searchOverlay.findWhatYouReLooking")}</h2>
           </div>
 
           {/* Search Input Bar */}
@@ -383,8 +383,8 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 setActiveIndex(0);
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder="Search saddles, bridles, horsewear, jhool, SKU..."
-              aria-label="Search ZoOwill products"
+              placeholder={t("searchOverlay.searchSaddlesBridlesHorsewearJhool")}
+              aria-label={t("searchOverlay.searchZoowillProducts")}
               style={{
                 flex: 1,
                 minWidth: 0,
@@ -404,7 +404,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                aria-label="Clear search"
+                aria-label={t("searchOverlay.clearSearch")}
                 style={{
                   width: 28,
                   height: 28,
@@ -436,9 +436,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 color: "rgba(255, 255, 255, 0.65)",
                 marginBottom: 10,
               }}
-            >
-              Browse by Collection
-            </p>
+            >{t("searchOverlay.browseByCollection")}</p>
             <div className="zw-search-pills">
               {NAV_CATEGORIES.map((cat) => (
                 <button
@@ -447,7 +445,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                   onClick={() => jumpToCategory(cat.id, handleClose)}
                   className="zw-search-pill-btn"
                 >
-                  {cat.label}
+                  {nav(cat.label)}
                 </button>
               ))}
             </div>
@@ -476,8 +474,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                     color: "#736B65",
                   }}
                 >
-                  Showing {results.length} of {totalMatches} matching product
-                  {totalMatches !== 1 ? "s" : ""}
+                  {t("searchOverlay.matchingProducts", { shown: results.length, total: totalMatches })}
                 </p>
 
                 {totalMatches > results.length && (
@@ -503,14 +500,14 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                       cursor: "pointer",
                     }}
                   >
-                    View All ({totalMatches}) →
+                    {t("searchOverlay.viewAll", { total: totalMatches })} →
                   </button>
                 )}
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                 {results.map((p, idx) => {
-                  const categoryLabel = getCategoryLabel(p.category);
+                  const categoryLabel = nav(getCategoryLabel(p.category));
                   const primarySub = getProductPrimarySubcategory(p);
                   const isHighlighted = idx === activeIndex;
                   return (
@@ -548,8 +545,8 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                         </div>
 
                         <div style={{ minWidth: 0, flex: 1 }}>
-                          <p className="zw-search-result-title">{p.name}</p>
-                          <p className="zw-product-caption">{p.caption}</p>
+                          <p className="zw-search-result-title">{productText(p, "name")}</p>
+                          <p className="zw-product-caption">{productText(p, "caption")}</p>
                           <ProductRating productId={p.id} />
                           <p
                             style={{
@@ -560,7 +557,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                               fontWeight: 600,
                             }}
                           >
-                            {formatPrice(p.priceINR, p.priceMax)}
+                            {priceText(productOffer(p, currency))}
                             <span
                               style={{
                                 marginLeft: 8,
@@ -570,7 +567,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                               }}
                             >
                               · {categoryLabel}
-                              {primarySub ? ` / ${primarySub.label}` : ""}
+                              {primarySub ? ` / ${nav(primarySub.label)}` : ""}
                             </span>
                           </p>
                         </div>
@@ -609,9 +606,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                   color: "#1A1715",
                   marginBottom: 6,
                 }}
-              >
-                No matching products found.
-              </p>
+              >{t("searchOverlay.noMatchingProductsFound")}</p>
               <p
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -621,9 +616,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                   maxWidth: 380,
                   margin: "0 auto 18px",
                 }}
-              >
-                Try another keyword or choose one of the collections above to browse the full catalogue.
-              </p>
+              >{t("searchOverlay.tryAnotherKeywordOrChoose")}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -647,8 +640,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                   cursor: "pointer",
                 }}
               >
-                <RotateCcw size={12} strokeWidth={2} /> Reset Search
-              </button>
+                <RotateCcw size={12} strokeWidth={2} />{t("searchOverlay.resetSearch")}</button>
             </div>
           )}
         </div>

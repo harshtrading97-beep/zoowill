@@ -1,5 +1,5 @@
 export const SITE_URL = "https://zoowill.com";
-const brand = "ZoOwill Equestrian";
+const brand = "Zoowill Equestrian";
 
 export function getMetadataTags({ title, description, path = "/", product, noindex = false }) {
   const url = new URL(path, SITE_URL).href;
@@ -32,7 +32,7 @@ export function getMetadataTags({ title, description, path = "/", product, noind
         name: product.name,
         description: product.description,
         sku: product.sku,
-        brand: { "@type": "Brand", name: "ZoOwill" },
+        brand: { "@type": "Brand", name: "Zoowill" },
         url,
         ...(hasPhoto ? { image } : {}),
       } : {

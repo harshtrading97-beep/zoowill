@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from "lucide-react";
@@ -9,39 +10,27 @@ import { hero1Img as hero1, hero2Img as hero2, hero3Img as hero3, hero4Img as he
 const SLIDES = [
   {
     num: "01",
-    headline: ["Saddlery, riding tack", "and stable essentials."],
-    sub: "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
-    cta1: { label: "Browse catalogue", href: "#featured", filterCategory: "all" },
-    cta2: { label: "Ask about bulk orders", href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20bulk%20order%20enquiry.", isWhatsApp: true },
+    cta1: { href: "#featured", filterCategory: "all" },
+    cta2: { href: "https://wa.me/916394549702?text=Hello%20Zoowill%2C%20I%20have%20a%20bulk%20order%20enquiry.", isWhatsApp: true },
     image: hero1,
   },
   {
     num: "02",
-    eyebrow: "For the Arena, the Track & Beyond",
-    headline: ["Ready for the", "Ride Ahead."],
-    sub: "Explore English saddles for dressage and jumping, plus polo tack and everyday rider equipment.",
-    cta1: { label: "Riding Equipment", href: buildCatalogueHash({ categoryId: "rider" }), filterCategory: "rider" },
-    cta2: { label: "Browse Saddlery", href: buildCatalogueHash({ categoryId: "saddles" }), filterCategory: "saddles" },
+    cta1: { href: buildCatalogueHash({ categoryId: "rider" }), filterCategory: "rider" },
+    cta2: { href: buildCatalogueHash({ categoryId: "saddles" }), filterCategory: "saddles" },
     image: hero2,
   },
   {
     num: "03",
-    eyebrow: "Essentials for Every Stable",
-    headline: ["Thoughtful Care.", "From Head to Hoof."],
-    sub: "Find turnout rugs, halters, grooming tools and protective gear for everyday horse care.",
-    cta1: { label: "Explore Horse Care", href: buildCatalogueHash({ categoryId: "grooming" }), filterCategory: "grooming" },
-    cta2: { label: "View Catalogue", href: "#featured", filterCategory: "all" },
+    cta1: { href: buildCatalogueHash({ categoryId: "grooming" }), filterCategory: "grooming" },
+    cta2: { href: "#featured", filterCategory: "all" },
     image: hero3,
   },
   {
     num: "04",
-    eyebrow: "Master Artisan Heritage",
-    headline: ["Uncompromising", "Leather Quality."],
-    sub: "Explore traditional Kashmiri Kathis alongside leather bridles, breastplates and driving harnesses.",
-    cta1: { label: "Full Catalogue", href: "#featured", filterCategory: "all" },
+    cta1: { href: "#featured", filterCategory: "all" },
     cta2: {
-      label: "Enquire on WhatsApp",
-      href: "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.",
+      href: "https://wa.me/916394549702?text=Hello%20Zoowill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.",
       isWhatsApp: true,
     },
     image: hero4,
@@ -51,6 +40,7 @@ const SLIDES = [
 const INTERVAL = 4200;
 
 export default function HeroSlider() {
+  const { t } = useLanguage();
   const [current, setCurrent] = useState(0);
   const [pointerPause, setPointerPause] = useState(false);
   const [focusPause, setFocusPause] = useState(false);
@@ -539,7 +529,7 @@ export default function HeroSlider() {
         }
       `}</style>
 
-      <section className="zw-hero-wrapper" aria-label="Featured Collections">
+      <section className="zw-hero-wrapper" aria-label={t("heroSlider.featuredCollections")}>
         <div
           className="zw-hero-frame"
           ref={frameRef}
@@ -598,14 +588,14 @@ export default function HeroSlider() {
                 color: "rgba(255, 255, 255, 0.72)",
               }}
             >
-              ZoOwill Equestrian
+              Zoowill Equestrian
             </span>
 
             <button
               type="button"
               className="zw-hero-pause"
               onClick={() => setUserPause((previousPause) => !previousPause)}
-              aria-label={userPause ? "Play slideshow" : "Pause slideshow"}
+              aria-label={userPause ? t("heroSlider.playSlideshow") : t("heroSlider.pauseSlideshow")}
             >
               {userPause ? <Play size={15} /> : <Pause size={15} />}
             </button>
@@ -613,7 +603,7 @@ export default function HeroSlider() {
 
           {/* Center-Bottom Editorial Copy & Actions */}
           <div ref={contentRef} className="zw-hero-body">
-            {slide.eyebrow && <div className="hero-eyebrow" style={{ marginBottom: 6 }}>
+            {slide.num !== "01" && <div className="hero-eyebrow" style={{ marginBottom: 6 }}>
               <span
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
@@ -624,7 +614,7 @@ export default function HeroSlider() {
                   letterSpacing: "0.02em",
                 }}
               >
-                {slide.eyebrow}
+                {t(`heroSlider.slide.eyebrow.${slide.num}`)}
               </span>
             </div>}
 
@@ -639,11 +629,7 @@ export default function HeroSlider() {
                 letterSpacing: "-0.01em",
               }}
             >
-              {slide.headline.map((line, i) => (
-                <span key={i} className="hero-line" style={{ display: "block" }}>
-                  {line}
-                </span>
-              ))}
+              <span className="hero-line" style={{ display: "block", whiteSpace: "pre-line" }}>{t(`heroSlider.slide.headline.${slide.num}`)}</span>
             </h1>
 
             <p
@@ -657,7 +643,7 @@ export default function HeroSlider() {
                 maxWidth: 510,
               }}
             >
-              {slide.sub}
+              {t(`heroSlider.slide.sub.${slide.num}`)}
             </p>
 
             {/* Bespoke Luxury Primary & Secondary CTAs */}
@@ -678,7 +664,7 @@ export default function HeroSlider() {
                 }}
                 className="zw-hero-primary-cta"
               >
-                <span className="zw-hero-btn-label">{slide.cta1.label}</span>
+                <span className="zw-hero-btn-label">{t(`heroSlider.slide.cta1.${slide.num}`)}</span>
                 <span className="zw-hero-primary-badge" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2.1} />
                 </span>
@@ -706,7 +692,7 @@ export default function HeroSlider() {
                   {slide.cta2.isWhatsApp && (
                     <MessageCircle size={14} strokeWidth={1.9} style={{ color: "#F3B6A2" }} />
                   )}
-                  <span>{slide.cta2.label}</span>
+                  <span>{t(`heroSlider.slide.cta2.${slide.num}`)}</span>
                 </span>
                 <span className="zw-hero-secondary-badge" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2} />
@@ -723,7 +709,7 @@ export default function HeroSlider() {
                   key={i}
                   type="button"
                   onClick={() => goTo(i)}
-                  aria-label={`Go to slide ${i + 1}`}
+                  aria-label={t("heroSlider.goToSlide", { number: i + 1 })}
                   aria-current={i === current ? "true" : undefined}
                   style={{
                     width: i === current ? 22 : 7,
@@ -743,7 +729,7 @@ export default function HeroSlider() {
               <button
                 type="button"
                 onClick={prev}
-                aria-label="Previous slide"
+                aria-label={t("heroSlider.previousSlide")}
                 className="zw-mobile-nav-btn"
               >
                 <ChevronLeft size={17} strokeWidth={1.8} />
@@ -751,7 +737,7 @@ export default function HeroSlider() {
               <button
                 type="button"
                 onClick={next}
-                aria-label="Next slide"
+                aria-label={t("heroSlider.nextSlide")}
                 className="zw-mobile-nav-btn"
               >
                 <ChevronRight size={17} strokeWidth={1.8} />
@@ -763,7 +749,7 @@ export default function HeroSlider() {
           <button
             type="button"
             onClick={prev}
-            aria-label="Previous slide"
+            aria-label={t("heroSlider.previousSlide")}
             className="zw-desktop-arrow"
             style={{ left: 22 }}
           >
@@ -772,7 +758,7 @@ export default function HeroSlider() {
           <button
             type="button"
             onClick={next}
-            aria-label="Next slide"
+            aria-label={t("heroSlider.nextSlide")}
             className="zw-desktop-arrow"
             style={{ right: 22 }}
           >
@@ -786,7 +772,7 @@ export default function HeroSlider() {
                 key={i}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={t("heroSlider.goToSlide", { number: i + 1 })}
                 aria-current={i === current ? "true" : undefined}
                 style={{
                   width: i === current ? 26 : 8,

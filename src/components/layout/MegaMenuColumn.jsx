@@ -1,4 +1,5 @@
 // Reusable Mega Menu Column rendering a subcategory heading + balanced list of CategoryLinks.
+import { useLanguage } from "../../locales/useLanguage";
 import { ArrowRight } from "lucide-react";
 import { buildCatalogueHash } from "../../data/navigation";
 import { getProductPath } from "../../utils/productRoutes";
@@ -10,6 +11,7 @@ export default function MegaMenuColumn({
   onHeadingSelect,
   onItemSelect,
 }) {
+  const { t, nav } = useLanguage();
   const isSplit = column.splitItemsColumns === 2;
 
   return (
@@ -21,9 +23,9 @@ export default function MegaMenuColumn({
           onHeadingSelect?.(categoryId, column);
         }}
         className="zw-mega-col-heading"
-        title={`Browse ${column.heading}`}
+        title={t("megaMenuColumn.browse", { category: nav(column.heading) })}
       >
-        <span>{column.heading}</span>
+        <span>{nav(column.heading)}</span>
         <ArrowRight size={13} strokeWidth={1.8} className="zw-mega-col-arrow" aria-hidden="true" />
       </a>
 
@@ -36,7 +38,7 @@ export default function MegaMenuColumn({
           return (
             <li key={item.id}>
               <CategoryLink
-                label={item.label}
+                label={nav(item.label)}
                 href={href}
                 variant="mega"
                 onSelect={() => onItemSelect?.(categoryId, column, item)}

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,50 +27,50 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FOOTER_COLS = [
   {
-    heading: "Saddlery",
+    id: "saddlery",
     cat: "saddles",
     links: [
-      { label: "English & Polo Saddles", cat: "saddles", subId: "footer-english-saddles" },
-      { label: "Dressage Saddles", cat: "saddles", subId: "footer-dressage-saddles" },
-      { label: "Jumping Saddles", cat: "saddles", subId: "footer-jumping-saddles" },
-      { label: "Polo Saddles", cat: "saddles", subId: "footer-polo-saddles" },
-      { label: "Kashmiri Kathis", cat: "saddles", subId: "kashmiri-kathis" },
+      { id: "englishPolo", cat: "saddles", subId: "footer-english-saddles" },
+      { id: "dressage", cat: "saddles", subId: "footer-dressage-saddles" },
+      { id: "jumping", cat: "saddles", subId: "footer-jumping-saddles" },
+      { id: "polo", cat: "saddles", subId: "footer-polo-saddles" },
+      { id: "kathis", cat: "saddles", subId: "kashmiri-kathis" },
     ],
   },
   {
-    heading: "Horse & Stable",
+    id: "horseStable",
     cat: "horsewear",
     links: [
-      { label: "Turnout Rugs & Jhool", cat: "horsewear", subId: "blankets-sheets" },
-      { label: "Fly Veils & Boots", cat: "horsewear", subId: "footer-fly-veils-boots" },
-      { label: "Leather Harnesses", cat: "harnesses" },
-      { label: "Halters & Rope Leads", cat: "halters" },
-      { label: "Grooming & Stable", cat: "grooming" },
+      { id: "rugs", cat: "horsewear", subId: "blankets-sheets" },
+      { id: "flyVeilsBoots", cat: "horsewear", subId: "footer-fly-veils-boots" },
+      { id: "harnesses", cat: "harnesses" },
+      { id: "halters", cat: "halters" },
+      { id: "grooming", cat: "grooming" },
     ],
   },
   {
-    heading: "Rider & Tack",
+    id: "riderTack",
     cat: "rider",
     links: [
-      { label: "Riding Breeches", cat: "rider", subId: "footer-riding-breeches" },
-      { label: "Body Protectors & Spurs", cat: "rider", subId: "footer-body-protectors-spurs" },
-      { label: "Stirrups & Girths", cat: "stirrups", subId: "footer-stirrups-girths" },
-      { label: "Bridles & Browbands", cat: "bridles", subId: "footer-bridles-browbands" },
-      { label: "Stainless Steel & Iron Bits", cat: "bridles", subId: "stainless-steel-iron-bits" },
-      { label: "Pet Supplies", cat: "pets" },
+      { id: "breeches", cat: "rider", subId: "footer-riding-breeches" },
+      { id: "protectorsSpurs", cat: "rider", subId: "footer-body-protectors-spurs" },
+      { id: "stirrups", cat: "stirrups", subId: "footer-stirrups-girths" },
+      { id: "browbands", cat: "bridles", subId: "footer-bridles-browbands" },
+      { id: "steelIronBits", cat: "bridles", subId: "stainless-steel-iron-bits" },
+      { id: "pets", cat: "pets" },
     ],
   },
   {
-    heading: "Company",
+    id: "company",
     links: [
-      { label: "About ZoOwill", href: "#about" },
+      { id: "about", href: "#about" },
       {
-        label: "Wholesale Enquiries",
-        href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
+        id: "wholesale",
+        href: "https://wa.me/916394549702?text=Hello%20Zoowill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
         external: true,
       },
       {
-        label: "Email Support",
+        id: "email",
         href: "mailto:harshtrading97@gmail.com",
         external: true,
       },
@@ -78,27 +79,25 @@ const FOOTER_COLS = [
 ];
 
 const WHATSAPP_BULK_URL =
-  "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
+  "https://wa.me/916394549702?text=Hello%20Zoowill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
 
 const ORDER_HELP = [
   {
     Icon: ShoppingBag,
-    question: "How do I order or check stock?",
-    answer: "Open a product and check its Amazon India listing for retail availability. For a direct or bulk order, use the product’s WhatsApp link and share the quantity you need.",
+    id: "ordering",
   },
   {
     Icon: Ruler,
-    question: "How do I check the fit?",
-    answer: "Compare your measurements with the product specifications and fit guide. Ask ZoOwill for any dimensions you need before placing an order.",
+    id: "fit",
   },
   {
     Icon: Truck,
-    question: "Who handles delivery and returns?",
-    answer: "Check the terms on Amazon for Amazon orders. For a direct order, confirm delivery and return terms with ZoOwill before paying.",
+    id: "delivery",
   },
 ];
 
 export default function Footer({ onGoHome }) {
+  const { t } = useLanguage();
   const footerRef = useRef(null);
   const ctaRef    = useRef(null);
 
@@ -566,9 +565,7 @@ export default function Footer({ onGoHome }) {
                   color: "#D44515",
                   marginBottom: 6,
                 }}
-              >
-                For Stables, Clubs &amp; Retail Partners
-              </span>
+              >{t("footer.forStablesClubsRetailPartners")}</span>
 
               <h3
                 style={{
@@ -580,9 +577,7 @@ export default function Footer({ onGoHome }) {
                   letterSpacing: "-0.01em",
                   marginBottom: 10,
                 }}
-              >
-                Looking for Equestrian Equipment in Bulk?
-              </h3>
+              >{t("footer.lookingForEquestrianEquipmentIn")}</h3>
 
               <p
                 style={{
@@ -592,9 +587,7 @@ export default function Footer({ onGoHome }) {
                   lineHeight: 1.65,
                   marginBottom: 8,
                 }}
-              >
-                Whether you are sourcing for a riding school, equestrian club, stable, or retail store, connect directly with ZoOwill to discuss product availability, custom sizing, and wholesale pricing.
-              </p>
+              >{t("footer.whetherYouAreSourcingFor")}</p>
 
               <p
                 style={{
@@ -603,9 +596,7 @@ export default function Footer({ onGoHome }) {
                   color: "#9A8F86",
                   lineHeight: 1.55,
                 }}
-              >
-                Direct manufacturer supply by Harsh International · Kanpur, India.
-              </p>
+              >{t("footer.directManufacturerSupplyByHarsh")}</p>
             </div>
 
             {/* Bespoke Luxury Action Buttons */}
@@ -618,9 +609,7 @@ export default function Footer({ onGoHome }) {
                 }}
                 className="zw-footer-btn-primary"
               >
-                <span style={{ position: "relative", zIndex: 2 }}>
-                  Explore the Catalogue
-                </span>
+                <span style={{ position: "relative", zIndex: 2 }}>{t("footer.exploreTheCatalogue")}</span>
                 <span className="zw-footer-primary-badge" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2.1} />
                 </span>
@@ -642,7 +631,7 @@ export default function Footer({ onGoHome }) {
                   }}
                 >
                   <MessageCircle size={14} strokeWidth={1.9} style={{ color: "#D44515" }} />
-                  <span>Enquire via WhatsApp</span>
+                  <span>{t("footer.enquireViaWhatsapp")}</span>
                 </span>
                 <span className="zw-footer-secondary-badge" aria-hidden="true">
                   <ArrowUpRight size={15} strokeWidth={2} />
@@ -654,17 +643,17 @@ export default function Footer({ onGoHome }) {
           <section className="zw-order-help" aria-labelledby="zw-order-help-heading">
             <div className="zw-order-help-heading">
               <CircleHelp size={27} strokeWidth={1.4} aria-hidden="true" />
-              <h2 id="zw-order-help-heading">Ordering help</h2>
+              <h2 id="zw-order-help-heading">{t("footer.orderingHelp")}</h2>
             </div>
             <div className="zw-order-help-items">
-              {ORDER_HELP.map(({ Icon, question, answer }) => (
-                <details key={question} name="ordering-help">
+              {ORDER_HELP.map(({ Icon, id }) => (
+                <details key={id} name="ordering-help">
                   <summary>
                     <span className="zw-order-help-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
-                    <span>{question}</span>
+                    <span>{t(`footer.help.${id}.question`)}</span>
                     <span className="zw-order-help-toggle"><Plus size={17} strokeWidth={1.7} aria-hidden="true" /></span>
                   </summary>
-                  <p>{answer}</p>
+                  <p>{t(`footer.help.${id}.answer`)}</p>
                 </details>
               ))}
             </div>
@@ -685,7 +674,7 @@ export default function Footer({ onGoHome }) {
               >
                 <img
                   src="/logo.jpeg"
-                  alt="ZoOwill Equestrian"
+                  alt="Zoowill Equestrian"
                   style={{
                     height: 44,
                     width: "auto",
@@ -705,9 +694,7 @@ export default function Footer({ onGoHome }) {
                   marginBottom: 10,
                   maxWidth: 340,
                 }}
-              >
-                ZoOwill Equestrian brings together traditional Indian saddlery, riding tack, and everyday horse-care essentials in one curated catalogue.
-              </p>
+              >{t("footer.zoowillEquestrianBringsTogetherTraditional")}</p>
 
               <p
                 style={{
@@ -718,9 +705,7 @@ export default function Footer({ onGoHome }) {
                   color: "#D44515",
                   marginBottom: 14,
                 }}
-              >
-                Crafted for the Horse. Made for the Journey.
-              </p>
+              >{t("footer.craftedForTheHorseMade")}</p>
 
               <div
                 style={{
@@ -752,9 +737,9 @@ export default function Footer({ onGoHome }) {
               {/* Social & Quick Action Icons */}
               <div style={{ display: "flex", gap: 10 }}>
                 {[
-                  { Icon: Globe, href: "#featured", label: "Explore Catalogue" },
-                  { Icon: Mail, href: "mailto:harshtrading97@gmail.com", label: "Email ZoOwill" },
-                  { Icon: MessageCircle, href: "https://wa.me/916394549702", label: "WhatsApp ZoOwill" },
+                  { Icon: Globe, href: "#featured", label: t("footer.contact.catalogue") },
+                  { Icon: Mail, href: "mailto:harshtrading97@gmail.com", label: t("footer.contact.email") },
+                  { Icon: MessageCircle, href: "https://wa.me/916394549702", label: t("footer.contact.whatsapp") },
                 ].map(({ Icon, href, label }) => (
                   <a
                     key={label}
@@ -781,7 +766,7 @@ export default function Footer({ onGoHome }) {
             {/* 4 Category Link Columns */}
             <div className="zw-footer-links-grid">
               {FOOTER_COLS.map((col) => (
-                <div key={col.heading}>
+                <div key={col.id}>
                   <p
                     style={{
                       fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -793,7 +778,7 @@ export default function Footer({ onGoHome }) {
                       marginBottom: 14,
                     }}
                   >
-                    {col.heading}
+                    {t(`footer.heading.${col.id}`)}
                   </p>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                     {col.links.map((link) => {
@@ -807,7 +792,7 @@ export default function Footer({ onGoHome }) {
                           : "#featured");
 
                       return (
-                        <li key={link.label} style={{ marginBottom: 9 }}>
+                        <li key={link.id} style={{ marginBottom: 9 }}>
                           <a
                             href={computedHref}
                             target={link.external ? "_blank" : undefined}
@@ -815,7 +800,7 @@ export default function Footer({ onGoHome }) {
                             onClick={(e) => handleLinkClick(e, link)}
                             className="zw-footer-link"
                           >
-                            {link.label}
+                            {t(`footer.link.${link.id}`)}
                           </a>
                         </li>
                       );
@@ -835,9 +820,7 @@ export default function Footer({ onGoHome }) {
                 color: "#6B625C",
                 letterSpacing: "0.03em",
               }}
-            >
-              © 2026 ZoOwill Equestrian (Harsh International). All rights reserved.
-            </p>
+            >{t("footer.2026ZoowillEquestrianHarshInternational")}</p>
 
             <div className="zw-footer-bottom-meta">
               <span
@@ -846,24 +829,22 @@ export default function Footer({ onGoHome }) {
                   fontSize: 11,
                   color: "#736B65",
                 }}
-              >
-                Indian Saddlery • INR (₹)
-              </span>
+              >{t("footer.indianSaddlery")}</span>
 
               <button
                 type="button"
                 onClick={scrollToTop}
-                aria-label="Back to top"
+                aria-label={t("footer.backToTop")}
                 className="zw-back-top-btn"
               >
-                <span>Top</span>
+                <span>{t("footer.top")}</span>
                 <ArrowUp size={12} strokeWidth={2} />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Subtle Giant ZoOwill Watermark */}
+        {/* Subtle Giant Zoowill Watermark */}
         <div
           style={{
             position: "absolute",
@@ -881,7 +862,7 @@ export default function Footer({ onGoHome }) {
             zIndex: 1,
           }}
         >
-          ZoOwill
+          Zoowill
         </div>
       </footer>
     </>

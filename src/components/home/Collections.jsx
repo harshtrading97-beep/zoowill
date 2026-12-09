@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,29 +12,20 @@ gsap.registerPlugin(ScrollTrigger);
 const COLLECTIONS = [
   {
     num: "01",
-    tag: "Artisan Leatherwork",
     category: "saddles",
-    title: "The Saddlery\n& Kathi Edit",
-    sub: "A curated selection of English dressage & jumping saddles, cushioned bareback sets, and traditional brass-fitted Kashmiri Kathis.",
-    highlights: ["Dressage & Jumping", "Kashmiri Kathis", "Bareback Sets"],
     image: saddlesKathisImg,
-    cta: "Explore Saddlery",
     href: buildCatalogueHash({ categoryId: "saddles" }),
   },
   {
     num: "02",
-    tag: "Daily Care & Horsewear",
     category: "horsewear",
-    title: "The Horsewear\n& Turnout Edit",
-    sub: "Practical equipment for everyday horse care and turnout routines — from 75-inch waterproof turnout rugs and hoof boots to protective wraps and fly veils.",
-    highlights: ['75" Turnout Rugs', "Hoof & Bell Boots", "Fly Masks"],
     image: horseProtectionRugsImg,
-    cta: "Explore Horsewear",
     href: "#featured?category=horsewear",
   },
 ];
 
 export default function Collections() {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -394,9 +386,7 @@ export default function Collections() {
                 display: "block",
                 marginBottom: 8,
               }}
-            >
-              Selected for the Equestrian Lifestyle
-            </span>
+            >{t("collections.selectedForTheEquestrianLifestyle")}</span>
             <h2
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
@@ -406,9 +396,7 @@ export default function Collections() {
                 lineHeight: 1.1,
                 marginBottom: 12,
               }}
-            >
-              Explore by Collection
-            </h2>
+            >{t("collections.exploreByCollection")}</h2>
             <p
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -416,9 +404,7 @@ export default function Collections() {
                 color: "#736B65",
                 lineHeight: 1.65,
               }}
-            >
-              Two distinct worlds of Indian equestrian craftsmanship — tailored for riders in the arena and daily care in the stable.
-            </p>
+            >{t("collections.twoDistinctWorldsOfIndian")}</p>
           </div>
 
           <div className="zw-coll-grid">
@@ -430,7 +416,7 @@ export default function Collections() {
               >
                 <img
                   src={coll.image}
-                  alt={coll.title}
+                  alt={t(`collections.${coll.category}.title`)}
                   loading="lazy"
                   decoding="async"
                   onError={handleImageError}
@@ -469,7 +455,7 @@ export default function Collections() {
                         color: "rgba(255, 255, 255, 0.94)",
                       }}
                     >
-                      {coll.num} · {coll.tag}
+                      {coll.num} · {t(`collections.${coll.category}.tag`)}
                     </span>
                   </div>
                 </div>
@@ -486,7 +472,7 @@ export default function Collections() {
                       whiteSpace: "pre-line",
                     }}
                   >
-                    {coll.title}
+                    {t(`collections.${coll.category}.title`)}
                   </h3>
 
                   <p
@@ -498,13 +484,13 @@ export default function Collections() {
                       lineHeight: 1.58,
                     }}
                   >
-                    {coll.sub}
+                    {t(`collections.${coll.category}.sub`)}
                   </p>
 
                   <div className="zw-coll-chips">
-                    {coll.highlights.map((item) => (
-                      <span key={item} className="zw-coll-chip">
-                        {item}
+                    {[0, 1, 2].map((index) => (
+                      <span key={index} className="zw-coll-chip">
+                        {t(`collections.${coll.category}.highlight.${index}`)}
                       </span>
                     ))}
                   </div>
@@ -514,7 +500,7 @@ export default function Collections() {
                     onClick={(e) => jumpToCollection(e, coll.category)}
                     className="zw-coll-cta-btn"
                   >
-                    <span style={{ position: "relative", zIndex: 2 }}>{coll.cta}</span>
+                    <span style={{ position: "relative", zIndex: 2 }}>{t(`collections.${coll.category}.cta`)}</span>
                     <span className="zw-coll-cta-badge" aria-hidden="true">
                       <ArrowUpRight size={15} strokeWidth={2.1} />
                     </span>

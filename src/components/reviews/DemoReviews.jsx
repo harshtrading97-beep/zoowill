@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import draftSource from "../../../docs/PRODUCT_REVIEW_DRAFTS.md?raw";
 import { getDemoReviewProfiles } from "../../data/demoReviewProfiles";
 import ReviewCard from "./ReviewCard";
@@ -14,6 +15,7 @@ const draftsByProduct = new Map(
 );
 
 export default function DemoReviews({ productId, children }) {
+  const { t } = useLanguage();
   const drafts = draftsByProduct.get(productId) || [];
   if (!drafts.length) return children;
 
@@ -21,7 +23,7 @@ export default function DemoReviews({ productId, children }) {
 
   return (
     <div className="zw-review-examples">
-      <p className="zw-review-disclosure">Demo reviews use fictional profiles and illustrative star ratings.</p>
+      <p className="zw-review-disclosure">{t("demoReviews.demoReviewsUseFictionalProfiles")}</p>
       <div className="zw-review-list">
         {drafts.map((text, index) => {
           const { name, src, position } = profiles[index];

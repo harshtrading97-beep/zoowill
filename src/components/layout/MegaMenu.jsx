@@ -1,4 +1,5 @@
 // Reusable Full-Width Desktop Mega Menu component driven by centralized NAV_CATEGORIES.
+import { useLanguage } from "../../locales/useLanguage";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../../data/products";
 import {
@@ -10,6 +11,7 @@ import {
 import MegaMenuColumn from "./MegaMenuColumn";
 
 export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
+  const { t, nav } = useLanguage();
   if (!item) return null;
 
   const columns = getVisibleNavigationColumns(item);
@@ -65,7 +67,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
     <div
       id={`zw-mega-${item.id}`}
       role="region"
-      aria-label={`${item.label} submenu`}
+      aria-label={t("megaMenu.submenu", { category: nav(item.label) })}
       inert={!isOpen}
       data-lenis-prevent="true"
       className={`zw-mega-panel ${isOpen ? "is-open" : ""}`}
@@ -90,11 +92,11 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
               href={categoryHref}
               onClick={handleMainCategorySelect}
               className="zw-mega-featured"
-              aria-label={`Browse all products in ${item.label}`}
+              aria-label={t("megaMenu.browseProducts", { category: nav(item.label) })}
             >
               <img
                 src={item.featured.img}
-                alt={item.featured.title}
+                alt={nav(item.featured.title)}
                 loading="lazy"
                 decoding="async"
                 onError={handleImageError}
@@ -131,7 +133,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
                     lineHeight: 1.18,
                   }}
                 >
-                  {item.featured.title}
+                  {nav(item.featured.title)}
                 </p>
                 <p
                   style={{
@@ -141,7 +143,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
                     marginTop: 4,
                   }}
                 >
-                  {item.featured.sub}
+                  {nav(item.featured.sub)}
                 </p>
               </div>
             </a>
@@ -158,7 +160,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
               color: "#6B625C",
             }}
           >
-            {item.shortDesc}
+            {nav(item.shortDesc)}
           </span>
 
           <a
@@ -166,7 +168,7 @@ export default function MegaMenu({ item, isOpen, onEnter, onLeave, onClose }) {
             onClick={handleMainCategorySelect}
             className="zw-mega-browse-all"
           >
-            <span>Browse All {item.label}</span>
+            <span>{t("megaMenu.browseAll", { category: nav(item.label) })}</span>
             <ArrowRight size={13} strokeWidth={1.9} />
           </a>
         </div>
