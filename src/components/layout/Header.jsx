@@ -1,11 +1,14 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useState, useEffect } from "react";
 import { Search, Menu, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
 import { WHATSAPP_ENQUIRY_URL } from "../../data/navigation";
 import CurrencySelector from "./CurrencySelector";
+import LanguageSelector from "./LanguageSelector";
 import Navbar from "./Navbar";
 import SearchOverlay from "../catalogue/SearchOverlay";
 
 export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDisabled }) {
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -351,7 +354,6 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
       <header className={`zw-site-header ${scrolled ? "is-scrolled" : ""}`}>
         {/* ── Top Utility Bar (Direct Contact + Brand Craftsmanship) ── */}
         <div className="zw-utility-bar">
-          <CurrencySelector />
           {/* Mobile Direct Call & Email Strip */}
           <div
             className="flex md:hidden"
@@ -368,7 +370,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               <span>+91 63945 49702</span>
             </a>
             <span style={{ width: 1, height: 10, background: "rgba(231, 174, 175, 0.7)" }} />
-            <a href="mailto:harshtrading97@gmail.com" aria-label="Email Zoowill" className="zw-contact-link">
+            <a href="mailto:harshtrading97@gmail.com" aria-label={t("header.emailZoowill")} className="zw-contact-link">
               <Mail size={10} strokeWidth={2} style={{ color: "#D44515", flexShrink: 0 }} />
               <span>harshtrading97@gmail.com</span>
             </a>
@@ -393,9 +395,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
                 textTransform: "uppercase",
                 color: "#6B625C",
               }}
-            >
-              Handcrafted Saddlery &amp; Stable Essentials &nbsp;|&nbsp; Retail &amp; Wholesale Across India
-            </span>
+            >{t("header.handcraftedSaddleryStableEssentialsRetail")}</span>
 
             <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
               <a href="tel:+916394549702" className="zw-contact-link">
@@ -403,12 +403,14 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
                 <span>+91 63945 49702</span>
               </a>
               <span style={{ width: 1, height: 11, background: "rgba(231, 174, 175, 0.65)" }} />
-              <a href="mailto:harshtrading97@gmail.com" aria-label="Email Zoowill" className="zw-contact-link">
+              <a href="mailto:harshtrading97@gmail.com" aria-label={t("header.emailZoowill")} className="zw-contact-link">
                 <Mail size={11} strokeWidth={2} style={{ color: "#D44515" }} />
                 <span>harshtrading97@gmail.com</span>
               </a>
             </div>
           </div>
+          <CurrencySelector />
+          <LanguageSelector />
         </div>
 
         {/* ── Main Header Row (Symmetrical 3-Column) ── */}
@@ -417,7 +419,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Open product search"
+            aria-label={t("header.openProductSearch")}
             aria-expanded={searchOpen}
             className="zw-header-search-btn"
           >
@@ -430,9 +432,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
                   fontSize: 12,
                   color: "#736B65",
                 }}
-              >
-                Search saddles, tack...
-              </span>
+              >{t("header.searchSaddlesTack")}</span>
             </span>
             <span className="hidden md:inline zw-kbd-hint">⌘K</span>
           </button>
@@ -445,7 +445,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               e.preventDefault();
               onGoHome();
             }}
-            aria-label="Zoowill Equestrian Home"
+            aria-label={t("header.home")}
           >
             <img
               src="/logo.jpeg"
@@ -464,7 +464,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             >
               <span className="zw-enquire-inner">
                 <MessageCircle size={14} strokeWidth={1.9} style={{ color: "#F3B6A2" }} />
-                <span>Enquire with Us</span>
+                <span>{t("header.enquireWithUs")}</span>
               </span>
               <span className="zw-enquire-arrow-badge" aria-hidden="true">
                 <ArrowUpRight size={13} strokeWidth={2.1} />
@@ -475,7 +475,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               href={WHATSAPP_ENQUIRY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Enquire on WhatsApp"
+              aria-label={t("header.enquireOnWhatsapp")}
               className="zw-mobile-enquire-btn"
             >
               <MessageCircle size={17} strokeWidth={1.8} />
@@ -484,7 +484,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             <button
               type="button"
               onClick={onMobileMenuOpen}
-              aria-label="Open navigation menu"
+              data-mobile-menu-trigger
+              aria-label={t("header.openNavigationMenu")}
               className="zw-mobile-menu-btn"
             >
               <Menu size={19} strokeWidth={1.7} />

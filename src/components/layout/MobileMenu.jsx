@@ -1,4 +1,5 @@
 // Mobile & Tablet Accordion Navigation Drawer driven by centralized NAV_CATEGORIES.
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef, useState } from "react";
 import { X, ChevronDown, ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
 import { products } from "../../data/products";
@@ -19,6 +20,7 @@ import CategoryLink from "./CategoryLink";
 import "./Navigation.css";
 
 export default function MobileMenu({ isOpen, onClose }) {
+  const { t, nav } = useLanguage();
   const [expandedId, setExpandedId] = useState(null);
   const closeRef = useRef(null);
   const activeCategory = parseCatalogueHash(window.location.hash)?.categoryId;
@@ -36,7 +38,7 @@ export default function MobileMenu({ isOpen, onClose }) {
       if (e.key === "Escape") {
         onClose?.();
         requestAnimationFrame(() =>
-          document.querySelector('[aria-label="Open navigation menu"]')?.focus({ preventScroll: true })
+          document.querySelector('[data-mobile-menu-trigger]')?.focus({ preventScroll: true })
         );
       }
     };
@@ -92,7 +94,7 @@ export default function MobileMenu({ isOpen, onClose }) {
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile Navigation"
+        aria-label={t("mobileMenu.mobileNavigation")}
         onKeyDown={keepDialogFocus}
         inert={!isOpen}
         className={`zw-mob-drawer ${isOpen ? "is-open" : "is-closed"}`}
@@ -125,7 +127,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close navigation menu"
+            aria-label={t("mobileMenu.closeNavigationMenu")}
             style={{
               width: 36,
               height: 36,
@@ -144,7 +146,7 @@ export default function MobileMenu({ isOpen, onClose }) {
         </div>
 
         {/* Scrollable 10-Category Accordion List */}
-        <nav className="zw-mob-scroll" aria-label="Product Categories">
+        <nav className="zw-mob-scroll" aria-label={t("mobileMenu.productCategories")}>
           {NAV_CATEGORIES.map((cat) => {
             const isExpanded = expandedId === cat.id;
             const panelId = `zw-mob-panel-${cat.id}`;
@@ -168,14 +170,14 @@ export default function MobileMenu({ isOpen, onClose }) {
                     }}
                   >
                     <span className="zw-mob-acc-num">{cat.num}</span>
-                    <span>{cat.label}</span>
+                    <span>{nav(cat.label)}</span>
                   </button>
 
                   <button
                     type="button"
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
-                    aria-label={`Toggle ${cat.label} subcategories`}
+                    aria-label={t("mobileMenu.toggleCategory", { category: nav(cat.label) })}
                     onClick={() => toggleAccordion(cat.id)}
                     className="zw-mob-acc-toggle"
                   >
@@ -207,7 +209,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                       className="zw-mob-all-pill"
                       aria-current={activeCategory === cat.id ? "location" : undefined}
                     >
-                      <span>View All {cat.label} ({catCount})</span>
+                      <span>{t("mobileMenu.viewAll", { category: nav(cat.label), count: catCount })}</span>
                       <ArrowRight size={13} strokeWidth={2} />
                     </a>
 
@@ -229,7 +231,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                                 className="zw-mob-group-heading"
                                 style={{ textDecoration: "none" }}
                               >
-                                {col.heading}
+                                {nav(col.heading)}
                               </a>
 
                               <ul
@@ -250,7 +252,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                                   return (
                                     <li key={item.id}>
                                       <CategoryLink
-                                        label={item.label}
+                                        label={nav(item.label)}
                                         href={itemHref}
                                         variant="mobile"
                                         onSelect={() => handleNavigateItem(cat.id, col, item)}
@@ -334,7 +336,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             style={{ width: "100%", justifyContent: "center", textDecoration: "none" }}
           >
             <MessageCircle size={15} strokeWidth={1.9} />
-            <span>Enquire on WhatsApp</span>
+            <span>{t("mobileMenu.enquireOnWhatsapp")}</span>
           </a>
         </div>
       </aside>

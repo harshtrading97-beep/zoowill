@@ -1,0 +1,84 @@
+.zw-language {
+  position: relative;
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  color: #392d27;
+}
+
+.zw-utility-bar > .zw-language { order: 2; }
+.zw-language:has(.zw-language-message) { z-index: 4; }
+.zw-language:has([aria-expanded="true"]) { z-index: 6; }
+.zw-language-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid #d9cabc;
+  border-radius: 100px;
+  background: #fffcf8;
+  font-size: 11px;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.zw-language-trigger:hover, .zw-language-trigger[aria-expanded="true"] { border-color: #ac8064; }
+.zw-language-trigger:focus-visible { outline: 2px solid #9e3e22; outline-offset: 2px; }
+.zw-language-trigger svg { color: #805f4b; }
+.zw-language-trigger[aria-expanded="true"] .zw-language-chevron { transform: rotate(180deg); }
+.zw-language-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 7px);
+  width: 190px;
+  padding: 5px;
+  list-style: none;
+  background: #fffdf9;
+  border: 1px solid #ded1c6;
+  border-radius: 15px;
+  box-shadow: 0 10px 28px -8px #46302138;
+}
+.zw-language-list[hidden] { display: none; }
+.zw-language-list li {
+  display: grid;
+  grid-template-columns: 27px 1fr 16px;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.zw-language-list li:hover, .zw-language-list [data-active="true"] { background: #f3ebe2; }
+.zw-language:has(:focus-visible) [data-active="true"] { outline: 1px solid #946044; outline-offset: -1px; }
+.zw-language-list [aria-selected="true"] { color: #743c26; font-weight: 700; }
+.zw-language-code {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 6px;
+  background: #f1e6dc;
+  color: #743c26;
+  font-size: 10px;
+  font-weight: 700;
+}
+.zw-language-list [aria-selected="true"] .zw-language-code { background: #8a4328; color: #fff9f2; }
+.zw-language-message {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 160px;
+  padding: 4px 8px;
+  border: 1px solid #d9cabc;
+  border-radius: 12px;
+  background: #fffcf8;
+  box-shadow: 0 5px 18px #46302125;
+  font-size: 12px;
+}
+.zw-language-message button { padding: 6px 4px; cursor: pointer; }
+.zw-language-message button:first-child { text-align: start; text-decoration: underline; text-underline-offset: 2px; }

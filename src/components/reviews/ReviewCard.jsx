@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { ArrowUpRight, BadgeCheck, Star } from "lucide-react";
 import "./ReviewCard.css";
 
@@ -5,6 +6,7 @@ const starPositions = [0, 1, 2, 3, 4];
 const reviewDateFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "UTC" });
 
 export function ReviewScore({ rating }) {
+  const { t } = useLanguage();
   const score = Number(rating);
   if (!(score >= 1 && score <= 5)) return null;
 
@@ -23,19 +25,20 @@ export function ReviewScore({ rating }) {
           );
         })}
       </span>
-      <strong>{score.toFixed(1)}<span className="sr-only"> out of 5</span></strong>
+      <strong>{score.toFixed(1)}<span className="sr-only">{t("reviewCard.outOf5")}</span></strong>
     </span>
   );
 }
 
 function ReviewPhotos({ photos }) {
+  const { t } = useLanguage();
   if (!photos?.length) return null;
 
   return (
-    <ul className="zw-review-photos" aria-label="Customer photos">
+    <ul className="zw-review-photos" aria-label={t("reviewCard.customerPhotos")}>
       {photos.map(({ src, alt }) => (
         <li key={src}>
-          <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt} (opens in a new tab)`}>
+          <a href={src} target="_blank" rel="noopener noreferrer" aria-label={t("reviewCard.openPhoto", { photo: alt })}>
             <img
               src={src}
               alt={alt}
@@ -59,6 +62,7 @@ function ReviewPhotos({ photos }) {
 }
 
 export default function ReviewCard({ review, avatar }) {
+  const { t } = useLanguage();
   const name = review.name?.trim() || "Customer";
   const initials = name.split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join("").toUpperCase();
   const date = review.date && new Date(review.date);
@@ -83,9 +87,7 @@ export default function ReviewCard({ review, avatar }) {
         <ReviewPhotos photos={review.photos} />
         {review.verified === true && (
           <span className="zw-review-verified">
-            <BadgeCheck size={14} aria-hidden="true" />
-            Verified purchase
-          </span>
+            <BadgeCheck size={14} aria-hidden="true" />{t("reviewCard.verifiedPurchase")}</span>
         )}
       </div>
     </article>

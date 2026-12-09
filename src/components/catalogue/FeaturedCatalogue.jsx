@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useCurrency } from "../../utils/currencyContext";
 import { productOffer } from "../../utils/pricing";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -42,12 +43,7 @@ import ProductCard from "./ProductCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SORT_OPTIONS = [
-  { value: "featured",   label: "Featured" },
-  { value: "price-asc",  label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
-  { value: "discount",   label: "Highest INR Savings" },
-];
+const SORT_OPTIONS = ["featured", "price-asc", "price-desc", "discount"];
 
 const INITIAL_BATCH = 16;
 
@@ -152,6 +148,7 @@ function readInitialStateFromLocation() {
 }
 
 export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = false }) {
+  const { t, dictionary, nav } = useLanguage();
   const [initialState] = useState(readInitialStateFromLocation);
   const { currency } = useCurrency();
   const [activeFilter, setActiveFilter]     = useState(initialState.filter);
@@ -390,7 +387,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
       return true;
     });
 
-    let list = searchCatalogue(searchQuery, eligible);
+    let list = searchCatalogue(searchQuery, eligible, dictionary);
     if (sort === "price-asc" || sort === "price-desc") {
       list = [...list].sort((a, b) => {
         const left = productOffer(a, currency).price;
@@ -405,7 +402,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
     }
 
     return list;
-  }, [baseList, searchQuery, priceFilter, sort, currency]);
+  }, [baseList, searchQuery, priceFilter, sort, currency, dictionary]);
 
   const displayedProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -425,18 +422,17 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
 
   // Page header copy tailored dynamically to All / Category / Subcategory / Invalid view
   const scopeLabel = isInvalidSelection
-    ? "Collection Not Found"
+    ? t("featuredCatalogue.collectionNotFound")
     : activeFilter.subId && (activeSubInfo?.itemLabel || activeFilter.itemLabel)
-      ? activeSubInfo?.itemLabel || activeFilter.itemLabel
+      ? nav(activeSubInfo?.itemLabel || activeFilter.itemLabel)
       : activeCategoryObj
-        ? activeCategoryObj.label
-        : "Explore the Full Range";
+        ? nav(activeCategoryObj.label)
+        : t("featuredCatalogue.fullRange");
 
   const scopeDescription = isInvalidSelection
-    ? "The requested category or subcategory link could not be found in our current catalogue."
-    : activeSubInfo?.shortDesc ||
-      activeCategoryObj?.shortDesc ||
-      "Explore English saddles, Kashmiri Kathis, bridles, horsewear and practical essentials for the stable.";
+    ? t("featuredCatalogue.invalidLink")
+    : nav(activeSubInfo?.shortDesc || activeCategoryObj?.shortDesc) ||
+      t("featuredCatalogue.rangeDescription");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -990,7 +986,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
         >
           {/* Breadcrumb when inside a Category, Subcategory, or Invalid selection */}
           {(activeCategory !== "all" || activeFilter.subId || isInvalidSelection) && (
-            <nav className="zw-breadcrumb-nav" aria-label="Breadcrumb">
+            <nav className="zw-breadcrumb-nav" aria-label={t("featuredCatalogue.breadcrumb")}>
               <ol className="zw-breadcrumb-list">
                 <li>
                   <button
@@ -999,7 +995,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     className="zw-breadcrumb-btn"
                   >
                     <Home size={12} strokeWidth={1.9} />
-                    <span>Home</span>
+                    <span>{t("featuredCatalogue.home")}</span>
                   </button>
                 </li>
 
@@ -1013,7 +1009,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     onClick={resetToAllCatalogue}
                     className="zw-breadcrumb-btn"
                   >
-                    <span>Catalogue</span>
+                    <span>{t("featuredCatalogue.catalogue")}</span>
                   </button>
                 </li>
 
@@ -1029,14 +1025,14 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                           onClick={clearSubFilter}
                           className="zw-breadcrumb-btn"
                         >
-                          {activeCategoryObj.label}
+                          {nav(activeCategoryObj.label)}
                         </button>
                       ) : (
                         <span
                           aria-current="page"
                           style={{ color: "#1A1715", fontWeight: 600 }}
                         >
-                          {activeCategoryObj.label}
+                          {nav(activeCategoryObj.label)}
                         </span>
                       )}
                     </li>
@@ -1053,7 +1049,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                         aria-current="page"
                         style={{ color: "#1A1715", fontWeight: 600 }}
                       >
-                        {activeSubInfo?.itemLabel || activeFilter.itemLabel}
+                        {nav(activeSubInfo?.itemLabel || activeFilter.itemLabel)}
                       </span>
                     </li>
                   </>
@@ -1068,9 +1064,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                       <span
                         aria-current="page"
                         style={{ color: "#D44515", fontWeight: 600 }}
-                      >
-                        Not Found
-                      </span>
+                      >{t("featuredCatalogue.notFound")}</span>
                     </li>
                   </>
                 )}
@@ -1102,7 +1096,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
 
               {!isInvalidSelection && (
                 <span className="zw-count-badge">
-                  {baseList.length} {baseList.length === 1 ? "product" : "products"}
+                  {baseList.length} {baseList.length === 1 ? t("featuredCatalogue.product") : t("featuredCatalogue.products")}
                 </span>
               )}
             </div>
@@ -1136,7 +1130,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     className={`zw-pill-btn ${isNewArrivals ? "zw-arrivals-tab" : ""} ${isActive ? "active" : ""}`}
                   >
                     {isNewArrivals && <Sparkles size={15} strokeWidth={1.8} aria-hidden="true" />}
-                    <span>{cat.label}</span>
+                    <span>{nav(cat.label)}</span>
                     <span className="zw-pill-count">
                       {categoryCounts[cat.id] || 0}
                     </span>
@@ -1149,7 +1143,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
             {subcategoryChips.length > 0 && activeCategoryObj && (
               <div className="zw-subcat-strip">
                 <span className="zw-subcat-label">
-                  Subcategories in {activeCategoryObj.label}
+                  {t("featuredCatalogue.subcategories", { category: nav(activeCategoryObj.label) })}
                 </span>
                 <div className="zw-cat-tabs-scroll">
                   <button
@@ -1157,7 +1151,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     onClick={clearSubFilter}
                     className={`zw-subpill-btn ${!activeFilter.subId ? "active" : ""}`}
                   >
-                    <span>All {activeCategoryObj.label}</span>
+                    <span>{t("featuredCatalogue.allInCategory", { category: nav(activeCategoryObj.label) })}</span>
                     <span className="zw-subpill-count">
                       {categoryCounts[activeCategory] || 0}
                     </span>
@@ -1174,7 +1168,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                         onClick={() => handleSubcategoryChange(chip.id)}
                         className={`zw-subpill-btn ${isChipActive ? "active" : ""}`}
                       >
-                        <span>{chip.label}</span>
+                        <span>{nav(chip.label)}</span>
                         <span className="zw-subpill-count">{chip.count}</span>
                       </button>
                     );
@@ -1197,7 +1191,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                           className={`zw-chip-toggle ${isPillActive ? "active" : ""}`}
                           style={{ fontSize: 10.5, padding: "5px 11px" }}
                         >
-                          <span>{pill.label}</span>
+                          <span>{nav(pill.label)}</span>
                           <span style={{ opacity: 0.72, marginLeft: 5 }}>
                             ({pill.count})
                           </span>
@@ -1210,7 +1204,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
             )}
 
             {!activeFilter.subId && !isInvalidSelection && (
-              <p className="zw-count-note">Some products appear in multiple categories. Category counts may overlap.</p>
+              <p className="zw-count-note">{t("featuredCatalogue.someProductsAppearInMultiple")}</p>
             )}
 
             {/* Scoped Search, Quick Filters & Sort */}
@@ -1229,13 +1223,13 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                   }}
                   placeholder={
                     activeCategory !== "all" && !isInvalidSelection
-                      ? `Search within ${scopeLabel}...`
-                      : "Filter by saddle, brush, girth, SKU..."
+                      ? t("featuredCatalogue.searchWithinPlaceholder", { category: scopeLabel })
+                      : t("featuredCatalogue.filterBySaddleBrushGirth")
                   }
                   aria-label={
                     activeCategory !== "all" && !isInvalidSelection
-                      ? `Search within ${scopeLabel}`
-                      : "Filter catalogue products"
+                      ? t("featuredCatalogue.searchWithin", { category: scopeLabel })
+                      : t("featuredCatalogue.filterCatalogueProducts")
                   }
                   style={{
                     flex: 1,
@@ -1256,7 +1250,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                       setVisibleCount(INITIAL_BATCH);
                       syncUrlToFilter(activeFilter);
                     }}
-                    aria-label="Clear filter search"
+                    aria-label={t("featuredCatalogue.clearFilterSearch")}
                     style={{
                       background: "none",
                       border: "none",
@@ -1282,9 +1276,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     }}
                     aria-pressed={priceFilter === "under500"}
                     className={`zw-chip-toggle ${priceFilter === "under500" ? "active" : ""}`}
-                  >
-                    Under ₹500
-                  </button>
+                  >{t("featuredCatalogue.under500")}</button>
                   <button
                     type="button"
                     onClick={() => {
@@ -1294,7 +1286,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     aria-pressed={priceFilter === "bestDeal"}
                     className={`zw-chip-toggle ${priceFilter === "bestDeal" ? "active" : ""}`}
                   >
-                    55%+ Off{currency !== "INR" && " (INR)"}
+                    {t("featuredCatalogue.bestDeal")}{currency !== "INR" && " (INR)"}
                   </button>
                 </div>
 
@@ -1320,7 +1312,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     }}
                   >
                     <SlidersHorizontal size={12.5} strokeWidth={1.8} style={{ color: "#D44515" }} />
-                    <span>{SORT_OPTIONS.find((o) => o.value === sort)?.label}</span>
+                    <span>{t(`featuredCatalogue.sort.${sort}`)}</span>
                     <ChevronDown
                       size={13}
                       strokeWidth={1.8}
@@ -1336,10 +1328,10 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     <div className="zw-sort-dropdown">
                       {SORT_OPTIONS.map((opt) => (
                         <button
-                          key={opt.value}
+                          key={opt}
                           type="button"
                           onClick={() => {
-                            setSort(opt.value);
+                            setSort(opt);
                             setSortOpen(false);
                           }}
                           style={{
@@ -1354,13 +1346,13 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                             cursor: "pointer",
                             fontFamily: "'Plus Jakarta Sans', sans-serif",
                             fontSize: 12,
-                            fontWeight: sort === opt.value ? 600 : 400,
-                            color: sort === opt.value ? "#D44515" : "#1A1715",
-                            background: sort === opt.value ? "#FFF6F3" : "transparent",
+                            fontWeight: sort === opt ? 600 : 400,
+                            color: sort === opt ? "#D44515" : "#1A1715",
+                            background: sort === opt ? "#FFF6F3" : "transparent",
                           }}
                         >
-                          <span>{opt.label}</span>
-                          {sort === opt.value && (
+                          <span>{t(`featuredCatalogue.sort.${opt}`)}</span>
+                          {sort === opt && (
                             <Check size={13} strokeWidth={2.2} style={{ color: "#D44515" }} />
                           )}
                         </button>
@@ -1386,18 +1378,9 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
             >
               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
                 <p className="zw-result-count" role="status">
-                  Showing{" "}
-                  <strong style={{ color: "#1A1715", fontWeight: 600 }}>
-                    {displayedProducts.length}
-                  </strong>{" "}
-                  of{" "}
-                  <strong style={{ color: "#1A1715", fontWeight: 600 }}>
-                    {filtered.length}
-                  </strong>{" "}
-                  products
-                  {activeCategory !== "all" && !isInvalidSelection && (
-                    <span> in {scopeLabel}</span>
-                  )}
+                  {activeCategory !== "all" && !isInvalidSelection
+                    ? t("featuredCatalogue.resultsIn", { shown: displayedProducts.length, total: filtered.length, category: scopeLabel })
+                    : t("featuredCatalogue.results", { shown: displayedProducts.length, total: filtered.length })}
                 </p>
 
                 {activeFilter.subId && !isInvalidSelection && (
@@ -1417,13 +1400,13 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     }}
                   >
                     <span>
-                      {activeCategoryObj ? `${activeCategoryObj.label} › ` : ""}
-                      {activeSubInfo?.itemLabel || activeFilter.itemLabel}
+                      {activeCategoryObj ? `${nav(activeCategoryObj.label)} › ` : ""}
+                      {nav(activeSubInfo?.itemLabel || activeFilter.itemLabel)}
                     </span>
                     <button
                       type="button"
                       onClick={clearSubFilter}
-                      aria-label="Clear subcategory filter"
+                      aria-label={t("featuredCatalogue.clearSubcategoryFilter")}
                       style={{
                         background: "none",
                         border: "none",
@@ -1457,9 +1440,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     cursor: "pointer",
                   }}
                 >
-                  <RotateCcw size={11} strokeWidth={2} />
-                  Clear Filters
-                </button>
+                  <RotateCcw size={11} strokeWidth={2} />{t("featuredCatalogue.clearFilters")}</button>
               )}
             </div>
           </div>
@@ -1491,7 +1472,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                       className="zw-load-more-btn"
                     >
                       <span style={{ position: "relative", zIndex: 2 }}>
-                        Load More ({filtered.length - visibleCount} Remaining)
+                        {t("featuredCatalogue.loadMore", { count: filtered.length - visibleCount })}
                       </span>
                       <span className="zw-load-more-badge" aria-hidden="true">
                         <ArrowDown size={15} strokeWidth={2.1} />
@@ -1514,7 +1495,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                         padding: "4px 8px",
                       }}
                     >
-                      Show all {filtered.length} products
+                      {t("featuredCatalogue.showAll", { count: filtered.length })}
                     </button>
                   </>
                 )}
@@ -1543,7 +1524,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     }}
                   >
                     <ArrowUp size={12} strokeWidth={2} style={{ color: "#D44515" }} />
-                    <span>Back to Filters</span>
+                    <span>{t("featuredCatalogue.backToFilters")}</span>
                   </button>
                 )}
               </div>
@@ -1571,10 +1552,10 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                 }}
               >
                 {isInvalidSelection
-                  ? "Category or Subcategory Not Found"
+                  ? t("featuredCatalogue.categoryOrSubcategoryNotFound")
                   : isComingSoonEmpty
-                    ? `${activeSubInfo?.itemLabel || activeFilter.itemLabel} — Coming Soon`
-                    : "No Matching Products Found"}
+                    ? t("featuredCatalogue.comingSoon", { category: scopeLabel })
+                    : t("featuredCatalogue.noMatchingProductsFound")}
               </h3>
               <p
                 style={{
@@ -1586,10 +1567,10 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                 }}
               >
                 {isInvalidSelection
-                  ? "This category or subcategory link is not recognized in our catalogue. Browse our full collection or view all categories below."
+                  ? t("featuredCatalogue.thisCategoryOrSubcategoryLink")
                   : isComingSoonEmpty
-                    ? `Products for ${activeSubInfo?.itemLabel || activeFilter.itemLabel} under ${activeCategoryObj?.label || "this collection"} are coming soon. Enquire on WhatsApp for wholesale availability, or browse all items in ${activeCategoryObj?.label || "our catalogue"}.`
-                    : `No items in ${scopeLabel} matched your search or price filter. Reset refinements or explore another category.`}
+                    ? t("featuredCatalogue.comingSoonDetails", { category: scopeLabel })
+                    : t("featuredCatalogue.noItemsIn", { category: scopeLabel })}
               </p>
 
               <div
@@ -1612,7 +1593,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                   >
                     <MessageCircle size={15} strokeWidth={1.9} />
                     <span>
-                      Enquire About {activeSubInfo?.itemLabel || activeFilter.itemLabel}
+                      {t("featuredCatalogue.enquireAbout", { category: scopeLabel })}
                     </span>
                   </a>
                 )}
@@ -1630,9 +1611,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                       type="button"
                       onClick={clearToolbarRefinements}
                       className="zw-chip-toggle active"
-                    >
-                      Clear Search &amp; Filters
-                    </button>
+                    >{t("featuredCatalogue.clearSearchFilters")}</button>
                   )}
 
                   {activeFilter.subId && activeCategory !== "all" && activeCategoryObj && (
@@ -1641,7 +1620,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                       onClick={clearSubFilter}
                       className="zw-chip-toggle active"
                     >
-                      View All {activeCategoryObj.label}
+                      {t("featuredCatalogue.viewAllInCategory", { category: nav(activeCategoryObj.label) })}
                     </button>
                   )}
 
@@ -1650,7 +1629,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     onClick={resetToAllCatalogue}
                     className="zw-chip-toggle"
                   >
-                    View All {products.length} Products
+                    {t("featuredCatalogue.viewAllProducts", { count: products.length })}
                   </button>
                 </div>
               </div>

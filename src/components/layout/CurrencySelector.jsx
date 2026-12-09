@@ -1,12 +1,13 @@
+import { useLanguage } from "../../locales/useLanguage";
 import "./CurrencySelector.css";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { CurrencyContext, useCurrency } from "../../utils/currencyContext";
 
 const currencies = {
-  INR: { symbol: "₹", name: "Indian rupee" },
-  USD: { symbol: "$", name: "US dollar" },
-  EUR: { symbol: "€", name: "Euro" },
+  INR: { symbol: "₹" },
+  USD: { symbol: "$" },
+  EUR: { symbol: "€" },
 };
 const codes = Object.keys(currencies);
 const key = "zoowill.currency";
@@ -27,6 +28,7 @@ export function CurrencyProvider({ children }) {
 }
 
 export default function CurrencySelector() {
+  const { t } = useLanguage();
   const { currency, setCurrency } = useCurrency();
   const [active, setActive] = useState(null);
   const root = useRef(null);
@@ -84,7 +86,7 @@ export default function CurrencySelector() {
   return (
     <div className="zw-currency" ref={root}>
       <button type="button" role="combobox" className="zw-currency-trigger"
-        aria-label={`Shopping currency: ${currency}, ${currencies[currency].name}`}
+        aria-label={t("currencySelector.active", { currency, name: t(`currencySelector.name.${currency}`) })}
         aria-expanded={open} aria-haspopup="listbox" aria-controls={listId}
         aria-activedescendant={open ? `${listId}-${active}` : undefined}
         onKeyDown={handleKey} onBlur={() => setActive(null)}
@@ -93,13 +95,13 @@ export default function CurrencySelector() {
         {currency}
         <ChevronDown size={13} aria-hidden="true" />
       </button>
-      <ul id={listId} role="listbox" aria-label="Shopping currency" className="zw-currency-list" hidden={!open}>
+      <ul id={listId} role="listbox" aria-label={t("currencySelector.shoppingCurrency")} className="zw-currency-list" hidden={!open}>
         {codes.map(code => (
           <li key={code} id={`${listId}-${code}`} role="option"
             aria-selected={code === currency} data-active={code === active}
             onMouseDown={event => event.preventDefault()} onClick={() => choose(code)}>
             <span className="zw-currency-symbol" aria-hidden="true">{currencies[code].symbol}</span>
-            <span><strong>{code}</strong><small>{currencies[code].name}</small></span>
+            <span><strong>{code}</strong><small>{t(`currencySelector.name.${code}`)}</small></span>
             {code === currency && <Check size={15} strokeWidth={2.4} aria-hidden="true" />}
           </li>
         ))}

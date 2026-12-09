@@ -1,0 +1,340 @@
+{
+  "ru": {
+    "nav.saddles.label": {
+      "source": "Saddles & Kathis",
+      "text": "Сёдла и Kathis"
+    },
+    "nav.harnesses.label": {
+      "source": "Harnesses",
+      "text": "Упряжь"
+    },
+    "nav.bridles.label": {
+      "source": "Bridles & Bits",
+      "text": "Уздечки и удила"
+    },
+    "nav.halters.label": {
+      "source": "Halters & Leads",
+      "text": "Недоуздки и чомбуры"
+    },
+    "nav.stirrups.label": {
+      "source": "Stirrups & Girths",
+      "text": "Стремена и подпруги"
+    },
+    "nav.horsewear.label": {
+      "source": "Horsewear",
+      "text": "Одежда для лошадей"
+    },
+    "nav.protective-gear.label": {
+      "source": "Protective Gear",
+      "text": "Защитное снаряжение"
+    },
+    "nav.health-supplies.label": {
+      "source": "Health Supplies",
+      "text": "Средства ухода за здоровьем"
+    },
+    "nav.grooming.label": {
+      "source": "Grooming & Stable",
+      "text": "Уход за лошадьми и инвентарь"
+    },
+    "nav.rider.label": {
+      "source": "Rider & Apparel",
+      "text": "Одежда и экипировка всадника"
+    },
+    "nav.pets.label": {
+      "source": "Pet Supplies",
+      "text": "Товары для питомцев"
+    },
+    "heroSlider.slide.headline.01": {
+      "source": "Saddlery, riding tack\nand stable essentials.",
+      "text": "Сёдла, конная амуниция\nи всё необходимое для конюшни."
+    },
+    "heroSlider.slide.sub.01": {
+      "source": "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
+      "text": "Выбирайте сёдла, уздечки, одежду для лошадей и инструменты для ухода. Отдельные товары доступны на Amazon India. По оптовым заказам и вопросам о размерах свяжитесь с нами."
+    },
+    "heroSlider.slide.headline.02": {
+      "source": "Ready for the\nRide Ahead.",
+      "text": "Готовьтесь\nк следующей поездке."
+    },
+    "heroSlider.slide.sub.02": {
+      "source": "Explore English saddles for dressage and jumping, plus polo tack and everyday rider equipment.",
+      "text": "Посмотрите английские сёдла для выездки и конкура, снаряжение для поло и экипировку для повседневной верховой езды."
+    },
+    "heroSlider.slide.headline.03": {
+      "source": "Thoughtful Care.\nFrom Head to Hoof.",
+      "text": "Заботливый уход.\nОт головы до копыт."
+    },
+    "heroSlider.slide.sub.03": {
+      "source": "Find turnout rugs, halters, grooming tools and protective gear for everyday horse care.",
+      "text": "Выбирайте прогулочные попоны, недоуздки, инструменты для чистки и защитное снаряжение для ежедневного ухода за лошадьми."
+    },
+    "heroSlider.slide.headline.04": {
+      "source": "Uncompromising\nLeather Quality.",
+      "text": "Бескомпромиссное\nкачество кожи."
+    },
+    "heroSlider.slide.sub.04": {
+      "source": "Explore traditional Kashmiri Kathis alongside leather bridles, breastplates and driving harnesses.",
+      "text": "Откройте для себя традиционные Kashmiri Kathis, а также кожаные уздечки, нагрудники и упряжь для экипажей."
+    },
+    "product.1.name": {
+      "source": "Oval Soft-Bristle Grooming Brush with Hand Strap",
+      "text": "Овальная щётка для чистки с мягкой щетиной и ремешком для руки"
+    },
+    "product.1.description": {
+      "source": "Keep this oval brush near the top of the grooming kit for routine coat care. The soft bristles sweep away surface dust, and the adjustable hand strap lets you change how closely it sits in your palm. At 20 × 9 × 6 cm and 200 g, it is a compact option for grooming horses or cattle.",
+      "text": "Держите эту овальную щётку под рукой для регулярного ухода за шерстью. Мягкая щетина сметает пыль с поверхности, а регулируемый ремешок позволяет подобрать плотность посадки на ладони. Размеры 20 × 9 × 6 cm и вес 200 g делают её компактным инструментом для ухода за лошадьми или крупным рогатым скотом."
+    },
+    "product.107.name": {
+      "source": "ST020 350 W Animal Clipper with Carry Case",
+      "text": "Машинка для стрижки животных ST020 350 W с кейсом"
+    },
+    "product.107.description": {
+      "source": "The red and black ST020 is a 350 W corded animal clipper with a wide clipping head, adjustable blade tension and a vented body. The kit includes a hard carry case, cleaning brush, blade oil and adjustment tool.",
+      "text": "Красно-чёрная ST020 — это сетевая машинка для стрижки животных мощностью 350 W с широкой стригущей головкой, регулируемым натяжением ножа и вентилируемым корпусом. В комплект входят жёсткий кейс, щётка для чистки, масло для ножей и инструмент для регулировки."
+    },
+    "footer.2026ZoowillEquestrianHarshInternational": {
+      "source": "© 2026 Zoowill Equestrian (Harsh International). All rights reserved.",
+      "text": "© 2026 Zoowill Equestrian (Harsh International). Все права защищены."
+    },
+    "nav.saddles.kashmiri-kathis.plain-leather-kathi-17.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi finished with blue accent straps.",
+      "text": "Модель Kashmiri Kathi 17-inch из гладкой чёрной кожи с синими ремешками."
+    },
+    "nav.saddles.kashmiri-kathis.handle-support-kathi.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi built with a front grip handle.",
+      "text": "Модель Kashmiri Kathi 17-inch из гладкой чёрной кожи с передней ручкой."
+    },
+    "nav.grooming.grooming-tools.6-ring-hair-scraper.shortDesc": {
+      "source": "25.5 cm 6-ring stainless steel shedding and hair scraper with comfort grip.",
+      "text": "Скребок 6-ring из нержавеющей стали для удаления линяющей шерсти, с удобной ручкой. Длина 25.5 cm."
+    },
+    "nav.grooming.grooming-tools.350w-electric-animal-clipper.shortDesc": {
+      "source": "High-torque 350W ST020 electric clipper for neat horse coat trimming.",
+      "text": "Электрическая машинка ST020 350W с высоким крутящим моментом для аккуратной стрижки лошадей."
+    }
+  },
+  "de": {
+    "nav.saddles.label": {
+      "source": "Saddles & Kathis",
+      "text": "Sättel & Kathis"
+    },
+    "nav.harnesses.label": {
+      "source": "Harnesses",
+      "text": "Fahrgeschirre"
+    },
+    "nav.bridles.label": {
+      "source": "Bridles & Bits",
+      "text": "Trensen & Gebisse"
+    },
+    "nav.halters.label": {
+      "source": "Halters & Leads",
+      "text": "Halfter & Führstricke"
+    },
+    "nav.stirrups.label": {
+      "source": "Stirrups & Girths",
+      "text": "Steigbügel & Sattelgurte"
+    },
+    "nav.horsewear.label": {
+      "source": "Horsewear",
+      "text": "Pferdebekleidung"
+    },
+    "nav.protective-gear.label": {
+      "source": "Protective Gear",
+      "text": "Schutzausrüstung"
+    },
+    "nav.health-supplies.label": {
+      "source": "Health Supplies",
+      "text": "Gesundheitsbedarf"
+    },
+    "nav.grooming.label": {
+      "source": "Grooming & Stable",
+      "text": "Pferdepflege & Stallbedarf"
+    },
+    "nav.rider.label": {
+      "source": "Rider & Apparel",
+      "text": "Reitbekleidung & Ausrüstung"
+    },
+    "nav.pets.label": {
+      "source": "Pet Supplies",
+      "text": "Haustierbedarf"
+    },
+    "heroSlider.slide.headline.01": {
+      "source": "Saddlery, riding tack\nand stable essentials.",
+      "text": "Sättel, Reitausrüstung\nund alles für den Stall."
+    },
+    "heroSlider.slide.sub.01": {
+      "source": "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
+      "text": "Entdecken Sie Sättel, Trensen, Pferdebekleidung und Pflegezubehör. Ausgewählte Produkte gibt es bei Amazon India. Bei Fragen zu größeren Bestellungen oder Größen können Sie uns kontaktieren."
+    },
+    "heroSlider.slide.headline.02": {
+      "source": "Ready for the\nRide Ahead.",
+      "text": "Bereit für den\nnächsten Ausritt."
+    },
+    "heroSlider.slide.sub.02": {
+      "source": "Explore English saddles for dressage and jumping, plus polo tack and everyday rider equipment.",
+      "text": "Entdecken Sie englische Dressur- und Springsättel sowie Poloausrüstung und Reitzubehör für den Alltag."
+    },
+    "heroSlider.slide.headline.03": {
+      "source": "Thoughtful Care.\nFrom Head to Hoof.",
+      "text": "Sorgfältige Pflege.\nVom Kopf bis zum Huf."
+    },
+    "heroSlider.slide.sub.03": {
+      "source": "Find turnout rugs, halters, grooming tools and protective gear for everyday horse care.",
+      "text": "Hier finden Sie Weidedecken, Halfter, Pflegezubehör und Schutzausrüstung für die tägliche Pferdepflege."
+    },
+    "heroSlider.slide.headline.04": {
+      "source": "Uncompromising\nLeather Quality.",
+      "text": "Kompromisslose\nLederqualität."
+    },
+    "heroSlider.slide.sub.04": {
+      "source": "Explore traditional Kashmiri Kathis alongside leather bridles, breastplates and driving harnesses.",
+      "text": "Entdecken Sie traditionelle Kashmiri Kathis sowie Ledertrensen, Vorderzeuge und Fahrgeschirre."
+    },
+    "product.1.name": {
+      "source": "Oval Soft-Bristle Grooming Brush with Hand Strap",
+      "text": "Ovale Pflegebürste mit weichen Borsten und Handschlaufe"
+    },
+    "product.1.description": {
+      "source": "Keep this oval brush near the top of the grooming kit for routine coat care. The soft bristles sweep away surface dust, and the adjustable hand strap lets you change how closely it sits in your palm. At 20 × 9 × 6 cm and 200 g, it is a compact option for grooming horses or cattle.",
+      "text": "Halten Sie diese ovale Bürste für die regelmäßige Fellpflege griffbereit. Die weichen Borsten entfernen Staub von der Oberfläche. Mit der verstellbaren Handschlaufe können Sie einstellen, wie fest die Bürste an Ihrer Hand anliegt. Mit 20 × 9 × 6 cm und 200 g ist sie eine kompakte Option für die Pflege von Pferden oder Rindern."
+    },
+    "nav.saddles.kashmiri-kathis.plain-leather-kathi-17.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi finished with blue accent straps.",
+      "text": "Schlichter Kashmiri Kathi 17-inch aus schwarzem Leder mit blauen Ziergurten."
+    },
+    "nav.saddles.kashmiri-kathis.handle-support-kathi.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi built with a front grip handle.",
+      "text": "Schlichter Kashmiri Kathi 17-inch aus schwarzem Leder mit einem Griff an der Vorderseite."
+    },
+    "nav.grooming.grooming-tools.6-ring-hair-scraper.shortDesc": {
+      "source": "25.5 cm 6-ring stainless steel shedding and hair scraper with comfort grip.",
+      "text": "6-ring Fellschaber aus Edelstahl mit bequemem Griff zum Entfernen loser Haare, 25.5 cm lang."
+    },
+    "nav.grooming.grooming-tools.350w-electric-animal-clipper.shortDesc": {
+      "source": "High-torque 350W ST020 electric clipper for neat horse coat trimming.",
+      "text": "Elektrische Schermaschine ST020 350W mit hohem Drehmoment für eine saubere Schur von Pferden."
+    },
+    "footer.2026ZoowillEquestrianHarshInternational": {
+      "source": "© 2026 Zoowill Equestrian (Harsh International). All rights reserved.",
+      "text": "© 2026 Zoowill Equestrian (Harsh International). Alle Rechte vorbehalten."
+    },
+    "product.107.name": {
+      "source": "ST020 350 W Animal Clipper with Carry Case",
+      "text": "ST020 350 W Tierschermaschine mit Transportkoffer"
+    }
+  },
+  "fr": {
+    "nav.saddles.label": {
+      "source": "Saddles & Kathis",
+      "text": "Selles et Kathis"
+    },
+    "nav.harnesses.label": {
+      "source": "Harnesses",
+      "text": "Harnais"
+    },
+    "nav.bridles.label": {
+      "source": "Bridles & Bits",
+      "text": "Brides et mors"
+    },
+    "nav.halters.label": {
+      "source": "Halters & Leads",
+      "text": "Licols et longes"
+    },
+    "nav.stirrups.label": {
+      "source": "Stirrups & Girths",
+      "text": "Étriers et sangles"
+    },
+    "nav.horsewear.label": {
+      "source": "Horsewear",
+      "text": "Textile pour chevaux"
+    },
+    "nav.protective-gear.label": {
+      "source": "Protective Gear",
+      "text": "Équipement de protection"
+    },
+    "nav.health-supplies.label": {
+      "source": "Health Supplies",
+      "text": "Matériel de soins"
+    },
+    "nav.grooming.label": {
+      "source": "Grooming & Stable",
+      "text": "Pansage et matériel d’écurie"
+    },
+    "nav.rider.label": {
+      "source": "Rider & Apparel",
+      "text": "Tenues et équipement du cavalier"
+    },
+    "nav.pets.label": {
+      "source": "Pet Supplies",
+      "text": "Articles pour animaux de compagnie"
+    },
+    "heroSlider.slide.headline.01": {
+      "source": "Saddlery, riding tack\nand stable essentials.",
+      "text": "Sellerie, équipement équestre\net essentiels pour l’écurie."
+    },
+    "heroSlider.slide.sub.01": {
+      "source": "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
+      "text": "Découvrez nos selles, brides, textiles pour chevaux et accessoires de pansage. Retrouvez une sélection de produits sur Amazon India ou contactez-nous pour vos commandes en quantité et vos questions de taille."
+    },
+    "heroSlider.slide.headline.02": {
+      "source": "Ready for the\nRide Ahead.",
+      "text": "Prêt pour la\nprochaine sortie."
+    },
+    "heroSlider.slide.sub.02": {
+      "source": "Explore English saddles for dressage and jumping, plus polo tack and everyday rider equipment.",
+      "text": "Découvrez nos selles anglaises de dressage et de saut d’obstacles, ainsi que notre matériel de polo et l’équipement du cavalier au quotidien."
+    },
+    "heroSlider.slide.headline.03": {
+      "source": "Thoughtful Care.\nFrom Head to Hoof.",
+      "text": "Des soins attentifs.\nDe la tête aux sabots."
+    },
+    "heroSlider.slide.sub.03": {
+      "source": "Find turnout rugs, halters, grooming tools and protective gear for everyday horse care.",
+      "text": "Retrouvez des couvertures d’extérieur, des licols, des accessoires de pansage et des protections pour les soins quotidiens de votre cheval."
+    },
+    "heroSlider.slide.headline.04": {
+      "source": "Uncompromising\nLeather Quality.",
+      "text": "Un cuir de qualité\nsans compromis."
+    },
+    "heroSlider.slide.sub.04": {
+      "source": "Explore traditional Kashmiri Kathis alongside leather bridles, breastplates and driving harnesses.",
+      "text": "Découvrez les traditionnelles Kashmiri Kathis, ainsi que des brides en cuir, des colliers de chasse et des harnais d’attelage."
+    },
+    "product.1.name": {
+      "source": "Oval Soft-Bristle Grooming Brush with Hand Strap",
+      "text": "Brosse de pansage ovale à poils souples avec dragonne"
+    },
+    "product.1.description": {
+      "source": "Keep this oval brush near the top of the grooming kit for routine coat care. The soft bristles sweep away surface dust, and the adjustable hand strap lets you change how closely it sits in your palm. At 20 × 9 × 6 cm and 200 g, it is a compact option for grooming horses or cattle.",
+      "text": "Gardez cette brosse ovale à portée de main pour l’entretien régulier du pelage. Les poils souples balaient la poussière en surface et la dragonne réglable permet d’ajuster le maintien dans la paume. Avec ses dimensions de 20 × 9 × 6 cm et son poids de 200 g, elle constitue une option compacte pour le pansage des chevaux ou des bovins."
+    },
+    "nav.saddles.kashmiri-kathis.plain-leather-kathi-17.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi finished with blue accent straps.",
+      "text": "Kashmiri Kathi 17-inch en cuir noir uni avec des sangles décoratives bleues."
+    },
+    "nav.saddles.kashmiri-kathis.handle-support-kathi.shortDesc": {
+      "source": "Plain black leather 17-inch Kashmiri Kathi built with a front grip handle.",
+      "text": "Kashmiri Kathi 17-inch en cuir noir uni avec une poignée à l’avant."
+    },
+    "nav.grooming.grooming-tools.6-ring-hair-scraper.shortDesc": {
+      "source": "25.5 cm 6-ring stainless steel shedding and hair scraper with comfort grip.",
+      "text": "Étrille 6-ring en acier inoxydable avec poignée confortable pour enlever les poils morts. Longueur de 25.5 cm."
+    },
+    "nav.grooming.grooming-tools.350w-electric-animal-clipper.shortDesc": {
+      "source": "High-torque 350W ST020 electric clipper for neat horse coat trimming.",
+      "text": "Tondeuse électrique ST020 350W à couple élevé pour tondre proprement les chevaux."
+    },
+    "footer.2026ZoowillEquestrianHarshInternational": {
+      "source": "© 2026 Zoowill Equestrian (Harsh International). All rights reserved.",
+      "text": "© 2026 Zoowill Equestrian (Harsh International). Tous droits réservés."
+    },
+    "product.107.name": {
+      "source": "ST020 350 W Animal Clipper with Carry Case",
+      "text": "Tondeuse pour animaux ST020 350 W avec mallette de transport"
+    },
+    "quickViewModal.youMayAlsoLike2": {
+      "source": "You May Also Like",
+      "text": "Vous aimerez aussi"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { ProductRating } from "../reviews/ProductReviews";
 import ProductImage from "../catalogue/ProductImage";
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -12,6 +13,7 @@ import { getCategoryLabel, navigateToCatalogueFilter } from "../../data/navigati
 gsap.registerPlugin(ScrollTrigger);
 
 export default function BestSellers({ onView }) {
+  const { t, nav, productText, priceText, discountText } = useLanguage();
   const { currency } = useCurrency();
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -677,17 +679,15 @@ export default function BestSellers({ onView }) {
       <section id="bestsellers" ref={sectionRef} className="zw-bs-sec">
         <div className="bs-heading zw-bs-header">
           <div className="zw-bs-heading-copy">
-            <h2 className="zw-bs-main-title">Featured products</h2>
-            <p className="zw-bs-subtitle">
-              Explore a selection of Kashmiri Kathis, leather harnesses and everyday riding essentials.
-            </p>
+            <h2 className="zw-bs-main-title">{t("bestSellers.featuredProducts")}</h2>
+            <p className="zw-bs-subtitle">{t("bestSellers.exploreASelectionOfKashmiri")}</p>
           </div>
 
           <div className="zw-bs-controls">
             <div className="zw-bs-arrows">
               <button
                 type="button"
-                aria-label="Scroll left"
+                aria-label={t("bestSellers.scrollLeft")}
                 disabled={!canPrev}
                 onClick={() => scrollTrack(-1)}
                 className="zw-bs-arrow-btn prev"
@@ -696,7 +696,7 @@ export default function BestSellers({ onView }) {
               </button>
               <button
                 type="button"
-                aria-label="Scroll right"
+                aria-label={t("bestSellers.scrollRight")}
                 disabled={!canNext}
                 onClick={() => scrollTrack(1)}
                 className="zw-bs-arrow-btn next"
@@ -713,7 +713,7 @@ export default function BestSellers({ onView }) {
               }}
               className="zw-bs-explore-btn"
             >
-              <span style={{ position: "relative", zIndex: 2 }}>Explore All</span>
+              <span style={{ position: "relative", zIndex: 2 }}>{t("bestSellers.exploreAll")}</span>
               <span className="zw-bs-explore-badge" aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={2.1} />
               </span>
@@ -741,21 +741,21 @@ export default function BestSellers({ onView }) {
 
                 <div className="zw-bs-body">
                   <div className="zw-bs-meta-row">
-                    <span className="zw-bs-cat">{getCategoryLabel(product.category)}</span>
+                    <span className="zw-bs-cat">{nav(getCategoryLabel(product.category))}</span>
                     {offer.discount && (
-                      <span className="zw-bs-discount">{offer.discount}</span>
+                      <span className="zw-bs-discount">{discountText(offer.discount)}</span>
                     )}
                   </div>
 
-                  <h3 className="zw-bs-title">{product.name}</h3>
-                  <p className="zw-product-caption">{product.caption}</p>
+                  <h3 className="zw-bs-title">{productText(product, "name")}</h3>
+                  <p className="zw-product-caption">{productText(product, "caption")}</p>
                   <ProductRating productId={product.id} />
                 </div>
               </div>
 
               <div className="zw-bs-footer">
                 <div>
-                  <p className="zw-bs-price">{offer.priceLabel}</p>
+                  <p className="zw-bs-price">{priceText(offer)}</p>
                   {offer.mrpLabel && (
                     <p className="zw-bs-mrp">{offer.mrpLabel}</p>
                   )}
@@ -769,7 +769,7 @@ export default function BestSellers({ onView }) {
                   }}
                   className="zw-bs-details-btn"
                 >
-                  <span style={{ position: "relative", zIndex: 2 }}>Details</span>
+                  <span style={{ position: "relative", zIndex: 2 }}>{t("bestSellers.details")}</span>
                   <span className="zw-bs-details-badge" aria-hidden="true">
                     <ArrowUpRight size={13} strokeWidth={2.1} />
                   </span>
@@ -781,7 +781,7 @@ export default function BestSellers({ onView }) {
         </div>
 
         {bestSellers.length > 1 && (
-          <div className="zw-bs-dots" role="tablist" aria-label="Product slides">
+          <div className="zw-bs-dots" role="tablist" aria-label={t("bestSellers.productSlides")}>
             {bestSellers.map((item, idx) => {
               const isActive = activeIndex === idx;
               return (
@@ -790,7 +790,7 @@ export default function BestSellers({ onView }) {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Go to ${item.name}`}
+                  aria-label={t("bestSellers.goToProduct", { product: productText(item, "name") })}
                   onClick={() => scrollToCard(idx)}
                   className="zw-bs-dot-hit"
                 >

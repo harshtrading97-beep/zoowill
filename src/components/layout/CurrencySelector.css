@@ -83,6 +83,6 @@
   .zw-utility-bar a[href^="mailto:"] { padding: 6px; }
 }
 @media (max-width: 420px) {
-  .zw-detail-actions button[aria-label="Back to catalogue"] { display: none; }
+  .zw-detail-actions .zw-pm-back-to-catalogue { display: none; }
 }
 

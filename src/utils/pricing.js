@@ -19,8 +19,7 @@ export function productOffer(product, currency) {
   const showOriginalOffer = currency === "INR" && price !== null && price === product.priceINR;
   return {
     price, buyUrl, seller,
-    priceLabel: price !== null ? formatMoney(price, currency) : buyUrl ? `Check price at ${seller}` : "Price on enquiry",
-    buyLabel: buyUrl ? `View on ${seller}` : "Ask for buying options",
+    priceLabel: price !== null ? formatMoney(price, currency) : null,
     mrpLabel: showOriginalOffer && product.mrp > price ? formatMoney(product.mrp, currency) : null,
     discount: showOriginalOffer ? product.discount : null,
   };

@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +10,7 @@ import { saddlesKathisImg } from "../../data/productImages";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function BrandHeritage() {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const imgRef     = useRef(null);
   const textRef    = useRef(null);
@@ -459,7 +461,7 @@ export default function BrandHeritage() {
               <div ref={imgRef} className="zw-heritage-img-box">
                 <img
                   src={saddlesKathisImg}
-                  alt="Zoowill Artisan Saddlery & Kashmiri Kathis"
+                  alt={t("brandHeritage.zoowillArtisanSaddleryKashmiriKathis")}
                   loading="lazy"
                   decoding="async"
                   onError={handleImageError}
@@ -494,9 +496,7 @@ export default function BrandHeritage() {
                     color: "#D44515",
                     marginBottom: 4,
                   }}
-                >
-                  Traditional Craftsmanship
-                </span>
+                >{t("brandHeritage.traditionalCraftsmanship")}</span>
                 <p
                   style={{
                     fontFamily: "'Cormorant Garamond', serif",
@@ -505,9 +505,7 @@ export default function BrandHeritage() {
                     color: "#1A1715",
                     lineHeight: 1.25,
                   }}
-                >
-                  Handcrafted Saddlery &amp; Equestrian Gear
-                </p>
+                >{t("brandHeritage.handcraftedSaddleryEquestrianGear")}</p>
                 <p
                   style={{
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -533,9 +531,7 @@ export default function BrandHeritage() {
                     fontWeight: 500,
                     color: "#D44515",
                   }}
-                >
-                  The Story of Zoowill
-                </span>
+                >{t("brandHeritage.theStoryOfZoowill")}</span>
               </div>
 
               <h2
@@ -549,9 +545,7 @@ export default function BrandHeritage() {
                   letterSpacing: "-0.01em",
                   marginBottom: 20,
                 }}
-              >
-                Rooted in Indian Craft. Made for the World of Equestrianism.
-              </h2>
+              >{t("brandHeritage.rootedInIndianCraftMade")}</h2>
 
               <p
                 className="reveal-line"
@@ -562,15 +556,7 @@ export default function BrandHeritage() {
                   color: "#524A44",
                   marginBottom: 15,
                 }}
-              >
-                Zoowill brings together the rich heritage of Indian saddlery and
-                the evolving needs of modern equestrian life. Inspired by
-                generations of traditional craftsmanship, we offer a
-                thoughtfully curated collection of equestrian equipment — from
-                handcrafted Kashmiri Kathis and traditional Aligarh Rakabs to
-                premium leather harnesses, riding saddles, and everyday
-                essentials for horses and stables.
-              </p>
+              >{t("brandHeritage.zoowillBringsTogetherTheRich")}</p>
 
               <p
                 className="reveal-line"
@@ -581,14 +567,7 @@ export default function BrandHeritage() {
                   color: "#6B625C",
                   marginBottom: 15,
                 }}
-              >
-                Every piece reflects a connection between tradition,
-                functionality, and quality. From the intricate detailing of
-                brass-fitted Kathis and the distinctive craftsmanship of
-                traditional iron Rakabs to contemporary riding essentials, our
-                collection celebrates India&apos;s saddlery heritage while
-                embracing the standards of modern equestrianism.
-              </p>
+              >{t("brandHeritage.everyPieceReflectsAConnection")}</p>
 
               <p
                 className="reveal-line"
@@ -599,11 +578,7 @@ export default function BrandHeritage() {
                   color: "#6B625C",
                   marginBottom: 18,
                 }}
-              >
-                Whether for professional riders, horse owners, or equestrian
-                enthusiasts, Zoowill is committed to bringing together products
-                that honour tradition and serve the demands of everyday riding.
-              </p>
+              >{t("brandHeritage.whetherForProfessionalRidersHorse")}</p>
 
               <p
                 className="reveal-line"
@@ -615,9 +590,7 @@ export default function BrandHeritage() {
                   color: "#1A1715",
                   marginBottom: 24,
                 }}
-              >
-                Our Heritage. Your Equestrian Journey.
-              </p>
+              >{t("brandHeritage.ourHeritageYourEquestrianJourney")}</p>
 
               <div className="reveal-line" style={{ marginBottom: 12 }}>
                 <p
@@ -629,17 +602,15 @@ export default function BrandHeritage() {
                     textTransform: "uppercase",
                     color: "#8C827A",
                   }}
-                >
-                  The Craft Behind Zoowill
-                </p>
+                >{t("brandHeritage.theCraftBehindZoowill")}</p>
               </div>
 
               {/* Evergreen Heritage Pillars derived from single data source */}
               <div className="reveal-line zw-heritage-stats">
                 {[
-                  { num: String(NAV_CATEGORIES.length).padStart(2, "0"), label: "Curated Categories" },
-                  { num: "PAN-India", label: "Retail & Wholesale" },
-                  { num: "Kanpur", label: "Artisan Saddlery Origin" },
+                  { num: String(NAV_CATEGORIES.length).padStart(2, "0"), label: t("brandHeritage.stat.categories") },
+                  { num: "PAN-India", label: t("brandHeritage.stat.orders") },
+                  { num: "Kanpur", label: t("brandHeritage.stat.origin") },
                 ].map((stat) => (
                   <div key={stat.label} className="zw-heritage-stat-item">
                     <p
@@ -687,9 +658,7 @@ export default function BrandHeritage() {
                     color: "#D44515",
                     marginBottom: 5,
                   }}
-                >
-                  Traditional Craftsmanship
-                </p>
+                >{t("brandHeritage.traditionalCraftsmanship")}</p>
                 <p
                   style={{
                     fontFamily: "'Cormorant Garamond', serif",
@@ -698,9 +667,7 @@ export default function BrandHeritage() {
                     color: "#1A1715",
                     lineHeight: 1.4,
                   }}
-                >
-                  Kashmiri Brass Kathis &nbsp;·&nbsp; Aligarh Iron Rakabs &nbsp;·&nbsp; Drum-Dyed Leather
-                </p>
+                >{t("brandHeritage.kashmiriBrassKathisAligarhIron")}</p>
               </div>
 
               {/* Bespoke Luxury Collection CTA */}
@@ -713,9 +680,7 @@ export default function BrandHeritage() {
                   }}
                   className="zw-heritage-cta"
                 >
-                  <span style={{ position: "relative", zIndex: 2 }}>
-                    Discover the Zoowill Collection
-                  </span>
+                  <span style={{ position: "relative", zIndex: 2 }}>{t("brandHeritage.discoverTheZoowillCollection")}</span>
                   <span className="zw-heritage-cta-badge" aria-hidden="true">
                     <ArrowUpRight size={15} strokeWidth={2.1} />
                   </span>
@@ -737,9 +702,7 @@ export default function BrandHeritage() {
                   color: "#D44515",
                   marginBottom: 4,
                 }}
-              >
-                Zoowill Products on Amazon India
-              </span>
+              >{t("brandHeritage.zoowillProductsOnAmazonIndia")}</span>
               <h3
                 style={{
                   fontFamily: "'Cormorant Garamond', serif",
@@ -749,9 +712,7 @@ export default function BrandHeritage() {
                   lineHeight: 1.18,
                   marginBottom: 8,
                 }}
-              >
-                Shop Zoowill on Amazon
-              </h3>
+              >{t("brandHeritage.shopZoowillOnAmazon")}</h3>
               <p
                 style={{
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -759,9 +720,7 @@ export default function BrandHeritage() {
                   color: "#6B625C",
                   lineHeight: 1.62,
                 }}
-              >
-                Browse Zoowill listings directly on Amazon India for handcrafted saddlery, riding tack, and horse-care essentials with PAN-India delivery.
-              </p>
+              >{t("brandHeritage.browseZoowillListingsDirectlyOn")}</p>
             </div>
 
             <a
@@ -780,7 +739,7 @@ export default function BrandHeritage() {
                 }}
               >
                 <ShoppingBag size={14} strokeWidth={1.9} />
-                <span>Shop Zoowill on Amazon</span>
+                <span>{t("brandHeritage.shopZoowillOnAmazon")}</span>
               </span>
               <span className="zw-amazon-btn-badge" aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={2.1} />

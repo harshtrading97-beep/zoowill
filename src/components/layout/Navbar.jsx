@@ -1,5 +1,6 @@
 // Reusable Main Navbar component with single-owner mega menu state, safe diagonal hover-intent,
 // deterministic 1-click chevron toggle, direct category label navigation & keyboard accessibility.
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
@@ -27,6 +28,7 @@ function getRouteActiveCategory() {
 }
 
 export default function Navbar() {
+  const { t, nav } = useLanguage();
   const [activeMegaId, setActiveMegaId] = useState(null);
   const [activeRouteCategory, setActiveRouteCategory] = useState(getRouteActiveCategory);
 
@@ -296,7 +298,7 @@ export default function Navbar() {
     <div ref={wrapperRef} onMouseLeave={scheduleCloseMega} onBlur={handleBlur}>
       <nav
         className="zw-cat-nav-bar"
-        aria-label="Product Categories"
+        aria-label={t("navbar.productCategories")}
         onMouseMove={handleNavBarMouseMove}
       >
         {NAV_CATEGORIES.map((cat, idx) => {
@@ -337,7 +339,7 @@ export default function Navbar() {
                 }}
                 className={`zw-nav-link ${isActive ? "is-active" : ""}`}
               >
-                {cat.label}
+                {nav(cat.label)}
               </a>
 
               <button
@@ -348,7 +350,7 @@ export default function Navbar() {
                 aria-expanded={isMegaOpen}
                 aria-haspopup="true"
                 aria-controls={`zw-mega-${cat.id}`}
-                aria-label={`Toggle ${cat.label} submenu`}
+                aria-label={t("navbar.toggleCategory", { category: nav(cat.label) })}
                 onMouseEnter={() => scheduleOpenMega(cat.id)}
                 onMouseDown={(e) => handleChevronPointerDown(e, cat.id)}
                 onClick={(e) => handleChevronClick(e, cat.id)}

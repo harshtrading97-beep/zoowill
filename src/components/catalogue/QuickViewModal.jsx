@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useState, useEffect, useCallback, useRef } from "react";
 import {
   X,
@@ -11,6 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import CurrencySelector from "../layout/CurrencySelector";
+import LanguageSelector from "../layout/LanguageSelector";
 import { useCurrency } from "../../utils/currencyContext";
 import { productOffer } from "../../utils/pricing";
 import { CATALOGUE_META, products } from "../../data/products";
@@ -30,6 +32,7 @@ import ProductImage from "./ProductImage";
 import ProductSpecifications from "./ProductSpecifications";
 
 export default function ProductModal({ product, contextCategory, onClose, onGoHome, onGoToCategory, onViewProduct }) {
+  const { t, nav, productText, priceText, buyText, discountText } = useLanguage();
   const { currency } = useCurrency();
   const [copied, setCopied]               = useState(false);
   const scrollContainerRef                = useRef(null);
@@ -45,9 +48,9 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
       clearTimeout(shareTimer.current);
       shareTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt("Copy the product link", url);
+      window.prompt(t("quickViewModal.copyPrompt"), url);
     }
-  }, [product.id]);
+  }, [product.id, t]);
 
   useEffect(() => {
     const origBodyOverflow = document.body.style.overflow;
@@ -86,7 +89,8 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
   if (!product) return null;
 
   const categoryId = normalizeCategoryId(contextCategory || product.category);
-  const categoryLabel = getCategoryLabel(categoryId);
+  const categoryLabel = nav(getCategoryLabel(categoryId));
+  const name = productText(product, "name");
   const primarySub = getProductPrimarySubcategory(product, categoryId);
   const relatedProducts = getRelatedProducts(product, products, 4);
 
@@ -550,7 +554,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               <button
                 type="button"
                 onClick={onGoHome || onClose}
-                title="Go to Home"
+                title={t("quickViewModal.goToHome")}
                 style={{
                   background: "none",
                   border: "none",
@@ -572,10 +576,8 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 />
               </button>
 
-              <nav className="zw-pm-breadcrumb" aria-label="Breadcrumb">
-                <button type="button" onClick={onGoHome || onClose} className="zw-pm-crumb-btn">
-                  Home
-                </button>
+              <nav className="zw-pm-breadcrumb" aria-label={t("quickViewModal.breadcrumb")}>
+                <button type="button" onClick={onGoHome || onClose} className="zw-pm-crumb-btn">{t("quickViewModal.home")}</button>
                 <ChevronRight size={12} style={{ color: "#B8AEA6", flexShrink: 0 }} />
                 <button
                   type="button"
@@ -597,7 +599,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                       }
                       className="zw-pm-crumb-btn"
                     >
-                      {primarySub.label}
+                      {nav(primarySub.label)}
                     </button>
                   </>
                 )}
@@ -614,33 +616,34 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     maxWidth: 260,
                   }}
                 >
-                  {product.name}
+                  {name}
                 </span>
               </nav>
             </div>
 
             <div className="zw-detail-actions" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
               <CurrencySelector />
+              <LanguageSelector />
               <button
                 type="button"
                 onClick={handleShare}
-                title="Copy link"
+                title={t("quickViewModal.copyLink")}
                 className={`zw-pm-pill-btn ${copied ? "is-copied" : ""}`}
               >
                 {copied ? <Check size={13} /> : <Share2 size={13} />}
-                <span className="hidden sm:inline">{copied ? "Copied" : "Share"}</span>
+                <span className="hidden sm:inline">{copied ? t("quickViewModal.copied") : t("quickViewModal.share")}</span>
               </button>
 
-              <button type="button" onClick={onClose} className="zw-pm-pill-btn" aria-label="Back to catalogue">
+              <button type="button" onClick={onClose} className="zw-pm-pill-btn zw-pm-back-to-catalogue" aria-label={t("quickViewModal.backToCatalogue")}>
                 <ArrowLeft size={14} />
-                <span className="hidden md:inline">Back to Catalogue</span>
-                <span className="inline md:hidden">Back</span>
+                <span className="hidden md:inline">{t("quickViewModal.backToCatalogue2")}</span>
+                <span className="inline md:hidden">{t("quickViewModal.back")}</span>
               </button>
 
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close product view"
+                aria-label={t("quickViewModal.closeProductView")}
                 className="zw-pm-close-circle"
               >
                 <X size={17} strokeWidth={1.9} />
@@ -680,7 +683,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   }}
                 >
                   {categoryLabel}
-                  {primarySub ? ` › ${primarySub.label}` : ""}
+                  {primarySub ? ` › ${nav(primarySub.label)}` : ""}
                   &nbsp;·&nbsp; SKU: {product.sku}
                   {product.asin ? ` · ASIN: ${product.asin}` : ""}
                 </span>
@@ -698,10 +701,10 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   marginBottom: 10,
                 }}
               >
-                {product.name}
+                {name}
               </h1>
 
-              <p className="zw-detail-caption">{product.caption}</p>
+              <p className="zw-detail-caption">{productText(product, "caption")}</p>
               <ProductRating productId={product.id} />
             </div>
 
@@ -724,7 +727,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     lineHeight: 1,
                   }}
                 >
-                  {offer.priceLabel}
+                  {priceText(offer)}
                 </span>
 
                 {offer.mrpLabel && (
@@ -752,7 +755,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                       borderRadius: 100,
                     }}
                   >
-                    {offer.discount}
+                    {discountText(offer.discount)}
                   </span>
                 )}
               </div>
@@ -765,9 +768,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   lineHeight: 1.5,
                   marginBottom: 12,
                 }}
-              >
-                Catalogue prices are indicative. Check the current price and availability with your purchase channel.
-              </p>
+              >{t("quickViewModal.cataloguePricesAreIndicativeCheck")}</p>
 
               <div
                 style={{
@@ -783,10 +784,8 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   color: "#736B65",
                 }}
               >
-                <span>Retail &amp; bulk stable enquiries welcome</span>
-                <span style={{ fontWeight: 700, color: "#1A1715" }}>
-                  Availability on enquiry
-                </span>
+                <span>{t("quickViewModal.retailBulkStableEnquiriesWelcome")}</span>
+                <span style={{ fontWeight: 700, color: "#1A1715" }}>{t("quickViewModal.availabilityOnEnquiry")}</span>
               </div>
             </div>
 
@@ -807,7 +806,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   }}
                 >
                   <ShoppingBag size={16} strokeWidth={2} />
-                  <span>{offer.buyLabel}</span>
+                  <span>{buyText(offer)}</span>
                 </span>
                 <span className="zw-pm-amazon-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.2} />
@@ -834,7 +833,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     strokeWidth={2}
                     style={{ color: "#D44515" }}
                   />
-                  <span>Ask about this product on WhatsApp</span>
+                  <span>{t("quickViewModal.askAboutThisProductOn")}</span>
                 </span>
                 <span className="zw-pm-wa-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.1} />
@@ -850,14 +849,12 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   textAlign: "center",
                   padding: "2px 6px 0",
                 }}
-              >
-                The seller sets the final checkout price, shipping charges and return terms.
-              </p>
+              >{t("quickViewModal.theSellerSetsTheFinal")}</p>
             </div>
 
             <section className="zw-pm-info-card" aria-labelledby="product-overview">
-              <h2 id="product-overview" className="zw-product-section-heading">Product overview</h2>
-              <p className="zw-product-overview">{product.description}</p>
+              <h2 id="product-overview" className="zw-product-section-heading">{t("quickViewModal.productOverview")}</h2>
+              <p className="zw-product-overview">{productText(product, "description")}</p>
             </section>
 
             <section className="zw-pm-info-card" aria-labelledby="product-specs">
@@ -876,7 +873,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 }}
               >
                 <Layers size={14} style={{ color: "#D44515" }} />
-                <span>Key features &amp; specifications</span>
+                <span>{t("quickViewModal.keyFeaturesSpecifications")}</span>
               </h2>
 
               <ProductSpecifications product={product} />
@@ -909,7 +906,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                         flexShrink: 0,
                       }}
                     />
-                    <span>{spec}</span>
+                    <span>{productText(product, `highlights.${i}`, spec)}</span>
                   </li>
                 ))}
                 <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
@@ -924,9 +921,9 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     }}
                   />
                   <span>
-                    <strong>Manufacturer:</strong>{" "}
+                    <strong>{t("quickViewModal.manufacturer")}</strong>{" "}
                     {product.manufacturer || CATALOGUE_META.manufacturer},{" "}
-                    {product.countryOfOrigin ? product.countryOfOrigin : CATALOGUE_META.origin}.
+                    {product.countryOfOrigin ? productText(product, "countryOfOrigin") : CATALOGUE_META.origin}.
                   </span>
                 </li>
                 {product.partNumber && (
@@ -942,7 +939,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                       }}
                     />
                     <span>
-                      <strong>Part Reference:</strong> {product.partNumber}
+                      <strong>{t("quickViewModal.partReference")}</strong> {product.partNumber}
                     </span>
                   </li>
                 )}
@@ -951,25 +948,23 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
 
             {product.fitNote && (
               <section className="zw-pm-info-card" aria-labelledby="product-fit">
-                <h2 id="product-fit" className="zw-product-section-heading">Fit and measurements</h2>
-                <p className="zw-product-overview">{product.fitNote}</p>
+                <h2 id="product-fit" className="zw-product-section-heading">{t("quickViewModal.fitAndMeasurements")}</h2>
+                <p className="zw-product-overview">{productText(product, "fitNote")}</p>
               </section>
             )}
 
             {product.sizeGuide && (
-              <section aria-label="Size guide">
-                <h2>Size guide</h2>
-                <p className="zw-product-overview">{product.sizeGuide.flatMeasurements}</p>
-                <p className="zw-product-overview">
-                  Compare your chest, waist and over-shoulder measurements with the manufacturer’s size ranges below.
-                </p>
+              <section aria-label={t("quickViewModal.sizeGuide")}>
+                <h2>{t("quickViewModal.sizeGuide")}</h2>
+                <p className="zw-product-overview">{productText(product, "sizeGuide.flatMeasurements", product.sizeGuide.flatMeasurements)}</p>
+                <p className="zw-product-overview">{t("quickViewModal.compareYourChestWaistAnd")}</p>
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", textAlign: "left", borderCollapse: "collapse", fontSize: 13 }}>
-                    <caption style={{ textAlign: "left", padding: "8px 0" }}>Body measurements in cm</caption>
+                    <caption style={{ textAlign: "left", padding: "8px 0" }}>{t("quickViewModal.bodyMeasurementsInCm")}</caption>
                     <thead>
                       <tr>
-                        {["Size", "Chest", "Waist", "Over shoulder"].map((label) => (
-                          <th key={label} scope="col" style={{ padding: "8px" }}>{label}</th>
+                        {["size", "chest", "waist", "overShoulder"].map((label) => (
+                          <th key={label} scope="col" style={{ padding: "8px" }}>{t(`quickViewModal.measurement.${label}`)}</th>
                         ))}
                       </tr>
                     </thead>
@@ -993,7 +988,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
         </main>
 
         {relatedProducts.length > 0 && (
-          <section className="zw-pm-related-wrap" aria-label="You may also like">
+          <section className="zw-pm-related-wrap" aria-label={t("quickViewModal.youMayAlsoLike")}>
             <div
               style={{
                 borderTop: "1px solid rgba(231, 174, 175, 0.42)",
@@ -1017,7 +1012,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     color: "#D44515",
                   }}
                 >
-                  From {primarySub ? primarySub.label : categoryLabel}
+                  {t("quickViewModal.relatedFrom", { category: primarySub ? nav(primarySub.label) : categoryLabel })}
                 </span>
                 <h2
                   style={{
@@ -1027,9 +1022,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     color: "#1A1715",
                     lineHeight: 1.15,
                   }}
-                >
-                  You May Also Like
-                </h2>
+                >{t("quickViewModal.youMayAlsoLike2")}</h2>
               </div>
 
               <button
@@ -1041,7 +1034,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 }
                 className="zw-pm-pill-btn"
               >
-                <span>View All {primarySub ? primarySub.label : categoryLabel}</span>
+                <span>{t("quickViewModal.viewAll", { category: primarySub ? nav(primarySub.label) : categoryLabel })}</span>
               </button>
             </div>
 
@@ -1098,14 +1091,12 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   fontSize: 12,
                   color: "#6B625C",
                 }}
-              >
-                Zoowill Equestrian · Harsh International · Crafted for the Horse.
-              </p>
+              >{t("quickViewModal.zoowillEquestrianHarshInternationalCrafted")}</p>
             </div>
 
             <button type="button" onClick={onClose} className="zw-pm-pill-btn">
               <ArrowLeft size={14} />
-              <span>Back to Full Catalogue</span>
+              <span>{t("quickViewModal.backToFullCatalogue")}</span>
             </button>
           </div>
         </footer>
@@ -1123,7 +1114,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 color: "#736B65",
               }}
             >
-              Price ({currency})
+              {t("quickViewModal.price", { currency })}
             </span>
             <span
               style={{
@@ -1133,7 +1124,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 color: "#1A1715",
               }}
             >
-              {offer.priceLabel}
+              {priceText(offer)}
             </span>
           </div>
 
@@ -1142,7 +1133,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Ask about this product on WhatsApp"
+              aria-label={t("quickViewModal.askAboutThisProductOn")}
               style={{
                 width: 42,
                 height: 42,
@@ -1183,7 +1174,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               }}
             >
               <ShoppingBag size={14} strokeWidth={2} />
-              <span>{offer.buyLabel}</span>
+              <span>{buyText(offer)}</span>
             </a>
           </div>
         </div>

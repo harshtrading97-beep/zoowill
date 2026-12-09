@@ -1,3 +1,4 @@
+import { useLanguage } from "../../locales/useLanguage";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,6 +14,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export default function CategoryShowcase() {
+  const { t, nav } = useLanguage();
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -418,9 +420,7 @@ export default function CategoryShowcase() {
               color: "#D44515",
               marginBottom: 8,
             }}
-          >
-            The Ten Collections
-          </span>
+          >{t("categoryShowcase.theTenCollections")}</span>
 
           <h2
             className="cat-heading-item"
@@ -433,9 +433,7 @@ export default function CategoryShowcase() {
               letterSpacing: "-0.01em",
               marginBottom: 14,
             }}
-          >
-            Crafted for Every Discipline &amp; Stable Routine.
-          </h2>
+          >{t("categoryShowcase.craftedForEveryDisciplineStable")}</h2>
 
           <p
             className="cat-heading-item"
@@ -445,9 +443,7 @@ export default function CategoryShowcase() {
               color: "#6B625C",
               lineHeight: 1.65,
             }}
-          >
-            Discover handcrafted Indian saddlery, precision bridles, and everyday horse-care essentials — thoughtfully organised for riders, trainers, and stables.
-          </p>
+          >{t("categoryShowcase.discoverHandcraftedIndianSaddleryPrecision")}</p>
         </div>
 
         <div className="zw-cat-grid">
@@ -463,7 +459,7 @@ export default function CategoryShowcase() {
                 <div className="zw-cat-media">
                   <img
                     src={cat.featured?.img}
-                    alt={`${cat.label} — Zoowill Equestrian Collection`}
+                    alt={t("categoryShowcase.collectionPhoto", { category: nav(cat.label) })}
                     loading="lazy"
                     decoding="async"
                     onError={handleImageError}
@@ -507,7 +503,7 @@ export default function CategoryShowcase() {
                     </span>
 
                     <span className="zw-cat-pill">
-                      {count} {count === 1 ? "Item" : "Items"}
+                      {count} {count === 1 ? t("categoryShowcase.item") : t("categoryShowcase.items")}
                     </span>
                   </div>
 
@@ -526,12 +522,12 @@ export default function CategoryShowcase() {
                       zIndex: 2,
                     }}
                   >
-                    {cat.label}
+                    {nav(cat.label)}
                   </h3>
                 </div>
 
                 <div className="zw-cat-body">
-                  <p className="zw-cat-desc">{cat.shortDesc}</p>
+                  <p className="zw-cat-desc">{nav(cat.shortDesc)}</p>
                   <span className="zw-cat-arrow" aria-hidden="true">
                     <ArrowUpRight size={14} strokeWidth={1.8} />
                   </span>
@@ -547,9 +543,7 @@ export default function CategoryShowcase() {
             onClick={(e) => handleCategoryClick(e, "all")}
             className="zw-cat-all-btn"
           >
-            <span style={{ position: "relative", zIndex: 2 }}>
-              View Complete Catalogue
-            </span>
+            <span style={{ position: "relative", zIndex: 2 }}>{t("categoryShowcase.viewCompleteCatalogue")}</span>
             <span className="zw-cat-all-badge" aria-hidden="true">
               <ArrowUpRight size={15} strokeWidth={2.1} />
             </span>

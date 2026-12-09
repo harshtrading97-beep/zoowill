@@ -13,7 +13,7 @@
   --color-ink:         #1A1715;
   --color-muted:       #736B65;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-ui:      'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui:      'Plus Jakarta Sans', system-ui, Arial, sans-serif;
 }
 
 *, *::before, *::after {

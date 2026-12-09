@@ -54,6 +54,13 @@
   transition: color 0.2s ease;
 }
 
+html:not([lang="en"]) .zw-nav-link {
+  max-inline-size: clamp(62px, 6.5vw, 112px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+
 .zw-nav-chevron-btn {
   display: inline-flex;
   align-items: center;

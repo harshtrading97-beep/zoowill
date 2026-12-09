@@ -1,3 +1,4 @@
+import { useLanguage } from "./locales/useLanguage";
 import { lazy, Suspense, useEffect, useState, useRef, useCallback } from "react";
 import { ArrowLeft, Compass, MessageCircle, X } from "lucide-react";
 import Header from "./components/layout/Header";
@@ -9,6 +10,7 @@ import BrandHeritage from "./components/home/BrandHeritage";
 import Collections from "./components/home/Collections";
 import Footer from "./components/layout/Footer";
 import MobileMenu from "./components/layout/MobileMenu";
+import LanguageSelector from "./components/layout/LanguageSelector";
 import NotFoundPage from "./components/pages/NotFoundPage";
 import { getProductById, productBelongsToCategory } from "./data/products";
 import { applyPageMetadata } from "./utils/pageMetadata";
@@ -53,6 +55,8 @@ function isUnknownPathname() {
 }
 
 function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
+  const { t } = useLanguage();
+  const focusHeading = useCallback((node) => node?.querySelector("h1")?.focus({ preventScroll: true }), []);
   useEffect(() => {
     const prevBody = document.body.style.overflow;
     const prevHtml = document.documentElement.style.overflow;
@@ -80,7 +84,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
       aria-modal="true"
       aria-labelledby="product-not-found-title"
       onKeyDown={keepDialogFocus}
-      ref={(node) => node?.querySelector("h1")?.focus({ preventScroll: true })}
+      ref={focusHeading}
       style={{
         position: "fixed",
         inset: 0,
@@ -113,10 +117,11 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
           />
         </button>
 
+        <LanguageSelector />
         <button
           type="button"
           onClick={onGoToCatalogue}
-          aria-label="Close product not found"
+          aria-label={t("app.closeProductNotFound")}
           style={{
             width: 38,
             height: 38,
@@ -166,7 +171,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
               marginBottom: 8,
             }}
           >
-            Unavailable Listing · ID #{requestedId}
+            {t("app.unavailableListing", { id: requestedId })}
           </span>
 
           <h1 id="product-not-found-title" tabIndex={-1}
@@ -178,9 +183,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
               lineHeight: 1.15,
               marginBottom: 12,
             }}
-          >
-            Product Not Found
-          </h1>
+          >{t("app.productNotFound")}</h1>
 
           <p
             style={{
@@ -190,9 +193,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
               lineHeight: 1.65,
               marginBottom: 26,
             }}
-          >
-            We couldn&apos;t find a ZoOwill product matching reference <strong>#{requestedId}</strong>. It may have been moved or removed from our current catalogue.
-          </p>
+          >{t("app.missingProductDescription", { id: requestedId })}</p>
 
           <div
             style={{
@@ -204,12 +205,12 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
           >
             <button type="button" onClick={onGoToCatalogue} className="btn btn-terra">
               <Compass size={15} strokeWidth={1.9} />
-              <span>Back to Catalogue</span>
+              <span>{t("app.backToCatalogue")}</span>
             </button>
 
             <button type="button" onClick={onGoHome} className="btn btn-outline">
               <ArrowLeft size={14} strokeWidth={1.9} />
-              <span>Home</span>
+              <span>{t("app.home")}</span>
             </button>
           </div>
 
@@ -230,7 +231,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
               }}
             >
               <MessageCircle size={13} strokeWidth={2} />
-              <span>Ask us on WhatsApp</span>
+              <span>{t("app.askUsOnWhatsapp")}</span>
             </a>
           </div>
         </div>
@@ -240,6 +241,7 @@ function ProductNotFoundOverlay({ requestedId, onGoToCatalogue, onGoHome }) {
 }
 
 export default function App() {
+  const { t } = useLanguage();
   const [productRoute, setProductRoute] = useState(parseProductRoute);
   const [notFoundPath, setNotFoundPath] = useState(isUnknownPathname);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -435,7 +437,7 @@ export default function App() {
   return (
     <div style={{ background: "#FAF8F5", minHeight: "100vh" }}>
       <div inert={backgroundInert}>
-        <a href="#main-content" className="zw-skip-link">Skip to content</a>
+        <a href="#main-content" className="zw-skip-link">{t("app.skipToContent")}</a>
         <Header
           onMobileMenuOpen={() => setMobileMenuOpen(true)}
           onViewProduct={openProduct}
@@ -463,7 +465,7 @@ export default function App() {
 
       {hasProductOverlay &&
         (productRoute.product ? (
-          <Suspense fallback={<div className="zw-product-loading" role="status">Loading product…</div>}>
+          <Suspense fallback={<div className="zw-product-loading" role="status">{t("app.loadingProduct")}</div>}>
             <ProductModal
               key={productRoute.product.id}
               product={productRoute.product}

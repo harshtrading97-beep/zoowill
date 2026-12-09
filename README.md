@@ -82,3 +82,41 @@ git push origin main
 ```
 
 Open the existing ZoOwill project in Vercel and check its deployment for that commit. Redeploy there if needed, then check the homepage, category navigation and the updated product on the live site.
+
+
+## Publishing multilingual copy
+
+### Edit the English
+
+| Copy | Where to edit |
+| --- | --- |
+| Product names, descriptions, captions, features, fit notes and specifications | `src/data/products.js` |
+| Categories, subcategories and menu descriptions | `src/data/navigation.js` |
+| Buttons, search and filter labels, homepage text and ordering help | `src/locales/en.json` |
+
+Keep product IDs, category IDs and message keys stable. Keep variables such as `{count}` and `{seller}` in the message. Prices and seller links come from the existing pricing workflow. Reviews remain in their original language.
+
+### Choose a provider and cache
+
+The repository includes a generated translation cache for the current catalogue. The default build translates new or changed copy with local Firefox/Bergamot models. A build downloads the models when it first needs them. The storefront loads static locale files. [Firefox translation models](https://github.com/mozilla/translations) · [Pinned model downloads](https://huggingface.co/midudev/firefox-translations)
+
+For cloud translation, set private `TRANSLATION_API_KEY` in Vercel **Project → Settings → Environment Variables**. The key selects DeepL by default. For Google Cloud Translation Basic, also set `TRANSLATION_PROVIDER=google`. `TRANSLATION_API_URL` can point to a compatible custom endpoint. Keep credentials outside source control and use their names without a `VITE_` prefix. [DeepL API](https://developers.deepl.com/api-reference/translate/request-translation) · [Google Cloud Translation authentication](https://cloud.google.com/translate/docs/authentication)
+
+Connect a **private** Vercel Blob store with `BLOB_READ_WRITE_TOKEN` to carry new translations across deployments automatically. The build also reads `src/locales/seed-cache.json`, which you can refresh with `npm run translate -- --save-seed` and include with your English changes. [Vercel Blob setup](https://vercel.com/docs/vercel-blob)
+
+### Preview and publish
+
+`npm run dev` loads translations before starting Vite. If Vite is running when you edit English, run `npm run translate` and refresh the browser. For local cloud-provider settings, use `.env.local`. PowerShell users can substitute `npm.cmd` for `npm`.
+
+```sh
+npm run build
+npm run preview
+```
+
+Push your copy change to the usual preview branch. Vercel runs the same build command, updates Russian, German and French from the English edits, and reuses translations for unchanged text. Check the updated product in each language before promoting the preview through your normal release process. The language selector uses the existing product and category URLs.
+
+### Find and correct translation issues
+
+Search the Vercel deployment’s **Build Logs** for `[translations]`. Provider errors show the locale and content key. Locally, the full report is `.translation-cache/report.json`. For example, `fr | empty translation | product.1.description` identifies product 1’s French description. Missing or invalid entries display the English source. The build reports a missing key when a cloud provider is selected.
+
+Use `src/locales/glossary.json` for names that should stay as written. For an occasional correction, add it to `src/locales/overrides.json` under the locale and content key, such as `{"fr":{"spec.colour":{"source":"Colour","text":"Couleur"}}}`. The build checks that the English source still matches and that the correction preserves protected values. `src/locales/generated/` is build output.
