@@ -1,19 +1,74 @@
 .zw-currency {
-  appearance: auto;
+  position: relative;
   flex: 0 0 auto;
-  min-height: 30px;
-  padding: 2px 6px;
-  border: 1px solid #cbbcb2;
-  border-radius: 8px;
-  color: #392e28;
-  background: #fffaf5;
-  font: 650 12px/1.3 'Plus Jakarta Sans', sans-serif;
+  color: #392d27;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.zw-currency:has([aria-expanded="true"]) { z-index: 5; }
+.zw-currency-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid #d9cabc;
+  border-radius: 100px;
+  background: #fffcf8;
+  color: inherit;
+  font: 700 11px/1 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: .055em;
   cursor: pointer;
 }
-.zw-currency:focus-visible {
+.zw-currency-symbol {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f4e8dc;
+  color: #834025;
+  font: 600 14px/1 Georgia, serif;
+}
+.zw-currency-trigger svg { color: #805f4b; }
+.zw-currency-trigger:hover, .zw-currency-trigger[aria-expanded="true"] { border-color: #ac8064; }
+.zw-currency-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.zw-currency-trigger:focus-visible {
   outline: 2px solid #9e3e22;
   outline-offset: 2px;
 }
+.zw-currency-list {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  width: 176px;
+  padding: 5px;
+  margin: 0;
+  list-style: none;
+  background: #fffdf9;
+  border: 1px solid #ded1c6;
+  border-radius: 15px;
+  box-shadow: 0 10px 28px -8px #46302138;
+}
+.zw-currency-list[hidden] { display: none; }
+.zw-currency-list li {
+  display: grid;
+  grid-template-columns: 32px 1fr 16px;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.zw-currency-list li:hover, .zw-currency-list li[data-active="true"] { background: #f3ebe2; }
+.zw-currency:has(:focus-visible) li[data-active="true"] { outline: 1px solid #946044; outline-offset: -1px; }
+.zw-currency-list .zw-currency-symbol { width: 30px; height: 30px; font-size: 17px; }
+.zw-currency-list [aria-selected="true"] .zw-currency-symbol { background: #8a4328; color: #fff9f2; }
+.zw-currency-list strong, .zw-currency-list small { display: block; }
+.zw-currency-list strong { font-size: 12px; letter-spacing: .045em; }
+.zw-currency-list small { font-size: 11px; color: #69594e; }
+.zw-currency-list svg { color: #8a4328; }
 .zw-site-header .zw-utility-bar {
   display: flex;
   align-items: center;
