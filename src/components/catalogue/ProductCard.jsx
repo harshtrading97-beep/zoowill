@@ -1,5 +1,6 @@
 ﻿import { ArrowUpRight } from "lucide-react";
-import { formatPrice } from "../../data/products";
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
 import { ProductRating } from "../reviews/ProductReviews";
 import ProductImage from "./ProductImage";
 import ProductSpecifications from "./ProductSpecifications";
@@ -8,6 +9,8 @@ import { getProductPath } from "../../utils/productRoutes";
 import "./ProductCard.css";
 
 export default function ProductCard({ product, onView }) {
+  const { currency } = useCurrency();
+  const offer = productOffer(product, currency);
   return (
     <a
       className="product-card"
@@ -21,7 +24,7 @@ export default function ProductCard({ product, onView }) {
     >
       <div className="zw-card-media">
         <ProductImage product={product} />
-        {product.discount && <span className="zw-card-discount">{product.discount}</span>}
+        {offer.discount && <span className="zw-card-discount">{offer.discount}</span>}
       </div>
 
       <div className="zw-card-content">
@@ -34,9 +37,9 @@ export default function ProductCard({ product, onView }) {
 
       <div className="zw-card-footer">
         <div className="zw-card-prices">
-          <strong>{formatPrice(product.priceINR, product.priceMax)}</strong>
-          {product.mrp && product.mrp > product.priceINR && (
-            <span className="zw-card-mrp">{formatPrice(product.mrp)}</span>
+          <strong>{offer.priceLabel}</strong>
+          {offer.mrpLabel && (
+            <span className="zw-card-mrp">{offer.mrpLabel}</span>
           )}
         </div>
         <span className="zw-card-details">

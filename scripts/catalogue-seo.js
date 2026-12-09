@@ -74,14 +74,14 @@ export default function catalogueSeo() {
         : template;
       const home = renderHead(homeTemplate, getPageMetadata()).replace(
         "</body>",
-        () => `<noscript><main><h1>ZoOwill Equestrian Catalogue</h1><ul>${productLinks}</ul></main></noscript></body>`
+        () => `<noscript><main><h1>Zoowill Equestrian Catalogue</h1><ul>${productLinks}</ul></main></noscript></body>`
       );
       const missing = renderHead(template, {
-        title: "Page Not Found | ZoOwill Equestrian",
-        description: "Find equestrian tack and stable essentials in the ZoOwill catalogue.",
+        title: "Page Not Found | Zoowill Equestrian",
+        description: "Find equestrian tack and stable essentials in the Zoowill catalogue.",
         noindex: true,
       }).replace('<div id="root"></div>',
-        '<div id="root"><main><h1>Page not found</h1><a href="/">Back to ZoOwill</a></main></div>');
+        '<div id="root"><main><h1>Page not found</h1><a href="/">Back to Zoowill</a></main></div>');
       const urls = ["/", ...products.map(({ id }) => getProductPath(id))];
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) =>
         `  <url><loc>${escape(new URL(path, SITE_URL).href)}</loc></url>`).join("\n")}\n</urlset>\n`;

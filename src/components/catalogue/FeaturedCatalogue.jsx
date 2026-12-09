@@ -1,3 +1,5 @@
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -44,7 +46,7 @@ const SORT_OPTIONS = [
   { value: "featured",   label: "Featured" },
   { value: "price-asc",  label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
-  { value: "discount",   label: "Highest Savings" },
+  { value: "discount",   label: "Highest INR Savings" },
 ];
 
 const INITIAL_BATCH = 16;
@@ -151,6 +153,7 @@ function readInitialStateFromLocation() {
 
 export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = false }) {
   const [initialState] = useState(readInitialStateFromLocation);
+  const { currency } = useCurrency();
   const [activeFilter, setActiveFilter]     = useState(initialState.filter);
   const [searchQuery, setSearchQuery]       = useState(initialState.query);
   const [priceFilter, setPriceFilter]       = useState("all");
@@ -377,28 +380,32 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
 
   const filtered = useMemo(() => {
     const eligible = baseList.filter((p) => {
-      if (priceFilter === "under500" && p.priceINR >= 500) {
+      const inr = productOffer(p, "INR");
+      if (priceFilter === "under500" && (inr.price === null || inr.price >= 500)) {
         return false;
       }
-      if (priceFilter === "bestDeal" && parseDiscountPercent(p.discount) < 55) {
+      if (priceFilter === "bestDeal" && parseDiscountPercent(inr.discount) < 55) {
         return false;
       }
       return true;
     });
 
     let list = searchCatalogue(searchQuery, eligible);
-    if (sort === "price-asc") {
-      list = [...list].sort((a, b) => a.priceINR - b.priceINR);
-    } else if (sort === "price-desc") {
-      list = [...list].sort((a, b) => b.priceINR - a.priceINR);
+    if (sort === "price-asc" || sort === "price-desc") {
+      list = [...list].sort((a, b) => {
+        const left = productOffer(a, currency).price;
+        const right = productOffer(b, currency).price;
+        if (left === null || right === null) return Number(left === null) - Number(right === null);
+        return sort === "price-asc" ? left - right : right - left;
+      });
     } else if (sort === "discount") {
       list = [...list].sort(
-        (a, b) => parseDiscountPercent(b.discount) - parseDiscountPercent(a.discount)
+        (a, b) => parseDiscountPercent(productOffer(b, "INR").discount) - parseDiscountPercent(productOffer(a, "INR").discount)
       );
     }
 
     return list;
-  }, [baseList, searchQuery, priceFilter, sort]);
+  }, [baseList, searchQuery, priceFilter, sort, currency]);
 
   const displayedProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -1287,7 +1294,7 @@ export default function FeaturedCatalogue({ onView, onGoHome, isOverlayRoute = f
                     aria-pressed={priceFilter === "bestDeal"}
                     className={`zw-chip-toggle ${priceFilter === "bestDeal" ? "active" : ""}`}
                   >
-                    55%+ Off
+                    55%+ Off{currency !== "INR" && " (INR)"}
                   </button>
                 </div>
 

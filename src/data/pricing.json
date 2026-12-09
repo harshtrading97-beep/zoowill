@@ -1,0 +1,1838 @@
+{
+  "1": {
+    "INR": {
+      "price": 214,
+      "buyUrl": "https://link.amazon/B0b9KulQp",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 4.708,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 5.35,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "2": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://link.amazon/B0371r5A0",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "3": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0GHSWXCW6",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "4": {
+    "INR": {
+      "price": 278,
+      "buyUrl": "https://link.amazon/B0bE2HBsd",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.116,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 6.95,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "5": {
+    "INR": {
+      "price": 365,
+      "buyUrl": "https://link.amazon/B07WHK74q",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.03,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.125,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "6": {
+    "INR": {
+      "price": 341,
+      "buyUrl": "https://link.amazon/B07JwuFQx",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 7.502,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 8.525,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "7": {
+    "INR": {
+      "price": 650,
+      "buyUrl": "https://link.amazon/B0bs4UzCN",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "8": {
+    "INR": {
+      "price": 450,
+      "buyUrl": "https://link.amazon/B07fhGLHG",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "9": {
+    "INR": {
+      "price": 270,
+      "buyUrl": "https://www.amazon.in/dp/B0GJC9161J",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.94,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 6.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "10": {
+    "INR": {
+      "price": 750,
+      "buyUrl": "https://www.amazon.in/dp/B0GQHGTWT4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 16.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 18.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "11": {
+    "INR": {
+      "price": 240,
+      "buyUrl": "https://www.amazon.in/dp/B0GHZL1MGJ",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.28,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 6,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "12": {
+    "INR": {
+      "price": 299,
+      "buyUrl": "https://www.amazon.in/dp/B0GJ4T1L5X",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "13": {
+    "INR": {
+      "price": 280,
+      "buyUrl": "https://www.amazon.in/dp/B0HFMR5MML",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.16,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "14": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0GKGQMDY3",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "15": {
+    "INR": {
+      "price": 365,
+      "buyUrl": "https://www.amazon.in/dp/B0GVL545YM",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.03,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.125,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "16": {
+    "INR": {
+      "price": 450,
+      "buyUrl": "https://www.amazon.in/dp/B0GYF9MR5B",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "17": {
+    "INR": {
+      "price": 2699,
+      "buyUrl": "https://www.amazon.in/dp/B0HN363D6N",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 59.378,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 67.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "18": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0H9L43K3D",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "19": {
+    "INR": {
+      "price": 380,
+      "buyUrl": "https://www.amazon.in/dp/B0GGN61KWR",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.36,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "20": {
+    "INR": {
+      "price": 950,
+      "buyUrl": "https://www.amazon.in/dp/B0H4DGD69S",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 20.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 23.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "21": {
+    "INR": {
+      "price": 280,
+      "buyUrl": "https://www.amazon.in/dp/B0GPYCKMVT",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.16,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "22": {
+    "INR": {
+      "price": 1999,
+      "buyUrl": "https://www.amazon.in/dp/B0H2WWPX6G",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 43.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 49.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "23": {
+    "INR": {
+      "price": 250,
+      "buyUrl": "https://www.amazon.in/dp/B0GKB4DB5S",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 6.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "24": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0H8SYP7WY",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "25": {
+    "INR": {
+      "price": 230,
+      "buyUrl": "https://www.amazon.in/dp/B0GL3G4TW3",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.06,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 5.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "26": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0GHSZ2RQ2",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "27": {
+    "INR": {
+      "price": 420,
+      "buyUrl": "https://www.amazon.in/dp/B0GKT3CHM3",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.24,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 10.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "28": {
+    "INR": {
+      "price": 1614,
+      "buyUrl": "https://www.amazon.in/dp/B0H42PTHXG",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 35.508,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 40.35,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "29": {
+    "INR": {
+      "price": 599,
+      "buyUrl": "https://www.amazon.in/dp/B0H9L5X7NT",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 13.178,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 14.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "30": {
+    "INR": {
+      "price": 360,
+      "buyUrl": "https://www.amazon.in/dp/B0GKVZHD9L",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 7.92,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "31": {
+    "INR": {
+      "price": 299,
+      "buyUrl": "https://www.amazon.in/dp/B0GHZ84D2R",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "32": {
+    "INR": {
+      "price": 650,
+      "buyUrl": "https://www.amazon.in/dp/B0GHSLC94B",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "33": {
+    "INR": {
+      "price": 850,
+      "buyUrl": "https://www.amazon.in/dp/B0GJZSWH5C",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 18.7,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 21.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "34": {
+    "INR": {
+      "price": 2399,
+      "buyUrl": "https://www.amazon.in/dp/B0GHXJVMB2",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 52.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 59.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "35": {
+    "INR": {
+      "price": 420,
+      "buyUrl": "https://www.amazon.in/dp/B0GJR1DG2P",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.24,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 10.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "36": {
+    "INR": {
+      "price": 2999,
+      "buyUrl": "https://www.amazon.in/dp/B0H42RJC2L",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 65.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 74.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "37": {
+    "INR": {
+      "price": 230,
+      "buyUrl": "https://www.amazon.in/dp/B0GPNXBVJ4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.06,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 5.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "38": {
+    "INR": {
+      "price": 950,
+      "buyUrl": "https://www.amazon.in/dp/B0GKB5ZR6P",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 20.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 23.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "39": {
+    "INR": {
+      "price": 280,
+      "buyUrl": "https://www.amazon.in/dp/B0GYF5Z3VL",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.16,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "40": {
+    "INR": {
+      "price": 799,
+      "buyUrl": "https://www.amazon.in/dp/B0HJ9THCPF",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 17.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 19.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "41": {
+    "INR": {
+      "price": 750,
+      "buyUrl": "https://www.amazon.in/dp/B0GTZ2T97D",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 16.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 18.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "42": {
+    "INR": {
+      "price": 365,
+      "buyUrl": "https://www.amazon.in/dp/B0GNVGXJVX",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.03,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.125,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "43": {
+    "INR": {
+      "price": 280,
+      "buyUrl": "https://www.amazon.in/dp/B0HJBHB5NC",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.16,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "44": {
+    "INR": {
+      "price": 1480,
+      "buyUrl": "https://www.amazon.in/dp/B0GMQPS6G3",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 32.56,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 37,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "45": {
+    "INR": {
+      "price": 450,
+      "buyUrl": "https://www.amazon.in/dp/B0GWD653YN",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "46": {
+    "INR": {
+      "price": 2865,
+      "buyUrl": "https://www.amazon.in/dp/B0GKCCM49Z",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 63.03,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 71.625,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "47": {
+    "INR": {
+      "price": 750,
+      "buyUrl": "https://www.amazon.in/dp/B0GJS6RF9F",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 16.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 18.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "48": {
+    "INR": {
+      "price": 659,
+      "buyUrl": "https://www.amazon.in/dp/B0HJ9X8JWF",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.498,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "49": {
+    "INR": {
+      "price": 2890,
+      "buyUrl": "https://www.amazon.in/dp/B0GKT7F6XT",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 63.58,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 72.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "50": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0HK2T2Y83",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "51": {
+    "INR": {
+      "price": 799,
+      "buyUrl": "https://www.amazon.in/dp/B0H75R9R8Y",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 17.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 19.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "52": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0GZBHKKQP",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "53": {
+    "INR": {
+      "price": 1499,
+      "buyUrl": "https://www.amazon.in/dp/B0GJZJN2N8",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 32.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 37.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "54": {
+    "INR": {
+      "price": 390,
+      "buyUrl": "https://www.amazon.in/dp/B0GPZ7V22T",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.58,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "55": {
+    "INR": {
+      "price": 489,
+      "buyUrl": "https://www.amazon.in/dp/B0HF9H2CXN",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.758,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.225,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "56": {
+    "INR": {
+      "price": 750,
+      "buyUrl": "https://www.amazon.in/dp/B0HC7WTTC4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 16.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 18.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "57": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0GHPCYLR7",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "58": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0GHXVXW2K",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "59": {
+    "INR": {
+      "price": 1799,
+      "buyUrl": "https://www.amazon.in/dp/B0H8SBB5F2",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 39.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 44.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "60": {
+    "INR": {
+      "price": 3350,
+      "buyUrl": "https://www.amazon.in/dp/B0GHSWXRK7",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 73.7,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 83.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "61": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0GKGRTVTW",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "62": {
+    "INR": {
+      "price": 3600,
+      "buyUrl": "https://www.amazon.in/dp/B0GHK4FQDK",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 79.2,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 90,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "63": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0GKGKPJ36",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "64": {
+    "INR": {
+      "price": 750,
+      "buyUrl": "https://www.amazon.in/dp/B0HF9DN59R",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 16.5,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 18.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "65": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0GHPQD26T",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "66": {
+    "INR": {
+      "price": 350,
+      "buyUrl": "https://www.amazon.in/dp/B0GQDBKJ1W",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 7.7,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 8.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "67": {
+    "INR": {
+      "price": 2850,
+      "buyUrl": "https://www.amazon.in/dp/B0GM83PQ69",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 62.7,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 71.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "68": {
+    "INR": {
+      "price": 650,
+      "buyUrl": "https://www.amazon.in/dp/B0GT8RPK16",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "69": {
+    "INR": {
+      "price": 990,
+      "buyUrl": "https://www.amazon.in/dp/B0GKQ9TDHY",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.78,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "70": {
+    "INR": {
+      "price": 650,
+      "buyUrl": "https://www.amazon.in/dp/B0HLMQBCBW",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "71": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0H9SJQGSJ",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "72": {
+    "INR": {
+      "price": 450,
+      "buyUrl": "https://www.amazon.in/dp/B0HCWFCF46",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "73": {
+    "INR": {
+      "price": 1424,
+      "buyUrl": "https://www.amazon.in/dp/B0GKWTFCM4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 31.328,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 35.6,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "74": {
+    "INR": {
+      "price": 699,
+      "buyUrl": "https://www.amazon.in/dp/B0H3G5Q431",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 15.378,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 17.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "75": {
+    "INR": {
+      "price": 11500,
+      "buyUrl": "https://www.amazon.in/dp/B0GK2PQP1K",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 253,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 287.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "76": {
+    "INR": {
+      "price": 2699,
+      "buyUrl": "https://www.amazon.in/dp/B0H4B8NRMX",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 59.378,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 67.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "77": {
+    "INR": {
+      "price": 1499,
+      "buyUrl": "https://www.amazon.in/dp/B0GZX1FZN5",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 32.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 37.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "78": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0GKGYBC2P",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "79": {
+    "INR": {
+      "price": 5500,
+      "buyUrl": "https://www.amazon.in/dp/B0GWMJ6TYW",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 121,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 137.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "80": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0GKQCW988",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "81": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0GQHHT1J7",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "82": {
+    "INR": {
+      "price": 1299,
+      "buyUrl": "https://www.amazon.in/dp/B0H27F9V5Z",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 28.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 32.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "83": {
+    "INR": {
+      "price": 1424,
+      "buyUrl": "https://www.amazon.in/dp/B0GZ74FHL7",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 31.328,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 35.6,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "84": {
+    "INR": {
+      "price": 5500,
+      "buyUrl": "https://www.amazon.in/dp/B0GT122NCM",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 121,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 137.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "85": {
+    "INR": {
+      "price": 699,
+      "buyUrl": "https://www.amazon.in/dp/B0GQHRNJCQ",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 15.378,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 17.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "86": {
+    "INR": {
+      "price": 5999,
+      "buyUrl": "https://www.amazon.in/dp/B0GZP52386",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 131.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 149.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "87": {
+    "INR": {
+      "price": 450,
+      "buyUrl": "https://www.amazon.in/dp/B0GY9L8RGX",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 9.9,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "88": {
+    "INR": {
+      "price": 1650,
+      "buyUrl": "https://www.amazon.in/dp/B0GWXFMGGB",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 36.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 41.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "89": {
+    "INR": {
+      "price": 260,
+      "buyUrl": "https://www.amazon.in/dp/B0GJR265ST",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.72,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 6.5,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "90": {
+    "INR": {
+      "price": 230,
+      "buyUrl": "https://www.amazon.in/dp/B0GHSH3CRX",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 5.06,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 5.75,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "91": {
+    "INR": {
+      "price": 22000,
+      "buyUrl": "https://www.amazon.in/dp/B0HLSYT72V",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 484,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 550,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "92": {
+    "INR": {
+      "price": 299,
+      "buyUrl": "https://www.amazon.in/dp/B0GHWQDL5K",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 6.578,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 7.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "93": {
+    "INR": {
+      "price": 45000,
+      "buyUrl": "https://www.amazon.in/dp/B0HLTMP1D3",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 990,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 1125,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "94": {
+    "INR": {
+      "price": 899,
+      "buyUrl": "https://www.amazon.in/dp/B0HJ9RW7WB",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 19.778,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 22.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "95": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0GH9CSBF4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "96": {
+    "INR": {
+      "price": 999,
+      "buyUrl": "https://www.amazon.in/dp/B0HMDH18W4",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 21.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 24.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "97": {
+    "INR": {
+      "price": 7999,
+      "buyUrl": "https://www.amazon.in/dp/B0GZ7HJNGM",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 175.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 199.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "98": {
+    "INR": {
+      "price": 1490,
+      "buyUrl": "https://www.amazon.in/dp/B0GQDGL97B",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 32.78,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 37.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "99": {
+    "INR": {
+      "price": 499,
+      "buyUrl": "https://www.amazon.in/dp/B0H52Y545Y",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 12.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "100": {
+    "INR": {
+      "price": 1999,
+      "buyUrl": "https://www.amazon.in/dp/B0GK246MP9",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 43.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 49.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "101": {
+    "INR": {
+      "price": 375,
+      "buyUrl": "https://www.amazon.in/dp/B0GPZ1YQ6H",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 8.25,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 9.375,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "102": {
+    "INR": {
+      "price": 650,
+      "buyUrl": "https://www.amazon.in/dp/B0HS4Y2YVY",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 14.3,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 16.25,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "103": {
+    "INR": {
+      "price": 2499,
+      "buyUrl": "https://www.amazon.in/dp/B0H9TH3W4J",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 54.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 62.475,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "104": {
+    "INR": {
+      "price": 9999,
+      "buyUrl": "https://www.amazon.in/dp/B0GK9TNDFW",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 219.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 249.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "105": {
+    "INR": {
+      "price": 5999,
+      "buyUrl": "https://www.amazon.in/dp/B0GZP2H13J",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 131.978,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 149.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "106": {
+    "INR": {
+      "price": 3599,
+      "buyUrl": "https://www.amazon.in/dp/B0HS52K8WX",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 79.178,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 89.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "107": {
+    "INR": {
+      "price": 8599,
+      "buyUrl": "https://www.amazon.in/dp/B0GTZ6WTPD",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 189.178,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 214.975,
+      "buyUrl": null,
+      "seller": null
+    }
+  },
+  "108": {
+    "INR": {
+      "price": 465,
+      "buyUrl": "https://www.amazon.in/dp/B0HS5Q48FQ",
+      "seller": "Amazon India"
+    },
+    "USD": {
+      "price": 10.23,
+      "buyUrl": null,
+      "seller": null
+    },
+    "EUR": {
+      "price": 11.625,
+      "buyUrl": null,
+      "seller": null
+    }
+  }
+}

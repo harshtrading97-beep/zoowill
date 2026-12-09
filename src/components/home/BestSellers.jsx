@@ -4,12 +4,15 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, MoveLeft, MoveRight } from "lucide-react";
-import { bestSellers, formatPrice } from "../../data/products";
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
+import { bestSellers } from "../../data/products";
 import { getCategoryLabel, navigateToCatalogueFilter } from "../../data/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function BestSellers({ onView }) {
+  const { currency } = useCurrency();
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
 
@@ -723,7 +726,9 @@ export default function BestSellers({ onView }) {
           onScroll={updateScrollState}
           className="zw-bs-track"
         >
-          {bestSellers.map((product) => (
+          {bestSellers.map((product) => {
+            const offer = productOffer(product, currency);
+            return (
             <article
               key={product.id}
               className="bs-card zw-bs-card"
@@ -737,8 +742,8 @@ export default function BestSellers({ onView }) {
                 <div className="zw-bs-body">
                   <div className="zw-bs-meta-row">
                     <span className="zw-bs-cat">{getCategoryLabel(product.category)}</span>
-                    {product.discount && (
-                      <span className="zw-bs-discount">{product.discount}</span>
+                    {offer.discount && (
+                      <span className="zw-bs-discount">{offer.discount}</span>
                     )}
                   </div>
 
@@ -750,9 +755,9 @@ export default function BestSellers({ onView }) {
 
               <div className="zw-bs-footer">
                 <div>
-                  <p className="zw-bs-price">{formatPrice(product.priceINR, product.priceMax)}</p>
-                  {product.mrp && product.mrp > product.priceINR && (
-                    <p className="zw-bs-mrp">{formatPrice(product.mrp)}</p>
+                  <p className="zw-bs-price">{offer.priceLabel}</p>
+                  {offer.mrpLabel && (
+                    <p className="zw-bs-mrp">{offer.mrpLabel}</p>
                   )}
                 </div>
 
@@ -771,7 +776,8 @@ export default function BestSellers({ onView }) {
                 </button>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {bestSellers.length > 1 && (

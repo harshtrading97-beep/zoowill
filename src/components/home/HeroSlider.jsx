@@ -12,7 +12,7 @@ const SLIDES = [
     headline: ["Saddlery, riding tack", "and stable essentials."],
     sub: "Browse saddles, bridles, horsewear and grooming tools. Shop selected products on Amazon India or contact us for bulk and sizing enquiries.",
     cta1: { label: "Browse catalogue", href: "#featured", filterCategory: "all" },
-    cta2: { label: "Ask about bulk orders", href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20bulk%20order%20enquiry.", isWhatsApp: true },
+    cta2: { label: "Ask about bulk orders", href: "https://wa.me/916394549702?text=Hello%20Zoowill%2C%20I%20have%20a%20bulk%20order%20enquiry.", isWhatsApp: true },
     image: hero1,
   },
   {
@@ -41,7 +41,7 @@ const SLIDES = [
     cta1: { label: "Full Catalogue", href: "#featured", filterCategory: "all" },
     cta2: {
       label: "Enquire on WhatsApp",
-      href: "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.",
+      href: "https://wa.me/916394549702?text=Hello%20Zoowill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.",
       isWhatsApp: true,
     },
     image: hero4,
@@ -598,7 +598,7 @@ export default function HeroSlider() {
                 color: "rgba(255, 255, 255, 0.72)",
               }}
             >
-              ZoOwill Equestrian
+              Zoowill Equestrian
             </span>
 
             <button

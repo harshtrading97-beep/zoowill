@@ -62,10 +62,10 @@ const FOOTER_COLS = [
   {
     heading: "Company",
     links: [
-      { label: "About ZoOwill", href: "#about" },
+      { label: "About Zoowill", href: "#about" },
       {
         label: "Wholesale Enquiries",
-        href: "https://wa.me/916394549702?text=Hello%20ZoOwill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
+        href: "https://wa.me/916394549702?text=Hello%20Zoowill%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry.",
         external: true,
       },
       {
@@ -78,23 +78,23 @@ const FOOTER_COLS = [
 ];
 
 const WHATSAPP_BULK_URL =
-  "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
+  "https://wa.me/916394549702?text=Hello%20Zoowill%20Equestrian%2C%20I%20have%20a%20wholesale%20and%20bulk%20enquiry%20regarding%20your%20catalogue.";
 
 const ORDER_HELP = [
   {
     Icon: ShoppingBag,
     question: "How do I order or check stock?",
-    answer: "Open a product and check its Amazon India listing for retail availability. For a direct or bulk order, use the product’s WhatsApp link and share the quantity you need.",
+    answer: "Open a product and select your currency to see its seller or ask for buying options. For a direct or bulk order, use the product’s WhatsApp link and share the quantity you need.",
   },
   {
     Icon: Ruler,
     question: "How do I check the fit?",
-    answer: "Compare your measurements with the product specifications and fit guide. Ask ZoOwill for any dimensions you need before placing an order.",
+    answer: "Compare your measurements with the product specifications and fit guide. Ask Zoowill for any dimensions you need before placing an order.",
   },
   {
     Icon: Truck,
     question: "Who handles delivery and returns?",
-    answer: "Check the terms on Amazon for Amazon orders. For a direct order, confirm delivery and return terms with ZoOwill before paying.",
+    answer: "Check delivery and return terms with the seller shown on the product page. For a direct order, confirm delivery and return terms with Zoowill before paying.",
   },
 ];
 
@@ -593,7 +593,7 @@ export default function Footer({ onGoHome }) {
                   marginBottom: 8,
                 }}
               >
-                Whether you are sourcing for a riding school, equestrian club, stable, or retail store, connect directly with ZoOwill to discuss product availability, custom sizing, and wholesale pricing.
+                Whether you are sourcing for a riding school, equestrian club, stable, or retail store, connect directly with Zoowill to discuss product availability, custom sizing, and wholesale pricing.
               </p>
 
               <p
@@ -685,7 +685,7 @@ export default function Footer({ onGoHome }) {
               >
                 <img
                   src="/logo.jpeg"
-                  alt="ZoOwill Equestrian"
+                  alt="Zoowill Equestrian"
                   style={{
                     height: 44,
                     width: "auto",
@@ -706,7 +706,7 @@ export default function Footer({ onGoHome }) {
                   maxWidth: 340,
                 }}
               >
-                ZoOwill Equestrian brings together traditional Indian saddlery, riding tack, and everyday horse-care essentials in one curated catalogue.
+                Zoowill Equestrian brings together traditional Indian saddlery, riding tack, and everyday horse-care essentials in one curated catalogue.
               </p>
 
               <p
@@ -753,8 +753,8 @@ export default function Footer({ onGoHome }) {
               <div style={{ display: "flex", gap: 10 }}>
                 {[
                   { Icon: Globe, href: "#featured", label: "Explore Catalogue" },
-                  { Icon: Mail, href: "mailto:harshtrading97@gmail.com", label: "Email ZoOwill" },
-                  { Icon: MessageCircle, href: "https://wa.me/916394549702", label: "WhatsApp ZoOwill" },
+                  { Icon: Mail, href: "mailto:harshtrading97@gmail.com", label: "Email Zoowill" },
+                  { Icon: MessageCircle, href: "https://wa.me/916394549702", label: "WhatsApp Zoowill" },
                 ].map(({ Icon, href, label }) => (
                   <a
                     key={label}
@@ -836,7 +836,7 @@ export default function Footer({ onGoHome }) {
                 letterSpacing: "0.03em",
               }}
             >
-              © 2026 ZoOwill Equestrian (Harsh International). All rights reserved.
+              © 2026 Zoowill Equestrian (Harsh International). All rights reserved.
             </p>
 
             <div className="zw-footer-bottom-meta">
@@ -847,7 +847,7 @@ export default function Footer({ onGoHome }) {
                   color: "#736B65",
                 }}
               >
-                Indian Saddlery • INR (₹)
+                Indian Saddlery
               </span>
 
               <button
@@ -863,7 +863,7 @@ export default function Footer({ onGoHome }) {
           </div>
         </div>
 
-        {/* Subtle Giant ZoOwill Watermark */}
+        {/* Subtle Giant Zoowill Watermark */}
         <div
           style={{
             position: "absolute",
@@ -881,7 +881,7 @@ export default function Footer({ onGoHome }) {
             zIndex: 1,
           }}
         >
-          ZoOwill
+          Zoowill
         </div>
       </footer>
     </>

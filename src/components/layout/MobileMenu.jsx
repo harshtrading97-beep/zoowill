@@ -112,7 +112,7 @@ export default function MobileMenu({ isOpen, onClose }) {
         >
           <img
             src="/logo.jpeg"
-            alt="ZoOwill Equestrian"
+            alt="Zoowill Equestrian"
             style={{
               height: 38,
               width: "auto",

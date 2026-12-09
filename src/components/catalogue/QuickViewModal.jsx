@@ -10,7 +10,10 @@ import {
   Share2,
   Check,
 } from "lucide-react";
-import { CATALOGUE_META, formatPrice, products } from "../../data/products";
+import CurrencySelector from "../layout/CurrencySelector";
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
+import { CATALOGUE_META, products } from "../../data/products";
 import {
   getCategoryLabel,
   getProductPrimarySubcategory,
@@ -27,6 +30,7 @@ import ProductImage from "./ProductImage";
 import ProductSpecifications from "./ProductSpecifications";
 
 export default function ProductModal({ product, contextCategory, onClose, onGoHome, onGoToCategory, onViewProduct }) {
+  const { currency } = useCurrency();
   const [copied, setCopied]               = useState(false);
   const scrollContainerRef                = useRef(null);
   const shareTimer = useRef(null);
@@ -86,11 +90,12 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
   const primarySub = getProductPrimarySubcategory(product, categoryId);
   const relatedProducts = getRelatedProducts(product, products, 4);
 
+  const offer = productOffer(product, currency);
   const waMsg = encodeURIComponent(
-    `Hello ZoOwill Equestrian,\n\nI would like to enquire about *${product.name}*:\n` +
+    `Hello Zoowill Equestrian,\n\nI would like to enquire about *${product.name}*:\n` +
       `• SKU: ${product.sku}\n` +
       `${product.asin ? `• ASIN: ${product.asin}\n` : ""}` +
-      `${product.amazonUrl ? `• Link: ${product.amazonUrl}\n` : ""}\n` +
+      `• Currency: ${currency}\n• Product: ${product.id}\n` +
       `Please confirm availability, current pricing and delivery options for this listing.`
   );
 
@@ -556,7 +561,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               >
                 <img
                   src="/logo.jpeg"
-                  alt="ZoOwill Equestrian"
+                  alt="Zoowill Equestrian"
                   style={{
                     height: 38,
                     width: "auto",
@@ -614,7 +619,8 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               </nav>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+            <div className="zw-detail-actions" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+              <CurrencySelector />
               <button
                 type="button"
                 onClick={handleShare}
@@ -718,10 +724,10 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                     lineHeight: 1,
                   }}
                 >
-                  {formatPrice(product.priceINR, product.priceMax)}
+                  {offer.priceLabel}
                 </span>
 
-                {product.mrp && product.mrp > product.priceINR && (
+                {offer.mrpLabel && (
                   <span
                     style={{
                       fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -730,11 +736,11 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                       textDecoration: "line-through",
                     }}
                   >
-                    ₹{product.mrp.toLocaleString("en-IN")}
+                    {offer.mrpLabel}
                   </span>
                 )}
 
-                {product.discount && (
+                {offer.discount && (
                   <span
                     style={{
                       fontFamily: "'Plus Jakarta Sans', sans-serif",
@@ -746,7 +752,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                       borderRadius: 100,
                     }}
                   >
-                    {product.discount}
+                    {offer.discount}
                   </span>
                 )}
               </div>
@@ -786,9 +792,9 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
 
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               <a
-                href={product.amazonUrl}
+                href={offer.buyUrl || whatsappUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel={offer.buyUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
                 className="zw-pm-amazon-cta"
               >
                 <span
@@ -801,14 +807,14 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   }}
                 >
                   <ShoppingBag size={16} strokeWidth={2} />
-                  <span>Check price & availability on Amazon</span>
+                  <span>{offer.buyLabel}</span>
                 </span>
                 <span className="zw-pm-amazon-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.2} />
                 </span>
               </a>
 
-              <a
+              {offer.buyUrl && <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -833,7 +839,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 <span className="zw-pm-wa-badge" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={2.1} />
                 </span>
-              </a>
+              </a>}
 
               <p
                 style={{
@@ -845,7 +851,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   padding: "2px 6px 0",
                 }}
               >
-                Confirm current prices, delivery and returns with Amazon or ZoOwill, depending on where you order.
+                The seller sets the final checkout price, shipping charges and return terms.
               </p>
             </div>
 
@@ -1078,7 +1084,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <img
                 src="/logo.jpeg"
-                alt="ZoOwill"
+                alt="Zoowill"
                 style={{
                   height: 32,
                   width: "auto",
@@ -1093,7 +1099,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                   color: "#6B625C",
                 }}
               >
-                ZoOwill Equestrian · Harsh International · Crafted for the Horse.
+                Zoowill Equestrian · Harsh International · Crafted for the Horse.
               </p>
             </div>
 
@@ -1117,7 +1123,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 color: "#736B65",
               }}
             >
-              Price (INR)
+              Price ({currency})
             </span>
             <span
               style={{
@@ -1127,12 +1133,12 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
                 color: "#1A1715",
               }}
             >
-              {formatPrice(product.priceINR, product.priceMax)}
+              {offer.priceLabel}
             </span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <a
+            {offer.buyUrl && <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -1151,12 +1157,12 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               }}
             >
               <MessageCircle size={18} strokeWidth={2} />
-            </a>
+            </a>}
 
             <a
-              href={product.amazonUrl}
+              href={offer.buyUrl || whatsappUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={offer.buyUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -1177,7 +1183,7 @@ export default function ProductModal({ product, contextCategory, onClose, onGoHo
               }}
             >
               <ShoppingBag size={14} strokeWidth={2} />
-              <span>Check Amazon</span>
+              <span>{offer.buyLabel}</span>
             </a>
           </div>
         </div>

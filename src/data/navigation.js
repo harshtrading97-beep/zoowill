@@ -1,4 +1,4 @@
-// ZoOwill Equestrian — Centralized Navigation, Mega Menu & URL Hash Routing Config
+// Zoowill Equestrian — Centralized Navigation, Mega Menu & URL Hash Routing Config
 // Single source of truth derived from products.js for Navbar, MegaMenu, MegaMenuColumn,
 // MobileMenu, CategoryShowcase, Footer, SearchOverlay, FeaturedCatalogue & ProductModal.
 
@@ -29,16 +29,16 @@ import {
 } from "./productImages";
 
 export const DEFAULT_DOCUMENT_TITLE =
-  "ZoOwill Equestrian | Saddlery, Tack & Stable Essentials";
+  "Zoowill Equestrian | Saddlery, Tack & Stable Essentials";
 export const DEFAULT_DESCRIPTION =
-  "Explore ZoOwill Equestrian’s Indian saddlery, Kashmiri Kathis, riding tack, horsewear, grooming tools and stable essentials.";
+  "Explore Zoowill Equestrian’s Indian saddlery, Kashmiri Kathis, riding tack, horsewear, grooming tools and stable essentials.";
 
 export const WHATSAPP_ENQUIRY_URL =
-  "https://wa.me/916394549702?text=Hello%20ZoOwill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.";
+  "https://wa.me/916394549702?text=Hello%20Zoowill%20Equestrian%2C%20I%20would%20like%20to%20enquire%20about%20your%20products.";
 
 export function buildCategoryWhatsAppUrl(topicLabel) {
   const msg = encodeURIComponent(
-    `Hello ZoOwill Equestrian, I would like to enquire about *${topicLabel}*. Please share available options, pricing, and bulk/retail dispatch details.`
+    `Hello Zoowill Equestrian, I would like to enquire about *${topicLabel}*. Please share available options, pricing, and bulk/retail dispatch details.`
   );
   return `https://wa.me/916394549702?text=${msg}`;
 }
@@ -50,7 +50,7 @@ function deriveSubcategoryIds(categoryId, subId) {
 // Generate Harnesses menu items directly from products.js
 const HARNESS_MENU_ITEMS = getProductsByCategory("harnesses").map((p) => ({
   id: `harness-product-${p.id}`,
-  label: p.name.replace(/^ZoOwill\s+/i, ""),
+  label: p.name.replace(/^Zoowill\s+/i, ""),
   openProductId: p.id,
   shortDesc: p.description,
   productIds: [p.id],
@@ -912,7 +912,7 @@ export const NEW_ARRIVALS_ID = "new-arrivals";
 const NEW_ARRIVALS_CATEGORY = {
   id: NEW_ARRIVALS_ID,
   label: "New Arrivals",
-  shortDesc: "Browse the latest 12 additions to the ZoOwill catalogue.",
+  shortDesc: "Browse the latest 12 additions to the Zoowill catalogue.",
   columns: [],
 };
 
@@ -1333,17 +1333,17 @@ export function filterProductsByNavSelection(productsList, activeFilter) {
  */
 export function getPageTitleForRoute({ product = null, activeFilter = null } = {}) {
   if (product) {
-    return product.name.startsWith("ZoOwill") ? product.name : `${product.name} | ZoOwill`;
+    return product.name.startsWith("Zoowill") ? product.name : `${product.name} | Zoowill`;
   }
   if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
-    return "Collection Not Found — ZoOwill Equestrian";
+    return "Collection Not Found — Zoowill Equestrian";
   }
   if (activeFilter?.categoryId && activeFilter.categoryId !== "all") {
     if (activeFilter.subId && activeFilter.itemLabel) {
-      return `${activeFilter.itemLabel} — ZoOwill Equestrian`;
+      return `${activeFilter.itemLabel} — Zoowill Equestrian`;
     }
     const cat = getNavCategoryById(activeFilter.categoryId);
-    if (cat) return `${cat.label} — ZoOwill Equestrian`;
+    if (cat) return `${cat.label} — Zoowill Equestrian`;
   }
   return DEFAULT_DOCUMENT_TITLE;
 }
@@ -1352,7 +1352,7 @@ export function getPageMetadata({ product = null, activeFilter = null } = {}) {
   const title = getPageTitleForRoute({ product, activeFilter });
   if (product) return { title, description: product.caption, path: getProductPath(product.id), product };
   if (activeFilter?.isInvalidCategory || activeFilter?.isInvalidSubcategory) {
-    return { title, description: "Browse current collections in the ZoOwill Equestrian catalogue.", noindex: true };
+    return { title, description: "Browse current collections in the Zoowill Equestrian catalogue.", noindex: true };
   }
 
   const category = getNavCategoryById(activeFilter?.categoryId);
@@ -1475,20 +1475,20 @@ export function runCatalogueValidation() {
 if (typeof import.meta !== "undefined" && import.meta.env?.DEV) {
   const report = runCatalogueValidation();
   if (report.invalidMenuIds.length > 0) {
-    console.warn("[ZoOwill Validation] Navigation references missing product IDs:", report.invalidMenuIds);
+    console.warn("[Zoowill Validation] Navigation references missing product IDs:", report.invalidMenuIds);
   }
   if (report.unreachableProducts.length > 0) {
-    console.warn("[ZoOwill Validation] Products unreachable from any category:", report.unreachableProducts);
+    console.warn("[Zoowill Validation] Products unreachable from any category:", report.unreachableProducts);
   }
   if (report.productsWithoutSubcategory.length > 0) {
     console.info(
-      "[ZoOwill Validation] Products without confirmed subcategory (awaiting confirmation):",
+      "[Zoowill Validation] Products without confirmed subcategory (awaiting confirmation):",
       report.productsWithoutSubcategory
     );
   }
   if (report.emptySubcategories.length > 0) {
     console.info(
-      "[ZoOwill Validation] Empty / Coming Soon subcategories:",
+      "[Zoowill Validation] Empty / Coming Soon subcategories:",
       report.emptySubcategories
     );
   }

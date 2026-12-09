@@ -148,7 +148,7 @@ export function handleImageError(e) {
 }
 
 export const CATALOGUE_META = {
-  brand: "ZoOwill Equestrian",
+  brand: "Zoowill Equestrian",
   manufacturer: "Harsh International",
   origin: "Kanpur, Uttar Pradesh, India",
   currency: "INR",

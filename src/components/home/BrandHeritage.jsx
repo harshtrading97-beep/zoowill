@@ -459,7 +459,7 @@ export default function BrandHeritage() {
               <div ref={imgRef} className="zw-heritage-img-box">
                 <img
                   src={saddlesKathisImg}
-                  alt="ZoOwill Artisan Saddlery & Kashmiri Kathis"
+                  alt="Zoowill Artisan Saddlery & Kashmiri Kathis"
                   loading="lazy"
                   decoding="async"
                   onError={handleImageError}
@@ -534,7 +534,7 @@ export default function BrandHeritage() {
                     color: "#D44515",
                   }}
                 >
-                  The Story of ZoOwill
+                  The Story of Zoowill
                 </span>
               </div>
 
@@ -563,7 +563,7 @@ export default function BrandHeritage() {
                   marginBottom: 15,
                 }}
               >
-                ZoOwill brings together the rich heritage of Indian saddlery and
+                Zoowill brings together the rich heritage of Indian saddlery and
                 the evolving needs of modern equestrian life. Inspired by
                 generations of traditional craftsmanship, we offer a
                 thoughtfully curated collection of equestrian equipment — from
@@ -601,7 +601,7 @@ export default function BrandHeritage() {
                 }}
               >
                 Whether for professional riders, horse owners, or equestrian
-                enthusiasts, ZoOwill is committed to bringing together products
+                enthusiasts, Zoowill is committed to bringing together products
                 that honour tradition and serve the demands of everyday riding.
               </p>
 
@@ -630,7 +630,7 @@ export default function BrandHeritage() {
                     color: "#8C827A",
                   }}
                 >
-                  The Craft Behind ZoOwill
+                  The Craft Behind Zoowill
                 </p>
               </div>
 
@@ -714,7 +714,7 @@ export default function BrandHeritage() {
                   className="zw-heritage-cta"
                 >
                   <span style={{ position: "relative", zIndex: 2 }}>
-                    Discover the ZoOwill Collection
+                    Discover the Zoowill Collection
                   </span>
                   <span className="zw-heritage-cta-badge" aria-hidden="true">
                     <ArrowUpRight size={15} strokeWidth={2.1} />
@@ -738,7 +738,7 @@ export default function BrandHeritage() {
                   marginBottom: 4,
                 }}
               >
-                ZoOwill Products on Amazon India
+                Zoowill Products on Amazon India
               </span>
               <h3
                 style={{
@@ -750,7 +750,7 @@ export default function BrandHeritage() {
                   marginBottom: 8,
                 }}
               >
-                Shop ZoOwill on Amazon
+                Shop Zoowill on Amazon
               </h3>
               <p
                 style={{
@@ -760,7 +760,7 @@ export default function BrandHeritage() {
                   lineHeight: 1.62,
                 }}
               >
-                Browse ZoOwill listings directly on Amazon India for handcrafted saddlery, riding tack, and horse-care essentials with PAN-India delivery.
+                Browse Zoowill listings directly on Amazon India for handcrafted saddlery, riding tack, and horse-care essentials with PAN-India delivery.
               </p>
             </div>
 
@@ -780,7 +780,7 @@ export default function BrandHeritage() {
                 }}
               >
                 <ShoppingBag size={14} strokeWidth={1.9} />
-                <span>Shop ZoOwill on Amazon</span>
+                <span>Shop Zoowill on Amazon</span>
               </span>
               <span className="zw-amazon-btn-badge" aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={2.1} />

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Search, Menu, ArrowUpRight, Phone, Mail, MessageCircle } from "lucide-react";
 import { WHATSAPP_ENQUIRY_URL } from "../../data/navigation";
+import CurrencySelector from "./CurrencySelector";
 import Navbar from "./Navbar";
 import SearchOverlay from "../catalogue/SearchOverlay";
 
@@ -350,6 +351,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
       <header className={`zw-site-header ${scrolled ? "is-scrolled" : ""}`}>
         {/* ── Top Utility Bar (Direct Contact + Brand Craftsmanship) ── */}
         <div className="zw-utility-bar">
+          <CurrencySelector />
           {/* Mobile Direct Call & Email Strip */}
           <div
             className="flex md:hidden"
@@ -366,7 +368,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               <span>+91 63945 49702</span>
             </a>
             <span style={{ width: 1, height: 10, background: "rgba(231, 174, 175, 0.7)" }} />
-            <a href="mailto:harshtrading97@gmail.com" className="zw-contact-link">
+            <a href="mailto:harshtrading97@gmail.com" aria-label="Email Zoowill" className="zw-contact-link">
               <Mail size={10} strokeWidth={2} style={{ color: "#D44515", flexShrink: 0 }} />
               <span>harshtrading97@gmail.com</span>
             </a>
@@ -374,7 +376,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
 
           {/* Desktop Editorial + Direct Contact Strip */}
           <div
-            className="hidden md:flex"
+            className="hidden md:flex zw-utility-desktop"
             style={{
               maxWidth: 1400,
               margin: "0 auto",
@@ -401,7 +403,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
                 <span>+91 63945 49702</span>
               </a>
               <span style={{ width: 1, height: 11, background: "rgba(231, 174, 175, 0.65)" }} />
-              <a href="mailto:harshtrading97@gmail.com" className="zw-contact-link">
+              <a href="mailto:harshtrading97@gmail.com" aria-label="Email Zoowill" className="zw-contact-link">
                 <Mail size={11} strokeWidth={2} style={{ color: "#D44515" }} />
                 <span>harshtrading97@gmail.com</span>
               </a>
@@ -435,7 +437,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             <span className="hidden md:inline zw-kbd-hint">⌘K</span>
           </button>
 
-          {/* Center: ZoOwill Brand Logo — resets active filters & scrolls to top */}
+          {/* Center: Zoowill Brand Logo — resets active filters & scrolls to top */}
           <a
             href="/"
             onClick={(e) => {
@@ -443,11 +445,11 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               e.preventDefault();
               onGoHome();
             }}
-            aria-label="ZoOwill Equestrian Home"
+            aria-label="Zoowill Equestrian Home"
           >
             <img
               src="/logo.jpeg"
-              alt="ZoOwill Equestrian"
+              alt="Zoowill Equestrian"
               className="zw-brand-logo-img"
             />
           </a>

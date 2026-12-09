@@ -463,7 +463,7 @@ export default function CategoryShowcase() {
                 <div className="zw-cat-media">
                   <img
                     src={cat.featured?.img}
-                    alt={`${cat.label} — ZoOwill Equestrian Collection`}
+                    alt={`${cat.label} — Zoowill Equestrian Collection`}
                     loading="lazy"
                     decoding="async"
                     onError={handleImageError}

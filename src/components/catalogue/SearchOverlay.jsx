@@ -3,7 +3,9 @@ import { searchCatalogue } from "../../data/catalogueSearch";
 import ProductImage from "./ProductImage";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
-import { formatPrice } from "../../data/products";
+import CurrencySelector from "../layout/CurrencySelector";
+import { useCurrency } from "../../utils/currencyContext";
+import { productOffer } from "../../utils/pricing";
 import {
   NAV_CATEGORIES,
   getCategoryLabel,
@@ -27,6 +29,7 @@ function jumpToCategory(catId, closeSearch) {
 }
 
 export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
+  const { currency } = useCurrency();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
@@ -292,7 +295,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search ZoOwill Catalogue"
+        aria-label="Search Zoowill Catalogue"
         onKeyDown={keepDialogFocus}
         data-lenis-prevent="true"
         onClick={handleClose}
@@ -326,6 +329,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
             >
               Press ESC to close
             </span>
+            <CurrencySelector />
           </div>
 
           {/* Editorial Title */}
@@ -340,7 +344,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                 marginBottom: 4,
               }}
             >
-              ZoOwill Official Catalogue
+              Zoowill Official Catalogue
             </span>
             <h2
               style={{
@@ -384,7 +388,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
               }}
               onKeyDown={handleInputKeyDown}
               placeholder="Search saddles, bridles, horsewear, jhool, SKU..."
-              aria-label="Search ZoOwill products"
+              aria-label="Search Zoowill products"
               style={{
                 flex: 1,
                 minWidth: 0,
@@ -560,7 +564,7 @@ export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
                               fontWeight: 600,
                             }}
                           >
-                            {formatPrice(p.priceINR, p.priceMax)}
+                            {productOffer(p, currency).priceLabel}
                             <span
                               style={{
                                 marginLeft: 8,

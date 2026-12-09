@@ -1,4 +1,4 @@
-// Branded 404 Page in ZoOwill's aesthetic for unknown URL paths
+// Branded 404 Page in Zoowill's aesthetic for unknown URL paths
 import { ArrowLeft, Compass, MessageCircle } from "lucide-react";
 import { WHATSAPP_ENQUIRY_URL } from "../../data/navigation";
 
@@ -62,7 +62,7 @@ export default function NotFoundPage({ onGoHome, onGoToCatalogue }) {
             marginBottom: 28,
           }}
         >
-          The page you are looking for does not exist or may have moved. Return to the ZoOwill home page or browse our handcrafted equestrian catalogue.
+          The page you are looking for does not exist or may have moved. Return to the Zoowill home page or browse our handcrafted equestrian catalogue.
         </p>
 
         <div
