@@ -25,6 +25,7 @@ Open `http://localhost:5173/` or the address Vite prints. Keep the terminal open
 | `src/data/products.js` | Product records, including names, prices, colours and Amazon links. |
 | `src/data/navigation.js` | Category, subcategory and menu definitions. |
 | `src/data/reviews.js` | Approved customer reviews and confirmed external ratings. |
+| `pricing/Zoowill-Prices.xlsx` | Pricing and purchase links by product ID and currency. |
 | `src/components/layout/`, `home/`, `catalogue/`, `reviews/`, `pages/` | Site components grouped by where they appear. |
 | `src/styles/` | Global styles. Component styles sit beside their component. |
 | `public/` | Public static files for the favicon, robots file and live logo at `/logo.jpeg`. |
@@ -47,7 +48,10 @@ Keep the photo inventory table and approval sheets under `preview/studio-images/
 
 3. In `src/data/products.js`, add `newProductImg` to the image import at the top. Copy a similar product record and replace its ID, name, price, category, subcategories, ASIN and Amazon URL with the correct details. Set `image: newProductImg`.
 4. Use the category and subcategory IDs defined in `src/data/navigation.js`. Products with the same subcategory ID appear in that catalogue filter. Add the product ID to the relevant menu entry if you want a direct product link in the menu.
-5. Open the product by selecting it in the catalogue or visiting `/products/109`. Check its card, detail page and search result. The production build creates the static product pages and sitemap from the catalogue.
+5. Add the matching row to the **Product Prices** sheet in `pricing/Zoowill-Prices.xlsx`. Use the same product ID and a link such as `https://zoowill.com/products/109`. The production build validates that the workbook has one row per catalogue product.
+6. Run the [production preview checks](#build-aur-preview). Open the new product and check its card, detail page, search result and sitemap entry.
+
+To remove a product, remove its catalogue record and pricing row and clear any direct menu references. The next production build drops its product page and sitemap entry.
 
 ## Photo kaise badlein
 
@@ -65,15 +69,40 @@ Once the preview is approved, move the accepted WebP into the main product photo
 
 Open `src/data/reviews.js` and find `PRODUCT_REVIEWS`. Add the approved customer feedback under the product ID. Each entry can include a reviewer name, title, review text, rating from 1 to 5 and an ISO date such as `2026-12-06`. Set `verified` to `true` only for a confirmed purchase. Demo review copy lives in `docs/PRODUCT_REVIEW_DRAFTS.md` and its profiles in `src/data/demoReviewProfiles.js`.
 
-## Build aur publish
+## Build aur preview
 
 ```sh
 npm run lint
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-Use the preview URL to check the production build in `dist/`. Review the files in `git status`, stage the changes for this release, then commit and push:
+In PowerShell, use `npm.cmd` in these commands if script execution blocks `npm`. The preview serves the production files in `dist/`. If port `4173` is busy, choose a free port and use it in the local URLs below. [Local preview](http://127.0.0.1:4173/)
+
+### Sitemap aur robots.txt
+
+Every production build generates `dist/sitemap.xml` and the static product pages from `src/data/products.js`. The sitemap lists the homepage and one canonical `/products/<id>` URL per published product. Add or remove products through the catalogue workflow above. The sitemap updates automatically. [Sitemap generator](scripts/catalogue-seo.js) · [Live sitemap](https://zoowill.com/sitemap.xml)
+
+Categories, subcategories and search are homepage filters. Language and currency are stored preferences. Keep drafts and studio previews outside the published catalogue. Sitemap entries use the production domain and exclude redirects, preview URLs and external purchase links.
+
+1. Open the sitemap directly and confirm it returns XML. Check that new products appear once and removed products are absent. [Local sitemap](http://127.0.0.1:4173/sitemap.xml)
+2. Open `robots.txt` directly and confirm it returns plain text with `Allow: /` and `Sitemap: https://zoowill.com/sitemap.xml`. [Local robots.txt](http://127.0.0.1:4173/robots.txt)
+3. Open an affected product at `/products/<id>` and view its page source. The `rel="canonical"` link should point to `https://zoowill.com/products/<id>` even in local preview. [Example product](http://127.0.0.1:4173/products/1)
+
+To count sitemap entries in PowerShell, leave the preview running and run this in a second terminal. The counts should match and equal one homepage plus one URL per published product.
+
+```powershell
+[xml]$sitemap = (Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:4173/sitemap.xml').Content
+$urls = @($sitemap.urlset.url.loc)
+[pscustomobject]@{
+    TotalUrls = $urls.Count
+    UniqueUrls = @($urls | Sort-Object -Unique).Count
+}
+```
+
+## Publish on Vercel
+
+For a production release, review the files in `git status`, stage the changes for this release, then commit and push.
 
 ```sh
 git diff --cached --stat
@@ -81,8 +110,7 @@ git commit -m "Describe the ZoOwill update"
 git push origin main
 ```
 
-Open the existing ZoOwill project in Vercel and check its deployment for that commit. Redeploy there if needed, then check the homepage, category navigation and the updated product on the live site.
-
+Open the existing ZoOwill project in Vercel and check its deployment for that commit. Vercel runs `npm run build`, serves `/sitemap.xml` and `/robots.txt` as static files, and serves the product pages at their extensionless URLs. After the release, check the homepage, category navigation, the affected products and both SEO files on the live site. [Live site](https://zoowill.com/) · [Live sitemap](https://zoowill.com/sitemap.xml) · [Live robots.txt](https://zoowill.com/robots.txt)
 
 ## Publishing multilingual copy
 
