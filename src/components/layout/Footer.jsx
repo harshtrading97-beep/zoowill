@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowUp,
@@ -6,7 +7,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Plus,
   Ruler,
   ShoppingBag,
   Truck,
@@ -90,6 +90,7 @@ function openCatalogue(event, { categoryId, subId }) {
 
 export default function Footer({ onGoHome }) {
   const { t } = useLanguage();
+  const [openHelpId, setOpenHelpId] = useState(null);
 
   return (
     <footer id="contact" className="zw-footer">
@@ -128,16 +129,43 @@ export default function Footer({ onGoHome }) {
         <section id="ordering-help" className="zw-footer__help" aria-labelledby="zw-footer-help-title">
           <h2 id="zw-footer-help-title">{t("footer.orderingHelp")}</h2>
           <div className="zw-footer__help-items">
-            {ORDER_HELP.map(({ Icon, id }) => (
-              <details key={id} name="ordering-help">
-                <summary>
-                  <Icon size={17} aria-hidden="true" />
-                  <span>{t(`footer.help.${id}.question`)}</span>
-                  <Plus size={16} className="zw-footer__toggle" aria-hidden="true" />
-                </summary>
-                <p>{t(`footer.help.${id}.answer`)}</p>
-              </details>
-            ))}
+            {ORDER_HELP.map(({ Icon, id }) => {
+              const isOpen = openHelpId === id;
+              const questionId = `zw-footer-help-${id}-question`;
+              const answerId = `zw-footer-help-${id}-answer`;
+
+              return (
+                <div key={id} className="zw-footer__help-card" data-open={isOpen}>
+                  <h3>
+                    <button
+                      type="button"
+                      id={questionId}
+                      className="zw-footer__help-trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenHelpId((current) => (current === id ? null : id))}
+                    >
+                      <span className="zw-footer__help-icon" aria-hidden="true">
+                        <Icon size={19} strokeWidth={1.75} />
+                      </span>
+                      <span>{t(`footer.help.${id}.question`)}</span>
+                      <span className="zw-footer__toggle" aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div
+                    id={answerId}
+                    className="zw-footer__help-answer"
+                    role="region"
+                    aria-labelledby={questionId}
+                    inert={!isOpen}
+                  >
+                    <div className="zw-footer__help-answer-inner">
+                      <p>{t(`footer.help.${id}.answer`)}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 

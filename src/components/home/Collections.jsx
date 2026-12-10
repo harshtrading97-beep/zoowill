@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { handleImageError } from "../../data/products";
 import { buildCatalogueHash, navigateToCatalogueFilter } from "../../data/navigation";
-import { saddlesKathisImg, horseProtectionRugsImg } from "../../data/productImages";
+import kashmiriSaddleryImg from "../../assets/collections/kashmiri-saddlery.webp";
+import horsewearTurnoutImg from "../../assets/collections/horsewear-turnout.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,13 +14,13 @@ const COLLECTIONS = [
   {
     num: "01",
     category: "saddles",
-    image: saddlesKathisImg,
+    image: kashmiriSaddleryImg,
     href: buildCatalogueHash({ categoryId: "saddles" }),
   },
   {
     num: "02",
     category: "horsewear",
-    image: horseProtectionRugsImg,
+    image: horsewearTurnoutImg,
     href: "#featured?category=horsewear",
   },
 ];
@@ -178,6 +179,12 @@ export default function Collections() {
         .zw-coll-card:hover .zw-coll-bg-img {
           transform: scale(1.07);
           filter: brightness(1.05);
+        }
+
+        @media (max-width: 639px) {
+          .zw-coll-bg-img {
+            object-position: 28% center;
+          }
         }
 
         .zw-coll-top-bar {
