@@ -17,7 +17,7 @@ import {
   resolveSubFilterById,
   WHATSAPP_ENQUIRY_URL,
 } from "../../data/navigation";
-import { saddlesKathisImg } from "../../data/productImages";
+import wholesaleTackImg from "../../assets/brand/wholesale-equestrian-tack.webp";
 import { CATALOGUE_META } from "../../data/products";
 import { useLanguage } from "../../locales/useLanguage";
 import { smoothScrollTo } from "../../utils/smoothScroll";
@@ -121,7 +121,7 @@ export default function Footer({ onGoHome }) {
             </div>
           </div>
           <div className="zw-footer__photo">
-            <img src={saddlesKathisImg} width="1536" height="1024" alt="" loading="lazy" decoding="async" />
+            <img src={wholesaleTackImg} width="1536" height="1024" alt="" loading="lazy" decoding="async" />
           </div>
         </section>
 
