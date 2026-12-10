@@ -16,7 +16,7 @@ export default function ProductImage({ product, priority = false }) {
       srcSet={hasResponsiveImage ? getProductImageSrcSet(source) : undefined}
       sizes={hasResponsiveImage ? (
         priority
-          ? "(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 50vw, 600px"
+          ? "(max-width: 899px) min(610px, calc(100vw - 42px)), (max-width: 1247px) 48vw, 600px"
           : "(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 300px"
       ) : undefined}
       alt={source === FALLBACK_IMG ? fallbackAlt : productText(product, "imageAlt") || name}

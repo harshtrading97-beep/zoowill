@@ -11,6 +11,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
   const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchShortcut = /Macintosh/.test(navigator.userAgent) ? "⌘ K" : "Ctrl K";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -68,6 +69,46 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             padding: 7px 28px;
           }
         }
+        .zw-utility-mobile {
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          white-space: nowrap;
+        }
+        .zw-utility-caption {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        @media (max-width: 1023px) {
+          .zw-utility-caption {
+            display: none;
+          }
+        }
+        @media (max-width: 520px) {
+          .zw-utility-mobile a[href^="mailto:"] {
+            padding: 6px;
+          }
+          .zw-utility-mobile a[href^="mailto:"] span {
+            display: none;
+          }
+        }
+        @media (max-width: 360px) {
+          .zw-site-header .zw-utility-bar {
+            gap: 7px;
+            padding-inline: 8px;
+          }
+          .zw-utility-mobile {
+            gap: 4px;
+          }
+          .zw-utility-mobile > span {
+            display: none;
+          }
+          .zw-utility-mobile .zw-contact-link {
+            letter-spacing: 0.02em;
+          }
+        }
 
         .zw-contact-link {
           display: inline-flex;
@@ -98,14 +139,14 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           gap: 10px;
           height: 62px;
           padding: 0 14px;
-          background: rgba(250, 248, 245, 0.94);
+          background: rgba(255, 253, 250, 0.96);
           backdrop-filter: blur(22px);
           -webkit-backdrop-filter: blur(22px);
-          border-bottom: 1px solid rgba(231, 174, 175, 0.35);
+          border-bottom: 1px solid #ebddd3;
           transition: height 0.3s ease, background 0.3s ease;
         }
         .zw-site-header.is-scrolled .zw-main-header {
-          background: rgba(250, 248, 245, 0.98);
+          background: rgba(255, 253, 250, 0.98);
         }
         @media (min-width: 768px) {
           .zw-main-header {
@@ -127,18 +168,24 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           height: 44px;
           padding: 0;
           border-radius: 50%;
-          background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.55);
+          background: #faf5ef;
+          border: 1px solid #e3cfc3;
           color: #5C544E;
           cursor: pointer;
-          box-shadow: 0 2px 10px rgba(26, 23, 21, 0.04);
-          transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: background 0.2s ease, border-color 0.2s ease;
         }
-        .zw-header-search-btn:hover {
-          border-color: rgba(212, 69, 21, 0.45);
-          color: #1A1715;
-          box-shadow: 0 8px 22px -6px rgba(26, 23, 21, 0.12);
-          transform: translateY(-1px);
+        .zw-header-search-btn:hover,
+        .zw-header-search-btn[aria-expanded="true"] {
+          border-color: #b78067;
+          background: #fffaf5;
+        }
+        .zw-header-search-label,
+        .zw-kbd-hint {
+          display: none;
+        }
+        .zw-header-search-label {
+          font-size: 12px;
+          color: #62564e;
         }
         @media (min-width: 860px) {
           .zw-header-search-btn {
@@ -149,18 +196,23 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             min-width: 245px;
             justify-content: space-between;
           }
+          .zw-header-search-label,
+          .zw-kbd-hint {
+            display: inline;
+          }
         }
 
         .zw-kbd-hint {
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 10px;
           font-weight: 600;
-          color: #8C827A;
-          background: #F3EFEA;
-          border: 1px solid rgba(231, 174, 175, 0.45);
+          color: #6b584d;
+          background: #fffaf5;
+          border: 1px solid #e6d4c8;
           border-radius: 6px;
           padding: 2px 6px;
           letter-spacing: 0.04em;
+          white-space: nowrap;
         }
 
         .zw-brand-logo-link {
@@ -198,106 +250,52 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           gap: 8px;
         }
 
-        /* ── Bespoke Luxury "Enquire with Us" Button ── */
         .zw-enquire-pill {
           display: none;
         }
         @media (min-width: 768px) {
           .zw-enquire-pill {
-            position: relative;
-            overflow: hidden;
             display: inline-flex;
             align-items: center;
             gap: 10px;
             padding: 6px 6px 6px 16px;
             border-radius: 100px;
-            background: #1A1715;
-            border: 1px solid rgba(231, 174, 175, 0.35);
-            color: #FAF8F5;
+            background: #fff7ef;
+            border: 1px solid #d9b9a8;
+            color: #4d3024;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 8px 22px -6px rgba(26, 23, 21, 0.32),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                        border-color 0.32s ease;
-          }
-
-          /* Terracotta Curtain Fill */
-          .zw-enquire-pill::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #D44515 0%, #B8370C 100%);
-            transform: scaleX(0);
-            transform-origin: left center;
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 0;
-          }
-
-          /* Diagonal Light Sheen Sweep */
-          .zw-enquire-pill::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -130%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(
-              105deg,
-              transparent 0%,
-              rgba(255, 255, 255, 0.28) 50%,
-              transparent 100%
-            );
-            transform: skewX(-20deg);
-            transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-            z-index: 1;
+            transition: background 0.2s ease, border-color 0.2s ease;
           }
 
           .zw-enquire-pill:hover {
-            transform: translateY(-2px);
-            border-color: rgba(243, 182, 162, 0.65);
-            box-shadow: 0 14px 30px -6px rgba(212, 69, 21, 0.48),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.24);
-          }
-          .zw-enquire-pill:hover::before {
-            transform: scaleX(1);
-          }
-          .zw-enquire-pill:hover::after {
-            left: 150%;
+            background: #fae9dd;
+            border-color: #b78067;
           }
 
           .zw-enquire-inner {
-            position: relative;
-            z-index: 2;
             display: inline-flex;
             align-items: center;
             gap: 8px;
           }
 
           .zw-enquire-arrow-badge {
-            position: relative;
-            z-index: 2;
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #f1e0d3;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #FAF8F5;
-            transition: background 0.3s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+            color: #813f29;
+            transition: background 0.2s ease;
           }
           .zw-enquire-pill:hover .zw-enquire-arrow-badge {
-            background: #FFFFFF;
-            color: #D44515;
-            transform: rotate(45deg);
+            background: #fff8f0;
           }
         }
 
@@ -306,19 +304,18 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           width: 44px;
           height: 44px;
           border-radius: 50%;
-          background: #1A1715;
-          border: 1px solid rgba(231, 174, 175, 0.4);
+          background: #fff7ef;
+          border: 1px solid #d9b9a8;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          color: #FAF8F5;
+          color: #813f29;
           text-decoration: none;
-          box-shadow: 0 4px 12px rgba(26, 23, 21, 0.18);
-          transition: background 0.25s ease, transform 0.25s ease;
+          transition: background 0.2s ease;
         }
+        .zw-mobile-enquire-btn:hover,
         .zw-mobile-enquire-btn:active {
-          background: #D44515;
-          transform: scale(0.95);
+          background: #fae9dd;
         }
         @media (min-width: 768px) {
           .zw-mobile-enquire-btn {
@@ -349,22 +346,24 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             display: none;
           }
         }
+        @media (prefers-reduced-motion: reduce) {
+          .zw-site-header {
+            animation: none;
+          }
+          .zw-site-header,
+          .zw-main-header,
+          .zw-brand-logo-img,
+          .zw-brand-logo-link {
+            transition: none;
+          }
+        }
       `}</style>
 
       <header className={`zw-site-header ${scrolled ? "is-scrolled" : ""}`}>
         {/* ── Top Utility Bar (Direct Contact + Brand Craftsmanship) ── */}
         <div className="zw-utility-bar">
           {/* Mobile Direct Call & Email Strip */}
-          <div
-            className="flex md:hidden"
-            style={{
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 10,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-            }}
-          >
+          <div className="zw-utility-mobile flex md:hidden">
             <a href="tel:+916394549702" className="zw-contact-link">
               <Phone size={10} strokeWidth={2} style={{ color: "#D44515", flexShrink: 0 }} />
               <span>+91 63945 49702</span>
@@ -384,9 +383,11 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               margin: "0 auto",
               alignItems: "center",
               justifyContent: "space-between",
+              gap: 16,
             }}
           >
             <span
+              className="zw-utility-caption"
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
                 fontSize: 10.5,
@@ -397,7 +398,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               }}
             >{t("header.handcraftedSaddleryStableEssentialsRetail")}</span>
 
-            <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+            <div style={{ display: "flex", gap: 16, alignItems: "center", flexShrink: 0, whiteSpace: "nowrap" }}>
               <a href="tel:+916394549702" className="zw-contact-link">
                 <Phone size={11} strokeWidth={2} style={{ color: "#D44515" }} />
                 <span>+91 63945 49702</span>
@@ -420,26 +421,21 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label={t("header.openProductSearch")}
+            aria-keyshortcuts="Control+K Meta+K"
             aria-expanded={searchOpen}
             className="zw-header-search-btn"
           >
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
               <Search size={15} strokeWidth={1.8} style={{ color: "#D44515", flexShrink: 0 }} />
-              <span
-                className="hidden md:inline"
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: 12,
-                  color: "#736B65",
-                }}
-              >{t("header.searchSaddlesTack")}</span>
+              <span className="zw-header-search-label">{t("header.searchSaddlesTack")}</span>
             </span>
-            <span className="hidden md:inline zw-kbd-hint">⌘K</span>
+            <kbd className="zw-kbd-hint" aria-hidden="true">{searchShortcut}</kbd>
           </button>
 
           {/* Center: Zoowill Brand Logo — resets active filters & scrolls to top */}
           <a
             href="/"
+            className="zw-brand-logo-link"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
@@ -463,7 +459,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
               className="zw-enquire-pill"
             >
               <span className="zw-enquire-inner">
-                <MessageCircle size={14} strokeWidth={1.9} style={{ color: "#F3B6A2" }} />
+                <MessageCircle size={14} strokeWidth={1.9} style={{ color: "#963C29" }} aria-hidden="true" />
                 <span>{t("header.enquireWithUs")}</span>
               </span>
               <span className="zw-enquire-arrow-badge" aria-hidden="true">

@@ -1,75 +1,142 @@
-# ZoOwill Equestrian
+# Zoowill Equestrian
 
-A Vite and React catalogue for ZoOwill riding tack, horsewear and stable equipment. Use this guide to update the site locally before publishing it.
+Zoowill is an online catalogue for saddlery, riding tack, horsewear and stable essentials. Customers browse products, choose a currency, and follow a seller link or enquire on WhatsApp. [Live website](https://zoowill.com/)
 
-## Start the site
+## Start here
 
-Open a terminal in this folder and run:
+You can ask Antigravity, Codex or another AI coding tool to make changes in Hindi, Hinglish or English. Give it access to the Zoowill project folder, or open the Zoowill repository in the tool. The project folder is the one that contains this README and `package.json`. [Zoowill repository](https://github.com/harshtrading97-beep/zoowill)
+
+1. Paste the prompt below into your AI tool and replace the text in square brackets with your request.
+2. Attach the approved text, photos or Excel workbook. For an existing product, give its website link or product ID, the number at the end of a link such as `/products/22`.
+3. Open the preview the AI sends and check the change on your phone or desktop. Tell it what to correct, or approve the version you want to publish.
+
+```text
+Read README.md in the Zoowill project first. Look up my request in the file map and check the current files before you edit.
+
+My change is [describe what to add, change or remove]. The affected page or product is [link, name or ID]. Use the approved information and files I attached. Ask me for any facts, prices, links or photos you need before publishing them.
+
+Make the change in this project and preserve the work already in progress. Keep existing product IDs and links stable. Run the checks relevant to my change, show me the local preview and tell me which files changed and what I should check. Wait for my approval before publishing.
+```
+
+### Example requests
+
+| If you want to | Say this to the AI |
+| --- | --- |
+| Add a product | “Ye photo, name, SKU, ASIN, Amazon link, specifications aur prices de raha hoon. Is product ko Saddles & Kathis mein add karo, Excel pricing row bhi add karo aur naya product link preview mein dikhao.” |
+| Edit a product | “On `/products/22`, update the description and size from my attached sheet. Keep the product link and prices as they are.” |
+| Change a price or seller | “Update product 22 to ₹1,499 and use this approved INR seller link. Keep the existing USD and EUR values. Show me the product in INR.” |
+| Replace a photo | “Replace the main photo on `/products/22` with this approved image. Show me the product card and detail page.” |
+| Remove a listing | “Remove this product from the catalogue, pricing workbook and any menu or Best Sellers references. Check what its old link shows and confirm its URL is absent from the sitemap.” |
+| Change the homepage | “Use the attached photo for the first hero slide and use this wording for its heading. Check how it crops on a phone and a desktop.” |
+| Change a button or link | “Point the footer Wholesale Enquiries link to this approved WhatsApp number. Check whether the other enquiry buttons should use the same number.” |
+| Change a translation | “On the French version of `/products/22`, use this approved wording for the description. Keep the English wording as it is.” |
+
+## File map for the AI
+
+Use the file map to find the source. Open the relevant code and follow its existing patterns. Most changes need only the files in one or two rows.
+
+| Change | Where to look |
+| --- | --- |
+| Product name, SKU, ASIN, description, category, sizes, specifications, caption or image description | The `products` array in [`src/data/products.js`](src/data/products.js). Product cards, detail pages and search use this catalogue. |
+| Prices, currency-specific purchase links and seller names | The **Product Prices** tab in [`pricing/Zoowill-Prices.xlsx`](pricing/Zoowill-Prices.xlsx). `scripts/import-pricing.js` generates the website's `src/data/pricing.json`. |
+| Product, hero or category images | `src/assets/products/`, `src/assets/hero/` and `src/assets/categories/`. Named imports are in [`src/data/productImages.js`](src/data/productImages.js). |
+| Desktop and mobile categories, subcategories and menu links | `src/data/navigation.js` defines the menu and catalogue filters. Product assignments are in `src/data/products.js`. Layout is in `Navbar.jsx`, `MegaMenu.jsx`, `MobileMenu.jsx` and `Navigation.css` under `src/components/layout/`. |
+| Header, search button, logo, currency or language picker | `src/components/layout/Header.jsx`, `Logo.jsx`, `CurrencySelector.jsx` and `LanguageSelector.jsx`. The live logo asset is `public/logo.jpeg` and the tab icon is `public/favicon.svg`. |
+| Homepage hero slides, arrows, dots and slideshow timing | `src/components/home/HeroSlider.jsx` and `HeroSlider.css`. Slide text and button labels use `heroSlider.*` in `src/locales/en.json`. Keep the slide’s image, text and links matched. |
+| Other homepage sections | `CategoryShowcase.jsx`, `BestSellers.jsx`, `BrandHeritage.jsx` and `Collections.jsx` under `src/components/home/`. `BEST_SELLER_IDS` is in `src/data/products.js`. The homepage section order is in `src/App.jsx`. |
+| Catalogue grid, product cards and search | `FeaturedCatalogue.jsx`, `ProductCard.jsx` and `SearchOverlay.jsx` under `src/components/catalogue/`. Matching and ranking are in `src/data/catalogueSearch.js`. |
+| Product page, buy bar and loading screen | `QuickViewModal.jsx`, `ProductModal.css`, `ProductLoading.jsx` and `ProductSpecifications.jsx` under `src/components/catalogue/`. `src/App.jsx` opens the product page at `/products/<id>`. |
+| Footer links, wholesale card and ordering help | `src/components/layout/Footer.jsx` and `Footer.css`. Footer copy and ordering questions use `footer.*` in `src/locales/en.json`. |
+| Contact details, WhatsApp and company information | `CATALOGUE_META` in `src/data/products.js`, WhatsApp helpers in `src/data/navigation.js`, and the components listed in [Contact updates](#contact-updates). |
+| Button labels, interface wording and translations | [`src/locales/en.json`](src/locales/en.json), `src/locales/overrides.json` and `src/locales/glossary.json`. See [Languages](#languages). |
+| Customer reviews and verified ratings | `src/data/reviews.js`. Display components are under `src/components/reviews/`. |
+| Shared fonts, colours and spacing | `src/styles/index.css`. Check the component’s own CSS or inline styles when a change applies to just one section. |
+| Page addresses, search titles, sitemap and Vercel routing | `src/App.jsx`, `src/utils/productRoutes.js`, `src/utils/pageMetadata.js`, `src/data/navigation.js`, `scripts/catalogue-seo.js`, `public/robots.txt` and `vercel.json`. |
+
+## Add, edit or remove a product
+
+### Add a product
+
+Give the AI the approved name, category, photo, SKU, ASIN (the Amazon product ID), Amazon link, description and specs. Include prices and seller links for any currencies you want to offer. Confirm measurements, materials and fit details before they go live.
+
+1. In `src/data/products.js`, use the next unused product ID and a unique SKU and ASIN. Start from a similar product so the record follows the existing format. Enter the approved Amazon India product URL or `link.amazon` link, and describe the photo in `imageAlt`.
+2. Use category and subcategory IDs from `src/data/navigation.js`. Add the product ID to a menu entry if it should appear as a direct menu shortcut. New Arrivals uses the 12 highest product IDs.
+3. Put the approved WebP photo in `src/assets/products/<id>-<short-name>.webp`, use lowercase words with hyphens, export it from `src/data/productImages.js`, and use that export as the product's `image`. For an approved listing with a pending photo, the catalogue already has `NEUTRAL_PLACEHOLDER_IMG`.
+4. Add one row to the **Product Prices** sheet in `pricing/Zoowill-Prices.xlsx`. Copy the product ID and name and use its public address as the **Product Link**, in the form `https://zoowill.com/products/<id>`. Set the approved prices and seller details in the relevant currency columns. The sheet's product identification cells are protected for routine price updates, so coordinate new rows or removals with the person maintaining the workbook.
+5. Run the [preview checks](#preview-and-publish). Open the direct product link and check the photo, category, search result, prices and purchase buttons. The production build adds the page to the sitemap.
+
+### Edit or remove a product
+
+- **Edit details.** Use the existing product ID. Edit the approved facts in `src/data/products.js` and update the workbook if the name, price or seller information there needs to change. Check the card and detail page.
+- **Move categories.** Update the product's category and subcategory assignments. Check for menu references in `src/data/navigation.js` and verify that the product appears in the intended filters.
+- **Remove a listing.** Remove its published catalogue record and the matching workbook row together. Check direct menu references, Best Sellers and any associated ratings or reviews. A successful new build removes the static product page and sitemap entry. Keep the retired ID reserved for its original listing.
+
+### Replace or prepare a photo
+
+Find the photo export used by the product in `src/data/products.js` and locate its file in `src/data/productImages.js`. Replace the active WebP or update the export to point to the approved image. Update `imageAlt` if the new photo shows something different. Check the card, full detail view and mobile crop. Keep the original photo for reference. [Photography guide](docs/CLIENT_PHOTOGRAPHY_GUIDE.md)
+
+For a studio review, the optional tool below prepares a square 1200 × 1200 WebP in `src/assets/products/studio/` and an original-versus-preview page in `preview/studio-images/`. Use an original file inside the project. After approval, place the chosen WebP in the active product photo folder and update its export.
+
+```sh
+uv run --with Pillow python scripts/prepare-studio-image.py 22 product-photo path/to/original.jpg
+```
+
+## Prices and purchase links
+
+For a price-only change, edit the **Product Prices** tab in `pricing/Zoowill-Prices.xlsx`. Find the row by product ID. Keep the same workbook name, sheet name and headers. The workbook has separate columns for **INR**, **USD** and **EUR**.
+
+| Excel field | What to enter |
+| --- | --- |
+| **Price** | An approved non-negative number in that currency. Leave it blank if the price is on enquiry. |
+| **Buy URL** | The complete approved HTTPS link to that seller’s product listing. |
+| **Seller** | The name shoppers should see for that link, such as Amazon India. A buy link needs a seller name. |
+
+A blank price with a buy link shows **Check price at [seller]**. A blank buy link sends customers to the buying enquiry option. Leave the regional buy link and seller blank until a seller is approved. Keep existing affiliate URLs when a request changes only the price. The workbook controls what Zoowill displays. Seller prices are managed on the seller’s own site.
+
+For local development, run `npm run pricing:import` after saving the workbook. A production build runs the same import automatically. If the checked-in `src/data/pricing.json` changes, include the regenerated file with the workbook update so development previews use the same values. For an Excel-only update through GitHub, use the dedicated pricing preview branch workflow. [Client pricing guide](pricing/CLIENT-GUIDE.md)
+
+## Contact updates
+
+Give the AI the old and new details and say whether the change applies to all enquiries, wholesale only or a single button. The same contact may appear in several places.
+
+- Check the header, mobile menu and footer for displayed numbers, email addresses and their `tel:` and `mailto:` links.
+- Check `CATALOGUE_META` for product enquiries, `src/data/navigation.js` for general and category WhatsApp links, and `HeroSlider.jsx` and `Footer.jsx` for wholesale links.
+- Open the links in the preview and verify the destination and prefilled WhatsApp message. Use the approved phone number with its country code.
+
+## Reviews
+
+Add authorized feedback in `PRODUCT_REVIEWS` in `src/data/reviews.js` under the matching product ID. A review may include its ID, customer name, title, text, rating from 1 to 5, date in `YYYY-MM-DD` format, and approved photos with image descriptions. The website displays written reviews marked `verified: true`. Set this only for a confirmed purchase with approved feedback. For an external storefront average, use `PRODUCT_RATING_AGGREGATES` with the confirmed average, count and source. [Demo review drafts](docs/PRODUCT_REVIEW_DRAFTS.md)
+
+## Languages
+
+The site supports English, Russian, German and French. Edit the English source first. Product descriptions and specs come from `src/data/products.js`, category wording from `src/data/navigation.js`, and interface text from `src/locales/en.json`. Preserve existing message keys and placeholders such as `{count}` and `{seller}`. Reviews are shown in their original language.
+
+The development and production build commands generate translations from the English source. If the development server is already running, use `npm run translate` and refresh. English is the fallback if a translation is unavailable. Check the changed text in the language picker, including mobile layouts for longer wording.
+
+For a specific translation correction, edit the locale and message key in `src/locales/overrides.json` with the exact current English `source` and approved translated `text`. Terms that should stay as written belong in `src/locales/glossary.json`. The build generates `src/locales/generated/` from these sources.
+
+The default build reuses cached translations and uses local Firefox/Bergamot models for new or changed copy. The first model download may need internet access. The repository includes `src/locales/seed-cache.json`, which a maintainer can refresh with `npm run translate -- --save-seed`. If a language falls back to English, check `.translation-cache/report.json` locally or search the Vercel build log for `[translations]`.
+
+Optional cloud translation uses private `TRANSLATION_API_KEY` and `TRANSLATION_PROVIDER` settings in `.env.local` or Vercel. An API key selects DeepL by default. Use `TRANSLATION_PROVIDER=google` for Google Cloud Translation Basic. A compatible endpoint can be configured with `TRANSLATION_API_URL`. A connected private Vercel Blob store can share the cache using `BLOB_READ_WRITE_TOKEN`. Keep secret values in private environment settings. [Vercel Blob setup](https://vercel.com/docs/vercel-blob)
+
+## Preview and publish
+
+### For the client
+
+1. Ask the AI for a preview link and the specific page or product to check. A link starting with `localhost` or `127.0.0.1` opens on the computer running the project.
+2. Compare the preview with your request. For a product, check its photo, category, price, currency and purchase link. For a design or wording change, check both desktop and phone layouts. Try any link or menu that changed.
+3. When you approve a hosted preview, ask the owner or maintainer to publish it through the existing Vercel project. A Vercel preview is a separate deployment. Use the same preview and approval process your team already uses. [Pricing preview steps](pricing/CLIENT-GUIDE.md)
+
+### Commands for the AI or maintainer
+
+This is a React/Vite project. Use Node.js 24 for local work, the version used to check this project. Open the folder containing `package.json`. Install dependencies once, then start the development server.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173/` or the address Vite prints. Keep the terminal open while you work.
-
-## Kya kahan rakha hai
-
-| Folder or file | What to look for |
-| --- | --- |
-| `src/assets/products/` | Product photos. Each active photo starts with its product ID. |
-| `src/assets/products/originals/` | Original PNG backups. |
-| `src/assets/products/studio/` | Studio previews awaiting approval. The photo preparation script creates this folder when needed. |
-| `src/assets/categories/`, `hero/`, `reviewers/`, `brand/` | Category artwork, homepage slides, demo portraits and the archived logo source. |
-| `src/data/productImages.js` | Named image exports used by products, categories and the hero. |
-| `src/data/products.js` | Product records, including names, prices, colours and Amazon links. |
-| `src/data/navigation.js` | Category, subcategory and menu definitions. |
-| `src/data/reviews.js` | Approved customer reviews and confirmed external ratings. |
-| `pricing/Zoowill-Prices.xlsx` | Pricing and purchase links by product ID and currency. |
-| `src/components/layout/`, `home/`, `catalogue/`, `reviews/`, `pages/` | Site components grouped by where they appear. |
-| `src/styles/` | Global styles. Component styles sit beside their component. |
-| `public/` | Public static files for the favicon, robots file and live logo at `/logo.jpeg`. |
-| `docs/`, `preview/`, `scripts/` | Reference documents, photo previews and the photo preparation script. |
-
-`src/main.jsx` starts the app. `src/App.jsx` connects the homepage, catalogue and product detail views.
-
-The catalogue grid is in `src/components/catalogue/FeaturedCatalogue.jsx`. Shared colours such as `--color-surface` and `--color-blush` are defined in `src/styles/index.css`.
-
-Keep the photo inventory table and approval sheets under `preview/studio-images/`.
-
-## Naya product kaise add karein
-
-1. Use the next product ID. New Arrivals shows the 12 highest product IDs, newest first. Save the product photo as `src/assets/products/<id>-<short-name>.webp`, using small letters and hyphens.
-2. Export the photo in `src/data/productImages.js`. For a product with ID `109`, the entry might look like this:
-
-   ```js
-   export { default as newProductImg } from "../assets/products/109-new-product.webp";
-   ```
-
-3. In `src/data/products.js`, add `newProductImg` to the image import at the top. Copy a similar product record and replace its ID, name, price, category, subcategories, ASIN and Amazon URL with the correct details. Set `image: newProductImg`.
-4. Use the category and subcategory IDs defined in `src/data/navigation.js`. Products with the same subcategory ID appear in that catalogue filter. Add the product ID to the relevant menu entry if you want a direct product link in the menu.
-5. Add the matching row to the **Product Prices** sheet in `pricing/Zoowill-Prices.xlsx`. Use the same product ID and a link such as `https://zoowill.com/products/109`. The production build validates that the workbook has one row per catalogue product.
-6. Run the [production preview checks](#build-aur-preview). Open the new product and check its card, detail page, search result and sitemap entry.
-
-To remove a product, remove its catalogue record and pricing row and clear any direct menu references. The next production build drops its product page and sitemap entry.
-
-## Photo kaise badlein
-
-Find the product ID in `src/data/products.js`. Find the image name used by that record, then locate its export in `src/data/productImages.js`. Save the replacement in `src/assets/products/` and update the export path. The card, detail page, search and related products share the catalogue image source.
-
-For a studio-preview version, keep the original photo in the project and run the preparation script. It produces a 1200 × 1200 WebP and a before/after page under `preview/studio-images/`.
-
-```sh
-uv run --with Pillow python scripts/prepare-studio-image.py 109 new-product path/to/original.jpg
-```
-
-Once the preview is approved, move the accepted WebP into the main product photos folder and update the matching export. Use `NEUTRAL_PLACEHOLDER_IMG` for a product whose photo is pending.
-
-## Review kaise add karein
-
-Open `src/data/reviews.js` and find `PRODUCT_REVIEWS`. Add the approved customer feedback under the product ID. Each entry can include a reviewer name, title, review text, rating from 1 to 5 and an ISO date such as `2026-12-06`. Set `verified` to `true` only for a confirmed purchase. Demo review copy lives in `docs/PRODUCT_REVIEW_DRAFTS.md` and its profiles in `src/data/demoReviewProfiles.js`.
-
-## Build aur preview
+Open the address Vite prints, usually `http://localhost:5173/`. For a production check, use the commands below. In Windows PowerShell, use `npm.cmd` in place of `npm` if the shell blocks the npm script.
 
 ```sh
 npm run lint
@@ -77,19 +144,23 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-In PowerShell, use `npm.cmd` in these commands if script execution blocks `npm`. The preview serves the production files in `dist/`. If port `4173` is busy, choose a free port and use it in the local URLs below. [Local preview](http://127.0.0.1:4173/)
+The preview reads the build from `dist/`. Open `http://127.0.0.1:4173/` and the affected page. If the port is already in use, use another free port and update the local preview link. Stop a local server with Ctrl+C when finished.
 
-### Sitemap aur robots.txt
+In a handover to the client, include the files changed, preview link, checks that ran, and anything still needed from the client. Before publishing approved work, review the changed files and use the intended Git branch. Vercel runs `npm run build` through the existing project configuration. After a release goes live, open the changed pages on the production domain. [Deployment checklist](docs/DEPLOYMENT_CHECKLIST.md)
 
-Every production build generates `dist/sitemap.xml` and the static product pages from `src/data/products.js`. The sitemap lists the homepage and one canonical `/products/<id>` URL per published product. Add or remove products through the catalogue workflow above. The sitemap updates automatically. [Sitemap generator](scripts/catalogue-seo.js) · [Live sitemap](https://zoowill.com/sitemap.xml)
+## Search and sitemap
 
-Categories, subcategories and search are homepage filters. Language and currency are stored preferences. Keep drafts and studio previews outside the published catalogue. Sitemap entries use the production domain and exclude redirects, preview URLs and external purchase links.
+The public address of a product stays `https://zoowill.com/products/<id>`. Preserve it when renaming a product. Titles and descriptions for search and link previews use `getPageMetadata` in `src/data/navigation.js` and `src/utils/pageMetadata.js`.
 
-1. Open the sitemap directly and confirm it returns XML. Check that new products appear once and removed products are absent. [Local sitemap](http://127.0.0.1:4173/sitemap.xml)
-2. Open `robots.txt` directly and confirm it returns plain text with `Allow: /` and `Sitemap: https://zoowill.com/sitemap.xml`. [Local robots.txt](http://127.0.0.1:4173/robots.txt)
-3. Open an affected product at `/products/<id>` and view its page source. The `rel="canonical"` link should point to `https://zoowill.com/products/<id>` even in local preview. [Example product](http://127.0.0.1:4173/products/1)
+Each production build generates a static page per published product and writes `dist/sitemap.xml`. The sitemap contains the homepage and one canonical URL per published product. Categories, subcategories and search are homepage filters. Language and currency are saved preferences. To add a new standalone page, check its route in `src/App.jsx`, its production output and its canonical before deciding if it belongs in the sitemap. Keep drafts and temporary previews outside the published catalogue. [Sitemap generator](scripts/catalogue-seo.js)
 
-To count sitemap entries in PowerShell, leave the preview running and run this in a second terminal. The counts should match and equal one homepage plus one URL per published product.
+After adding or removing a product, check the build in the browser:
+
+1. Open `/sitemap.xml`. It should show XML with one homepage and one entry per published product. Check for duplicate URLs and look for the affected product ID.
+2. Open `/robots.txt`. It should show plain text with `Allow: /` and `Sitemap: https://zoowill.com/sitemap.xml`.
+3. Open a product page and view its source. Search for `rel="canonical"`. Its main URL should point to that product on the production domain, including when viewing a local preview. [Live sitemap](https://zoowill.com/sitemap.xml) · [Live robots.txt](https://zoowill.com/robots.txt)
+
+To count sitemap URLs in PowerShell, leave the production preview running and open a second terminal. Both counts should equal one homepage plus one URL per published product.
 
 ```powershell
 [xml]$sitemap = (Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:4173/sitemap.xml').Content
@@ -100,51 +171,13 @@ $urls = @($sitemap.urlset.url.loc)
 }
 ```
 
-## Publish on Vercel
+## Common problems
 
-For a production release, review the files in `git status`, stage the changes for this release, then commit and push.
-
-```sh
-git diff --cached --stat
-git commit -m "Describe the ZoOwill update"
-git push origin main
-```
-
-Open the existing ZoOwill project in Vercel and check its deployment for that commit. Vercel runs `npm run build`, serves `/sitemap.xml` and `/robots.txt` as static files, and serves the product pages at their extensionless URLs. After the release, check the homepage, category navigation, the affected products and both SEO files on the live site. [Live site](https://zoowill.com/) · [Live sitemap](https://zoowill.com/sitemap.xml) · [Live robots.txt](https://zoowill.com/robots.txt)
-
-## Publishing multilingual copy
-
-### Edit the English
-
-| Copy | Where to edit |
+| What you see | Where to check |
 | --- | --- |
-| Product names, descriptions, captions, features, fit notes and specifications | `src/data/products.js` |
-| Categories, subcategories and menu descriptions | `src/data/navigation.js` |
-| Buttons, search and filter labels, homepage text and ordering help | `src/locales/en.json` |
-
-Keep product IDs, category IDs and message keys stable. Keep variables such as `{count}` and `{seller}` in the message. Prices and seller links come from the existing pricing workflow. Reviews remain in their original language.
-
-### Choose a provider and cache
-
-The repository includes a generated translation cache for the current catalogue. The default build translates new or changed copy with local Firefox/Bergamot models. A build downloads the models when it first needs them. The storefront loads static locale files. [Firefox translation models](https://github.com/mozilla/translations) · [Pinned model downloads](https://huggingface.co/midudev/firefox-translations)
-
-For cloud translation, set private `TRANSLATION_API_KEY` in Vercel **Project → Settings → Environment Variables**. The key selects DeepL by default. For Google Cloud Translation Basic, also set `TRANSLATION_PROVIDER=google`. `TRANSLATION_API_URL` can point to a compatible custom endpoint. Keep credentials outside source control and use their names without a `VITE_` prefix. [DeepL API](https://developers.deepl.com/api-reference/translate/request-translation) · [Google Cloud Translation authentication](https://cloud.google.com/translate/docs/authentication)
-
-Connect a **private** Vercel Blob store with `BLOB_READ_WRITE_TOKEN` to carry new translations across deployments automatically. The build also reads `src/locales/seed-cache.json`, which you can refresh with `npm run translate -- --save-seed` and include with your English changes. [Vercel Blob setup](https://vercel.com/docs/vercel-blob)
-
-### Preview and publish
-
-`npm run dev` loads translations before starting Vite. If Vite is running when you edit English, run `npm run translate` and refresh the browser. For local cloud-provider settings, use `.env.local`. PowerShell users can substitute `npm.cmd` for `npm`.
-
-```sh
-npm run build
-npm run preview
-```
-
-Push your copy change to the usual preview branch. Vercel runs the same build command, updates Russian, German and French from the English edits, and reuses translations for unchanged text. Check the updated product in each language before promoting the preview through your normal release process. The language selector uses the existing product and category URLs.
-
-### Find and correct translation issues
-
-Search the Vercel deployment’s **Build Logs** for `[translations]`. Provider errors show the locale and content key. Locally, the full report is `.translation-cache/report.json`. For example, `fr | empty translation | product.1.description` identifies product 1’s French description. Missing or invalid entries display the English source. The build reports a missing key when a cloud provider is selected.
-
-Use `src/locales/glossary.json` for names that should stay as written. For an occasional correction, add it to `src/locales/overrides.json` under the locale and content key, such as `{"fr":{"spec.colour":{"source":"Colour","text":"Couleur"}}}`. The build checks that the English source still matches and that the correction preserves protected values. `src/locales/generated/` is build output.
+| The build reports a missing or unknown product ID | Match rows in the pricing workbook with product records in `src/data/products.js`. The build log identifies the row or missing ID. |
+| A new price still displays the old value | Save the workbook, run `npm run pricing:import` for development, and check that the correct currency is selected. The production build imports it automatically. |
+| A product appears in search but in the wrong menu | Check its category and subcategory IDs and any direct menu references in `src/data/navigation.js`. |
+| A photo is missing | Check the saved filename, the export in `src/data/productImages.js`, and the image assigned to the matching product record. |
+| A translated label displays in English | Regenerate translations and look for the key in `.translation-cache/report.json` or Vercel build logs. Check for a stale override after an English wording change. |
+| A Vercel preview asks you to sign in | Open the preview using the account that has access to the project. Your team’s existing preview protection applies. |

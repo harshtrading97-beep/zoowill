@@ -5,6 +5,7 @@ import Header from "./components/layout/Header";
 import HeroSlider from "./components/home/HeroSlider";
 import CategoryShowcase from "./components/home/CategoryShowcase";
 import FeaturedCatalogue from "./components/catalogue/FeaturedCatalogue";
+import ProductLoading from "./components/catalogue/ProductLoading";
 import BestSellers from "./components/home/BestSellers";
 import BrandHeritage from "./components/home/BrandHeritage";
 import Collections from "./components/home/Collections";
@@ -465,7 +466,7 @@ export default function App() {
 
       {hasProductOverlay &&
         (productRoute.product ? (
-          <Suspense fallback={<div className="zw-product-loading" role="status">{t("app.loadingProduct")}</div>}>
+            <Suspense fallback={<ProductLoading product={productRoute.product} onClose={goToCatalogue} />}>
             <ProductModal
               key={productRoute.product.id}
               product={productRoute.product}
