@@ -28,6 +28,9 @@ Make the change in this project and preserve the work already in progress. Keep 
 | Replace a photo | “Replace the main photo on `/products/22` with this approved image. Show me the product card and detail page.” |
 | Remove a listing | “Remove this product from the catalogue, pricing workbook and any menu or Best Sellers references. Check what its old link shows and confirm its URL is absent from the sitemap.” |
 | Change the homepage | “Use the attached photo for the first hero slide and use this wording for its heading. Check how it crops on a phone and a desktop.” |
+| Replace a Collection card photo | “On Explore by Collection, replace the Horsewear & Turnout photo with the one attached. Keep the card layout and category link. Show me the new crop on a phone.” |
+| Change the search panel | “Update the wording above Browse by Collection. Check that I can still find a product by name or SKU, open it, and switch currency.” |
+| Change a question or answer | “In Ordering help, replace the answer for ‘How do I check the fit?’ with the text I attached. Keep one answer open at a time.” |
 | Change a button or link | “Point the footer Wholesale Enquiries link to this approved WhatsApp number. Check whether the other enquiry buttons should use the same number.” |
 | Change a translation | “On the French version of `/products/22`, use this approved wording for the description. Keep the English wording as it is.” |
 
@@ -43,10 +46,14 @@ Use the file map to find the source. Open the relevant code and follow its exist
 | Desktop and mobile categories, subcategories and menu links | `src/data/navigation.js` defines the menu and catalogue filters. Product assignments are in `src/data/products.js`. Layout is in `Navbar.jsx`, `MegaMenu.jsx`, `MobileMenu.jsx` and `Navigation.css` under `src/components/layout/`. |
 | Header, search button, logo, currency or language picker | `src/components/layout/Header.jsx`, `Logo.jsx`, `CurrencySelector.jsx` and `LanguageSelector.jsx`. The live logo asset is `public/logo.jpeg` and the tab icon is `public/favicon.svg`. |
 | Homepage hero slides, arrows, dots and slideshow timing | `src/components/home/HeroSlider.jsx` and `HeroSlider.css`. Slide text and button labels use `heroSlider.*` in `src/locales/en.json`. Keep the slide’s image, text and links matched. |
-| Other homepage sections | `CategoryShowcase.jsx`, `BestSellers.jsx`, `BrandHeritage.jsx` and `Collections.jsx` under `src/components/home/`. `BEST_SELLER_IDS` is in `src/data/products.js`. The homepage section order is in `src/App.jsx`. |
-| Catalogue grid, product cards and search | `FeaturedCatalogue.jsx`, `ProductCard.jsx` and `SearchOverlay.jsx` under `src/components/catalogue/`. Matching and ranking are in `src/data/catalogueSearch.js`. |
+| Category showcase, Best Sellers and Our Story | `CategoryShowcase.jsx`, `BestSellers.jsx` and `BrandHeritage.jsx` under `src/components/home/`. `BEST_SELLER_IDS` is in `src/data/products.js`. The homepage section order is in `src/App.jsx`. |
+| Explore by Collection cards | [`Collections.jsx`](src/components/home/Collections.jsx) controls the cards, their category links and responsive photo crop. The dedicated photos are `src/assets/collections/kashmiri-saddlery.webp` and `src/assets/collections/horsewear-turnout.webp`. Copy uses `collections.*` in `src/locales/en.json`. |
+| Catalogue grid and product cards | `FeaturedCatalogue.jsx` and `ProductCard.jsx` under `src/components/catalogue/`. Product search matching is shared with the header search panel through `src/data/catalogueSearch.js`. |
+| Search panel, result rows and category shortcuts | [`SearchOverlay.jsx`](src/components/catalogue/SearchOverlay.jsx) and [`SearchOverlay.css`](src/components/catalogue/SearchOverlay.css). `Header.jsx` opens the panel from the search button or keyboard shortcut. Search labels use `searchOverlay.*` in `src/locales/en.json`, and category shortcuts use `NAV_CATEGORIES` in `src/data/navigation.js`. |
 | Product page, buy bar and loading screen | `QuickViewModal.jsx`, `ProductModal.css`, `ProductLoading.jsx` and `ProductSpecifications.jsx` under `src/components/catalogue/`. `src/App.jsx` opens the product page at `/products/<id>`. |
-| Footer links, wholesale card and ordering help | `src/components/layout/Footer.jsx` and `Footer.css`. Footer copy and ordering questions use `footer.*` in `src/locales/en.json`. |
+| Galloping horse on the homepage welcome screen | `SiteIntro.jsx` and `SiteIntro.css` under `src/components/layout/`. The animation uses `src/assets/brand/zoowell-gallop.webp`, and `src/main.jsx` loads it. |
+| Footer and wholesale card | `src/components/layout/Footer.jsx` and `Footer.css`. Footer copy uses `footer.*` in `src/locales/en.json`. The wholesale photo is `src/assets/brand/wholesale-equestrian-tack.webp`. |
+| Ordering help questions, answers and accordion | Edit `footer.help.<id>.question` and `footer.help.<id>.answer` in `src/locales/en.json` for wording. `ORDER_HELP` in `src/components/layout/Footer.jsx` sets the question order and icons. The accordion styles are in `src/components/layout/Footer.css`. |
 | Contact details, WhatsApp and company information | `CATALOGUE_META` in `src/data/products.js`, WhatsApp helpers in `src/data/navigation.js`, and the components listed in [Contact updates](#contact-updates). |
 | Button labels, interface wording and translations | [`src/locales/en.json`](src/locales/en.json), `src/locales/overrides.json` and `src/locales/glossary.json`. See [Languages](#languages). |
 | Customer reviews and verified ratings | `src/data/reviews.js`. Display components are under `src/components/reviews/`. |
@@ -126,6 +133,15 @@ Optional cloud translation uses private `TRANSLATION_API_KEY` and `TRANSLATION_P
 1. Ask the AI for a preview link and the specific page or product to check. A link starting with `localhost` or `127.0.0.1` opens on the computer running the project.
 2. Compare the preview with your request. For a product, check its photo, category, price, currency and purchase link. For a design or wording change, check both desktop and phone layouts. Try any link or menu that changed.
 3. When you approve a hosted preview, ask the owner or maintainer to publish it through the existing Vercel project. A Vercel preview is a separate deployment. Use the same preview and approval process your team already uses. [Pricing preview steps](pricing/CLIENT-GUIDE.md)
+
+### Quick checks for storefront changes
+
+| Area | What to try in the preview |
+| --- | --- |
+| Search | Open the header search and enter `ZW-GS-006` to find the Wooden Grooming Brush. Try `saddle` to check **View All**, switch currency to see the result price update, and try an unmatched term to check **Reset Search**. On desktop, use Ctrl+K or ⌘K, the arrow keys, Enter and Esc. On a phone, tap the search field and scroll the result list. |
+| Explore by Collection | Open `/#collections`. Check both photo crops on a phone and desktop, then open both cards to confirm they show the right catalogue categories. |
+| Ordering help | Open `/#ordering-help`. Open a question, open a second to close the first, then close the second. Repeat with Tab and Enter on desktop and by tapping on a phone. |
+| Loading screens | Start a fresh private browsing session and open the homepage without a section link to see the brief horse animation. The product loading screen appears separately while the product details load and is easiest to see with a slower connection. |
 
 ### Commands for the AI or maintainer
 
