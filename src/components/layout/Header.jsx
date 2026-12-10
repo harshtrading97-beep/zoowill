@@ -13,6 +13,8 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
   const [searchOpen, setSearchOpen] = useState(false);
   const searchShortcut = /Macintosh/.test(navigator.userAgent) ? "⌘ K" : "Ctrl K";
 
+  if (isDisabled && searchOpen) setSearchOpen(false);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -23,7 +25,7 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
     const onKeyDown = (e) => {
       if (!isDisabled && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setSearchOpen((prev) => !prev);
+        if (!e.repeat) setSearchOpen((prev) => !prev);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -419,10 +421,15 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
           {/* Left: Search Trigger */}
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setSearchOpen(true);
+            }}
             aria-label={t("header.openProductSearch")}
             aria-keyshortcuts="Control+K Meta+K"
+            aria-haspopup="dialog"
             aria-expanded={searchOpen}
+            aria-controls={searchOpen ? "zoowill-catalogue-search" : undefined}
             className="zw-header-search-btn"
           >
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -493,11 +500,9 @@ export default function Header({ onMobileMenuOpen, onViewProduct, onGoHome, isDi
         <Navbar />
       </header>
 
-      <SearchOverlay
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onViewProduct={onViewProduct}
-      />
+      {searchOpen && !isDisabled && (
+        <SearchOverlay onClose={() => setSearchOpen(false)} onViewProduct={onViewProduct} />
+      )}
     </>
   );
 }

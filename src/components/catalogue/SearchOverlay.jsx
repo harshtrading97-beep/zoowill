@@ -1,650 +1,286 @@
-import { useLanguage } from "../../locales/useLanguage";
-import { ProductRating } from "../reviews/ProductReviews";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, RotateCcw, Search, SearchX, X } from "lucide-react";
 import { searchCatalogue } from "../../data/catalogueSearch";
-import ProductImage from "./ProductImage";
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import { X, Search, ArrowRight, RotateCcw } from "lucide-react";
-import CurrencySelector from "../layout/CurrencySelector";
-import { useCurrency } from "../../utils/currencyContext";
-import { productOffer } from "../../utils/pricing";
 import {
   NAV_CATEGORIES,
+  buildCatalogueHash,
   getCategoryLabel,
   getProductPrimarySubcategory,
   navigateToCatalogueFilter,
   openProductHash,
 } from "../../data/navigation";
-import { acquireScrollLock, releaseScrollLock } from "../../utils/smoothScroll";
+import { useLanguage } from "../../locales/useLanguage";
+import { useCurrency } from "../../utils/currencyContext";
 import { keepDialogFocus } from "../../utils/dialogFocus";
+import { productOffer } from "../../utils/pricing";
+import { acquireScrollLock, releaseScrollLock } from "../../utils/smoothScroll";
+import CurrencySelector from "../layout/CurrencySelector";
+import ZoowillLogo from "../layout/Logo";
+import { ProductRating } from "../reviews/ProductReviews";
+import ProductImage from "./ProductImage";
+import "./SearchOverlay.css";
 
-function jumpToCategory(catId, closeSearch) {
-  closeSearch();
-  setTimeout(() => {
-    navigateToCatalogueFilter({
-      categoryId: catId,
-      heading: null,
-      itemLabel: null,
-      productIds: null,
-    });
-  }, 200);
-}
+const RESULT_LIMIT = 8;
+const RESULTS_ID = "zoowill-search-results";
 
-export default function SearchOverlay({ isOpen, onClose, onViewProduct }) {
+export default function SearchOverlay({ onClose, onViewProduct }) {
   const { t, dictionary, nav, productText, priceText } = useLanguage();
   const { currency } = useCurrency();
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const dialogRef = useRef(null);
   const inputRef = useRef(null);
+  const closeRef = useRef(null);
+  const contentRef = useRef(null);
+  const backdropPress = useRef(false);
+  const searchQuery = query.trim();
+  const hasQuery = searchQuery.length >= 2;
 
-  const handleClose = useCallback(() => {
-    setQuery("");
-    setActiveIndex(0);
-    onClose();
-  }, [onClose]);
-
-  /* Lock background scroll when open */
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevBody = document.body.style.overflow;
-    const prevHtml = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    acquireScrollLock("search-overlay");
-    const timer = setTimeout(() => inputRef.current?.focus(), 140);
-    return () => {
-      clearTimeout(timer);
-      releaseScrollLock("search-overlay");
-      document.body.style.overflow = prevBody;
-      document.documentElement.style.overflow = prevHtml;
-    };
-  }, [isOpen]);
-
-  /* Escape key handler */
-  const handleKey = useCallback(
-    (e) => {
-      if (e.key === "Escape" && isOpen) handleClose();
-    },
-    [isOpen, handleClose]
+  const matches = useMemo(
+    () => (hasQuery ? searchCatalogue(searchQuery, undefined, dictionary) : []),
+    [hasQuery, searchQuery, dictionary],
   );
+  const results = matches.slice(0, RESULT_LIMIT);
+  const hasResults = results.length > 0;
+  const activeResult = results[activeIndex];
+  const matchingLabel = t("searchOverlay.matchingProducts", { shown: results.length, total: matches.length });
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    const viewport = window.visualViewport;
+    const previousOverflow = document.body.style.overflow;
+    const syncViewport = () => {
+      dialog.style.setProperty("--search-viewport-height", `${viewport.height}px`);
+    };
+
+    if (viewport) {
+      syncViewport();
+      viewport.addEventListener("resize", syncViewport);
+    }
+    acquireScrollLock("search-overlay");
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    const initialFocus = window.matchMedia("(pointer: coarse)").matches ? closeRef : inputRef;
+    initialFocus.current?.focus({ preventScroll: true });
+
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+      releaseScrollLock("search-overlay");
+      viewport?.removeEventListener("resize", syncViewport);
+    };
+  }, []);
 
   useEffect(() => {
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [handleKey]);
-
-  const { results, totalMatches } = useMemo(() => {
-    if (query.trim().length < 2) return { results: [], totalMatches: 0 };
-    const matches = searchCatalogue(query, undefined, dictionary);
-    return {
-      results: matches.slice(0, 8),
-      totalMatches: matches.length,
-    };
-  }, [query, dictionary]);
-
-  const openResultProduct = (product) => {
-    handleClose();
-    if (onViewProduct) {
-      onViewProduct(product);
-    } else {
-      openProductHash(product.id);
+    if (activeResult) {
+      dialogRef.current?.querySelector(`#${RESULTS_ID}-${activeResult.id}`)?.scrollIntoView({ block: "nearest" });
     }
-  };
+  }, [activeResult]);
 
-  const handleInputKeyDown = (e) => {
-    if (e.key === "ArrowDown" && results.length > 0) {
-      e.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % results.length);
-    } else if (e.key === "ArrowUp" && results.length > 0) {
-      e.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + results.length) % results.length);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (results.length > 0) {
-        const chosen = results[activeIndex] || results[0];
-        openResultProduct(chosen);
-      } else if (query.trim().length > 0) {
-        const rawQuery = query.trim();
-        handleClose();
-        setTimeout(() => {
-          navigateToCatalogueFilter({
-            categoryId: "all",
-            searchQuery: rawQuery,
-          });
-        }, 160);
-      }
+  function closeSearch() {
+    dialogRef.current.close();
+    onClose();
+  }
+
+  function updateQuery(value) {
+    setQuery(value);
+    setActiveIndex(-1);
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+  }
+
+  function clearSearch() {
+    updateQuery("");
+    inputRef.current?.focus({ preventScroll: true });
+  }
+
+  function openProduct(product) {
+    closeSearch();
+    if (onViewProduct) onViewProduct(product);
+    else openProductHash(product.id);
+  }
+
+  function browseCatalogue(filter) {
+    closeSearch();
+    navigateToCatalogueFilter(filter);
+  }
+
+  function submitSearch(event) {
+    event.preventDefault();
+    if (!searchQuery) {
+      inputRef.current?.focus({ preventScroll: true });
+      return;
     }
-  };
+    if (hasResults) openProduct(activeResult ?? results[0]);
+    else browseCatalogue({ categoryId: "all", searchQuery });
+  }
 
-  if (!isOpen) return null;
+  function handleInputKeyDown(event) {
+    if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    const { key } = event;
+    if (!hasResults || (key !== "ArrowDown" && key !== "ArrowUp")) return;
+    event.preventDefault();
+    setActiveIndex((index) => {
+      if (!results[index]) return key === "ArrowDown" ? 0 : results.length - 1;
+      const step = key === "ArrowDown" ? 1 : -1;
+      return (index + step + results.length) % results.length;
+    });
+  }
 
   return (
-    <>
-      <style>{`
-        @keyframes zwSearchIn {
-          from { opacity: 0; transform: translateY(-14px) scale(0.98); }
-          to   { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes zwBdIn {
-          from { opacity: 0; }
-          to   { opacity: 1; }
-        }
-
-        .zw-search-backdrop {
-          position: fixed;
-          inset: 0;
-          z-index: 9999;
-          background: rgba(24, 21, 19, 0.62);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          animation: zwBdIn 0.22s ease forwards;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: max(18px, env(safe-area-inset-top)) 14px 28px;
-          overflow-y: auto;
-          -webkit-overflow-scrolling: touch;
-        }
-        @media (min-width: 768px) {
-          .zw-search-backdrop {
-            padding-top: 8vh;
-          }
-        }
-
-        .zw-search-panel {
-          width: 100%;
-          max-width: 680px;
-          animation: zwSearchIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .zw-search-topbar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin-bottom: 14px;
-        }
-
-        .zw-search-close-btn {
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.94);
-          border: 1px solid rgba(231, 174, 175, 0.55);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          color: #1A1715;
-          box-shadow: 0 6px 18px rgba(26, 23, 21, 0.16);
-          transition: all 0.24s ease;
-        }
-        .zw-search-close-btn:hover {
-          background: #1A1715;
-          color: #FFFFFF;
-          transform: rotate(90deg);
-        }
-
-        .zw-search-input-box {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          border: 1px solid rgba(231, 174, 175, 0.6);
-          border-radius: 18px;
-          padding: 10px 14px;
-          background: #FFFFFF;
-          box-shadow: 0 22px 54px -12px rgba(26, 23, 21, 0.24);
-          transition: border-color 0.2s ease;
-        }
-        .zw-search-input-box:focus-within {
-          border-color: #D44515;
-        }
-        @media (min-width: 640px) {
-          .zw-search-input-box {
-            padding: 13px 18px;
-            border-radius: 20px;
-          }
-        }
-
-        /* Mobile: Horizontal Scrollable Pills | Desktop: Clean Wrapped Pills */
-        .zw-search-pills {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          overflow-x: auto;
-          padding-bottom: 4px;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
-        }
-        .zw-search-pills::-webkit-scrollbar {
-          display: none;
-        }
-        @media (min-width: 680px) {
-          .zw-search-pills {
-            flex-wrap: wrap;
-            overflow-x: visible;
-            padding-bottom: 0;
-          }
-        }
-
-        .zw-search-pill-btn {
-          padding: 8px 15px;
-          border-radius: 100px;
-          background: rgba(255, 255, 255, 0.14);
-          border: 1px solid rgba(255, 255, 255, 0.24);
-          color: rgba(255, 255, 255, 0.94);
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.04em;
-          white-space: nowrap;
-          flex-shrink: 0;
-          cursor: pointer;
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          transition: all 0.22s ease;
-        }
-        .zw-search-pill-btn:hover {
-          background: #D44515;
-          border-color: #D44515;
-          color: #FFFFFF;
-          transform: translateY(-1px);
-        }
-
-        .zw-search-results-card {
-          margin-top: 14px;
-          background: #FFFFFF;
-          border: 1px solid rgba(231, 174, 175, 0.45);
-          border-radius: 18px;
-          padding: 8px;
-          box-shadow: 0 24px 54px -12px rgba(26, 23, 21, 0.24);
-          max-height: 56vh;
-          overflow-y: auto;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: thin;
-          scrollbar-color: #C8B6A6 transparent;
-        }
-
-        .zw-search-result-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-          padding: 9px 10px;
-          border-radius: 12px;
-          background: transparent;
-          border: none;
-          width: 100%;
-          text-align: left;
-          cursor: pointer;
-          transition: background 0.18s ease;
-        }
-        .zw-search-result-row:hover {
-          background: #F3EFEA;
-        }
-
-        .zw-search-result-title {
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 13px;
-          font-weight: 500;
-          color: #1A1715;
-          line-height: 1.35;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("searchOverlay.searchZoowillCatalogue")}
-        onKeyDown={keepDialogFocus}
-        data-lenis-prevent="true"
-        onClick={handleClose}
-        className="zw-search-backdrop"
-      >
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="zw-search-panel"
-        >
-          {/* Top Bar: Close Button (Top-Left) + ESC Hint */}
+    <dialog
+      id="zoowill-catalogue-search"
+      ref={dialogRef}
+      className="zw-search-dialog"
+      aria-labelledby="zoowill-search-title"
+      data-lenis-prevent
+      onCancel={(event) => {
+        event.preventDefault();
+        closeSearch();
+      }}
+      onKeyDown={keepDialogFocus}
+      onPointerDown={(event) => {
+        backdropPress.current = event.target === event.currentTarget;
+      }}
+      onClick={(event) => {
+        if (backdropPress.current && event.target === event.currentTarget) closeSearch();
+        backdropPress.current = false;
+      }}
+    >
+      <div className="zw-search-panel">
+        <header className="zw-search-header">
           <div className="zw-search-topbar">
-            <button
-              type="button"
-              onClick={handleClose}
-              aria-label={t("searchOverlay.closeSearch")}
-              className="zw-search-close-btn"
-            >
-              <X size={19} strokeWidth={1.8} />
-            </button>
-
-            <span
-              className="hidden md:inline"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: 10.5,
-                fontWeight: 500,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(255, 255, 255, 0.65)",
-              }}
-            >{t("searchOverlay.pressEscToClose")}</span>
-            <CurrencySelector />
-          </div>
-
-          {/* Editorial Title */}
-          <div style={{ textAlign: "center", marginBottom: 16 }}>
-            <span
-              style={{
-                display: "block",
-                fontFamily: "'Cormorant Garamond', serif",
-                fontStyle: "italic",
-                fontSize: "clamp(16px, 1.5vw, 19px)",
-                color: "#F3B6A2",
-                marginBottom: 4,
-              }}
-            >{t("searchOverlay.zoowillOfficialCatalogue")}</span>
-            <h2
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "clamp(25px, 3.8vw, 34px)",
-                fontWeight: 400,
-                letterSpacing: "0.01em",
-                color: "#FFFFFF",
-                lineHeight: 1.15,
-              }}
-            >{t("searchOverlay.findWhatYouReLooking")}</h2>
-          </div>
-
-          {/* Search Input Bar */}
-          <div className="zw-search-input-box">
-            <div
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 11,
-                background: "#F3EFEA",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-                color: "#D44515",
-              }}
-            >
-              <Search size={18} strokeWidth={1.8} />
+            <ZoowillLogo height={33} />
+            <div className="zw-search-tools">
+              <CurrencySelector />
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={closeSearch}
+                aria-label={t("searchOverlay.closeSearch")}
+                className="zw-search-close"
+              >
+                <kbd aria-hidden="true">Esc</kbd>
+                <X size={18} aria-hidden="true" />
+              </button>
             </div>
-
+          </div>
+          <h2 id="zoowill-search-title">{t("searchOverlay.findWhatYouReLooking")}</h2>
+          <form className="zw-search-input-box" role="search" onSubmit={submitSearch}>
+            <button type="submit" className="zw-search-submit" aria-label={t("searchOverlay.searchZoowillProducts")}>
+              <Search size={20} strokeWidth={1.8} aria-hidden="true" />
+            </button>
             <input
               ref={inputRef}
               type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={hasResults}
+              aria-controls={hasResults ? RESULTS_ID : undefined}
+              aria-activedescendant={activeResult ? `${RESULTS_ID}-${activeResult.id}` : undefined}
+              aria-label={t("searchOverlay.searchZoowillProducts")}
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActiveIndex(0);
-              }}
+              onChange={(event) => updateQuery(event.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder={t("searchOverlay.searchSaddlesBridlesHorsewearJhool")}
-              aria-label={t("searchOverlay.searchZoowillProducts")}
-              style={{
-                flex: 1,
-                minWidth: 0,
-                border: "none",
-                outline: "none",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: 16,
-                color: "#1A1715",
-                background: "transparent",
-              }}
+              autoComplete="off"
+              enterKeyHint="search"
             />
-
             {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  inputRef.current?.focus();
-                }}
-                aria-label={t("searchOverlay.clearSearch")}
-                style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: "50%",
-                  background: "#F3EFEA",
-                  border: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                  color: "#736B65",
-                  flexShrink: 0,
-                }}
-              >
-                <X size={13} strokeWidth={2} />
+              <button type="button" onClick={clearSearch} aria-label={t("searchOverlay.clearSearch")} className="zw-search-clear">
+                <X size={16} aria-hidden="true" />
               </button>
             )}
-          </div>
+          </form>
+          <p role="status" className="sr-only">
+            {hasResults ? matchingLabel : hasQuery ? t("searchOverlay.noMatchingProductsFound") : ""}
+          </p>
+        </header>
 
-          {/* Category Collections Strip */}
-          <div style={{ marginTop: 18 }}>
-            <p
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontSize: 10,
-                fontWeight: 600,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(255, 255, 255, 0.65)",
-                marginBottom: 10,
-              }}
-            >{t("searchOverlay.browseByCollection")}</p>
-            <div className="zw-search-pills">
-              {NAV_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => jumpToCategory(cat.id, handleClose)}
-                  className="zw-search-pill-btn"
-                >
-                  {nav(cat.label)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Live Search Results */}
-          {results.length > 0 && (
-            <div className="zw-search-results-card">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "6px 10px 8px",
-                  borderBottom: "1px solid rgba(231, 174, 175, 0.25)",
-                  marginBottom: 4,
-                }}
-              >
-                <p
-                  style={{
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                    fontSize: 10.5,
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
-                    color: "#736B65",
-                  }}
-                >
-                  {t("searchOverlay.matchingProducts", { shown: results.length, total: totalMatches })}
-                </p>
-
-                {totalMatches > results.length && (
+        <div className="zw-search-content" ref={contentRef}>
+          {hasResults ? (
+            <>
+              <div className="zw-search-results-bar">
+                <p id="zoowill-search-matches">{matchingLabel}</p>
+                {matches.length > results.length && (
                   <button
                     type="button"
-                    onClick={() => {
-                      const rawQuery = query.trim();
-                      handleClose();
-                      setTimeout(() => {
-                        navigateToCatalogueFilter({
-                          categoryId: "all",
-                          searchQuery: rawQuery,
-                        });
-                      }, 160);
-                    }}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      color: "#D44515",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
+                    className="zw-search-view-all"
+                    onClick={() => browseCatalogue({ categoryId: "all", searchQuery })}
                   >
-                    {t("searchOverlay.viewAll", { total: totalMatches })} →
+                    {t("searchOverlay.viewAll", { total: matches.length })}
+                    <ArrowRight size={15} aria-hidden="true" />
                   </button>
                 )}
               </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                {results.map((p, idx) => {
-                  const categoryLabel = nav(getCategoryLabel(p.category));
-                  const primarySub = getProductPrimarySubcategory(p);
-                  const isHighlighted = idx === activeIndex;
+              <ul id={RESULTS_ID} role="listbox" aria-labelledby="zoowill-search-matches" className="zw-search-results">
+                {results.map((product, index) => {
+                  const subcategory = getProductPrimarySubcategory(product);
                   return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => openResultProduct(p)}
-                      onMouseEnter={() => setActiveIndex(idx)}
-                      className="zw-search-result-row"
-                      style={{
-                        background: isHighlighted ? "#F3EFEA" : "transparent",
-                      }}
+                    <li
+                      key={product.id}
+                      id={`${RESULTS_ID}-${product.id}`}
+                      role="option"
+                      aria-selected={index === activeIndex}
+                      className="zw-search-result"
+                      onClick={() => openProduct(product)}
                     >
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 12,
-                          minWidth: 0,
-                          flex: 1,
-                        }}
-                      >
-                        <div
-                          style={{
-                            width: 48,
-                            height: 48,
-                            borderRadius: 10,
-                            overflow: "hidden",
-                            flexShrink: 0,
-                            background: "#F3EFEA",
-                            border: "1px solid rgba(231, 174, 175, 0.28)",
-                          }}
-                        >
-                          <ProductImage product={p} />
-                        </div>
-
-                        <div style={{ minWidth: 0, flex: 1 }}>
-                          <p className="zw-search-result-title">{productText(p, "name")}</p>
-                          <p className="zw-product-caption">{productText(p, "caption")}</p>
-                          <ProductRating productId={p.id} />
-                          <p
-                            style={{
-                              fontFamily: "'Plus Jakarta Sans', sans-serif",
-                              fontSize: 11.5,
-                              color: "#1A1715",
-                              marginTop: 3,
-                              fontWeight: 600,
-                            }}
-                          >
-                            {priceText(productOffer(p, currency))}
-                            <span
-                              style={{
-                                marginLeft: 8,
-                                fontSize: 10.5,
-                                color: "#8C827A",
-                                fontWeight: 500,
-                              }}
-                            >
-                              · {categoryLabel}
-                              {primarySub ? ` / ${nav(primarySub.label)}` : ""}
-                            </span>
-                          </p>
-                        </div>
-                      </div>
-
-                      <ArrowRight
-                        size={15}
-                        strokeWidth={1.6}
-                        style={{ color: "#D44515", flexShrink: 0 }}
-                      />
-                    </button>
+                      <span className="zw-search-result-image" aria-hidden="true">
+                        <ProductImage product={product} />
+                      </span>
+                      <span className="zw-search-result-copy">
+                        <span className="zw-search-result-category">
+                          {nav(getCategoryLabel(product.category))}
+                          {subcategory && ` / ${nav(subcategory.label)}`}
+                        </span>
+                        <span className="zw-search-result-title">{productText(product, "name")}</span>
+                        <span className="zw-search-result-caption">{productText(product, "caption")}</span>
+                        <ProductRating productId={product.id} />
+                        <span className="zw-search-result-price">{priceText(productOffer(product, currency))}</span>
+                      </span>
+                      <span className="zw-search-result-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
+                    </li>
                   );
                 })}
-              </div>
-            </div>
-          )}
-
-          {/* Empty Search State */}
-          {query.trim().length > 1 && results.length === 0 && (
-            <div
-              style={{
-                marginTop: 14,
-                background: "#FFFFFF",
-                border: "1px solid rgba(231, 174, 175, 0.35)",
-                borderRadius: 18,
-                padding: "32px 20px",
-                textAlign: "center",
-                boxShadow: "0 20px 45px -12px rgba(26, 23, 21, 0.16)",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: 24,
-                  fontWeight: 400,
-                  color: "#1A1715",
-                  marginBottom: 6,
-                }}
-              >{t("searchOverlay.noMatchingProductsFound")}</p>
-              <p
-                style={{
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: 13,
-                  color: "#736B65",
-                  lineHeight: 1.6,
-                  maxWidth: 380,
-                  margin: "0 auto 18px",
-                }}
-              >{t("searchOverlay.tryAnotherKeywordOrChoose")}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  inputRef.current?.focus();
-                }}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "9px 18px",
-                  borderRadius: 100,
-                  background: "#1A1715",
-                  color: "#FFFFFF",
-                  border: "none",
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  cursor: "pointer",
-                }}
-              >
-                <RotateCcw size={12} strokeWidth={2} />{t("searchOverlay.resetSearch")}</button>
-            </div>
+              </ul>
+            </>
+          ) : (
+            <>
+              {hasQuery && (
+                <div className="zw-search-empty">
+                  <SearchX size={23} aria-hidden="true" />
+                  <div>
+                    <p>{t("searchOverlay.noMatchingProductsFound")}</p>
+                    <button type="button" onClick={clearSearch} className="zw-search-view-all">
+                      <RotateCcw size={14} aria-hidden="true" />
+                      {t("searchOverlay.resetSearch")}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <nav aria-labelledby="zoowill-search-collections" className="zw-search-collections">
+                <h3 id="zoowill-search-collections">{t("searchOverlay.browseByCollection")}</h3>
+                <div className="zw-search-grid">
+                  {[...NAV_CATEGORIES, { id: "all" }].map(({ id, label }) => (
+                    <a
+                      key={id}
+                      href={`/${buildCatalogueHash({ categoryId: id })}`}
+                      className={id === "all" ? "zw-search-category zw-search-category--all" : "zw-search-category"}
+                      onClick={(event) => {
+                        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                        event.preventDefault();
+                        browseCatalogue({ categoryId: id });
+                      }}
+                    >
+                      <span>{label ? nav(label) : t("footer.exploreTheCatalogue")}</span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            </>
           )}
         </div>
       </div>
-    </>
+    </dialog>
   );
 }
